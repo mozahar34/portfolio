@@ -1,0 +1,2205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Mozaharul Islam — AI Training Specialist &amp; Bengali Localization</title>
+  <meta name="description" content="Portfolio of Md Mozaharul Islam: AI Training Specialist, RLHF &amp; LLM Evaluation, QA, and Bengali Localization.">
+  <meta property="og:title" content="Md Mozaharul Islam — AI Training Specialist &amp; Bengali Localization">
+  <meta property="og:description" content="Portfolio of Md Mozaharul Islam: AI Training Specialist, RLHF &amp; LLM Evaluation, QA, and Bengali Localization.">
+  <meta property="og:image" content="./profile.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1f3a'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='white'>MI</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('portfolio_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        if (localStorage.getItem('portfolio_lang') === 'bn') {
+          document.documentElement.lang = 'bn';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fb;
+      --bg-tint: #fafbfd;
+      --card: #ffffff;
+      --card-alt: #fafbfd;
+      --navy: #0b1f3a;
+      --heading: #0b1f3a;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --text: #334155;
+      --text-soft: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #cbd5e1;
+      --green: #166534;
+      --nav-bg: rgba(255,255,255,.95);
+      --band-dark: #0b1f3a;
+      --pref-bg: rgba(239, 246, 255, 0.7);
+      --portrait-bg: #f8fafc;
+    }
+    html.dark {
+      --bg: #07111f;
+      --bg-soft: #0c1a2e;
+      --bg-tint: #0f223d;
+      --card: #07111f;
+      --card-alt: #0c1a2e;
+      --heading: #f1f5f9;
+      --blue: #60a5fa;
+      --blue-dark: #3b82f6;
+      --text: #cbd5e1;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --line: #1e293b;
+      --line-soft: #334155;
+      --green: #34d399;
+      --nav-bg: rgba(7,17,31,.95);
+      --band-dark: #050d18;
+      --pref-bg: rgba(29, 78, 216, 0.14);
+      --portrait-bg: #0f172a;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s, color .2s;
+    }
+    html[lang="bn"] body, html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] h4 {
+      font-family: 'Hind Siliguri', 'DM Sans', system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, .brand { font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .justify { text-align: justify; text-justify: inter-word; text-wrap: pretty; hyphens: none; overflow-wrap: break-word; }
+    .hp-col ul.bullets li,
+    .hp-col ul.checks li,
+    .interest-col li,
+    .wf-out p,
+    .wf-right li,
+    .rlhf-text,
+    .rt-list li,
+    .rt-list li > span:last-child,
+    .an-qa li,
+    .an-qa li > span:last-child,
+    .an-chips-hint,
+    .vol-src,
+    .c-form .sub,
+    .f-status {
+      text-align: justify;
+      text-justify: inter-word;
+      text-wrap: pretty;
+      hyphens: none;
+      overflow-wrap: break-word;
+    }
+    .rt-list li > span:last-child,
+    .an-qa li > span:last-child {
+      flex: 1;
+      min-width: 0;
+    }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+    a { color: inherit; }
+
+    /* Header (3-zone contract) */
+    header.nav {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--nav-bg); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: var(--heading); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    nav.links { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; color: var(--text-soft); }
+    nav.links a { text-decoration: none; white-space: nowrap; }
+    nav.links a:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 4px; }
+    .btn-nav {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 6px;
+      background: #0b1f3a; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    }
+    html.dark .btn-nav { background: #2563eb; }
+    .btn-nav:hover { background: #1d4ed8; }
+
+    /* Hero utility strip (EN/BN + Dark/Light) */
+    .hero { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+    .hero-toolbar {
+      display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+      padding: 14px 40px 12px; border-bottom: 1px solid var(--line);
+      max-width: 1440px; margin: 0 auto;
+    }
+    .seg-group { display: inline-flex; border: 1px solid var(--line-soft); border-radius: 6px; padding: 2px; background: var(--card); }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-soft); cursor: pointer;
+      padding: 6px 12px; font-size: 12.5px; font-weight: 600; border-radius: 4px; white-space: nowrap;
+    }
+    .seg-btn[aria-pressed="true"] { background: #0b1f3a; color: #fff; }
+    html.dark .seg-btn[aria-pressed="true"] { background: #2563eb; color: #fff; }
+    .theme-btn {
+      border: 1px solid var(--line-soft); background: var(--card); color: var(--heading);
+      padding: 7px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--blue); }
+
+    /* Hero split */
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px;
+      padding: 48px 40px 56px; align-items: center;
+    }
+    .meta-line { font-size: 14px; color: var(--text-soft); margin: 0 0 16px; font-weight: 500; }
+    .meta-line .sep { color: var(--line-soft); margin: 0 8px; }
+    .meta-line .avail { color: var(--green); font-weight: 600; }
+    h1 { font-size: clamp(36px, 4.5vw, 56px); line-height: 1.08; font-weight: 800; color: var(--heading); margin: 0 0 16px; letter-spacing: -.03em; text-wrap: balance; }
+    .roles-wrap { overflow: hidden; margin: 0 0 22px; }
+    .roles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0 0 0 -20px; font-size: 15px; font-weight: 600; color: var(--blue); line-height: 1.5; letter-spacing: .02em; }
+    .roles .role-item { display: inline-flex; align-items: center; white-space: nowrap; }
+    .roles .sep { display: inline-block; width: 20px; text-align: center; color: var(--line-soft); font-weight: 400; margin: 0; }
+    .plat-chips { list-style: none; padding: 0; margin: 0; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .plat-chip { display: inline-flex; flex: 1 0 auto; align-items: center; justify-content: center; text-align: center; white-space: nowrap; border-radius: 9999px; border: 1px solid var(--line-soft); background: var(--card); color: var(--heading); padding: 6px 14px; font-size: 13px; font-weight: 500; line-height: 1.3; transition: border-color .15s, background-color .15s; }
+    .plat-chip:hover { border-color: var(--muted); background: var(--card-alt); }
+    .lead { font-size: 17px; line-height: 1.76; color: var(--text-soft); max-width: 66ch; margin: 0 0 32px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px;
+      background: #1d4ed8; color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 600; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 6px;
+      background: var(--card); color: var(--heading); text-decoration: none; font-size: 14.5px; font-weight: 600;
+      border: 1px solid var(--line-soft); cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--heading); }
+    .contact-line {
+      display: flex; flex-wrap: wrap; gap: 12px 24px;
+      padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-soft); font-weight: 500;
+    }
+    .contact-line a { text-decoration: none; }
+    .contact-line a:hover { color: var(--blue); }
+    .portrait-wrap { display: flex; justify-content: flex-end; align-items: center; }
+    .portrait-frame {
+      margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px;
+      width: 100%; max-width: 490px;
+      box-shadow: 0 24px 60px -28px rgba(11,31,58,.28);
+    }
+    .portrait-frame img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; background: var(--portrait-bg); border-radius: 8px; display: block; }
+
+    /* Metrics Strip */
+    .metrics { background: var(--band-dark); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 28px 24px; border-right: 1px solid rgba(255,255,255,.15); }
+    .metric:last-child { border-right: none; }
+    .metric strong { display: block; font-size: 26px; font-weight: 600; line-height: 1.2; }
+    .metric span { display: block; margin-top: 6px; font-size: 14px; color: #cbd5e1; }
+
+    /* Sections */
+    section.band { padding: 92px 0; background: var(--bg); }
+    section.soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    section.bordered { border-bottom: 1px solid var(--line); }
+    .kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--blue); }
+    h2.sec-title { margin: 0 0 16px; font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -.025em; line-height: 1.16; color: var(--heading); text-wrap: balance; }
+    .sec-lead { margin: 0; font-size: 16.5px; color: var(--text-soft); max-width: 66ch; line-height: 1.72; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.35fr .95fr; gap: 64px; align-items: start; }
+    .about-copy p { font-size: 16.5px; line-height: 1.78; color: var(--text-soft); margin: 0 0 18px; }
+    .platforms { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .platforms .lbl { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .06em; margin: 0 0 14px; }
+    aside.snapshot { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card-alt); }
+    aside.snapshot h3 { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--heading); margin: 0; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+    aside.snapshot dl { margin: 0; }
+    .fact { display: flex; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .fact:last-child { border-bottom: none; }
+    .fact dt { color: var(--muted); font-weight: 500; }
+    .fact dd { margin: 0; color: var(--heading); font-weight: 600; text-align: right; }
+
+    /* Skills Matrix */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 48px; }
+    .skill-cell { background: var(--card); padding: 34px; }
+    .skill-num { font-size: 13px; color: var(--blue); font-weight: 500; display: block; margin-bottom: 12px; }
+    .skill-cell h3 { font-size: 19px; font-weight: 700; color: var(--heading); margin: 0 0 14px; line-height: 1.3; }
+    .skill-list { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: 15px; line-height: 1.62; }
+    .skill-list li { margin-bottom: 7px; }
+    .skill-list li::marker { color: var(--blue); }
+
+    /* Tabs & Highlights */
+    .head-flex { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--card-alt); border: 1px solid var(--line); border-radius: 6px; }
+    .tab-btn { border: none; background: transparent; padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--text-soft); cursor: pointer; border-radius: 4px; white-space: nowrap; }
+    .tab-btn[aria-selected="true"], .tab-btn[aria-pressed="true"] { background: #0b1f3a; color: #fff; }
+    html.dark .tab-btn[aria-selected="true"], html.dark .tab-btn[aria-pressed="true"] { background: #2563eb; color: #fff; }
+    .panel { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+    .hp-head { display: flex; justify-content: space-between; gap: 24px; padding: 28px 32px; background: var(--bg-tint); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .hp-head h3 { font-size: 24px; font-weight: 700; color: var(--heading); margin: 6px 0 12px; }
+    .hp-metric { text-align: right; flex-shrink: 0; }
+    .hp-metric strong { display: block; font-size: 20px; color: var(--blue); }
+    .hp-cols { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .hp-col { padding: 28px 32px; border-right: 1px solid var(--line); }
+    .hp-col:last-child { border-right: none; }
+    .hp-col h4 { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin: 0 0 14px; }
+    .hp-col ul.bullets { margin: 0; padding-left: 18px; }
+    .hp-col ul.bullets li { font-size: 15.5px; line-height: 1.72; margin-bottom: 10px; color: var(--text); }
+    .hp-col ul.bullets li::marker { color: var(--blue); }
+    .hp-col ul.checks { margin: 0; padding: 0; list-style: none; }
+    .hp-col ul.checks li { font-size: 15.5px; line-height: 1.72; margin-bottom: 12px; color: var(--text); }
+
+    /* Sample RLHF Showcase */
+    .rlhf-split { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .rlhf-col { padding: 28px 32px; border-right: 1px solid var(--line); }
+    .rlhf-col:last-child { border-right: none; }
+    .rlhf-col.preferred { background: var(--pref-bg); }
+    .rlhf-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .rlhf-head h4 { margin: 0; font-size: 17px; color: var(--heading); }
+    .rlhf-score-tag { font-size: 13px; font-weight: 600; color: var(--text-soft); }
+    .rlhf-text { margin: 0; white-space: pre-line; font-size: 15.5px; line-height: 1.78; color: var(--text); }
+    .rlhf-bottom { display: grid; grid-template-columns: .95fr 1.05fr; }
+    .rubric-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+    .rubric-tbl { width: 100%; min-width: 300px; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+    .rubric-tbl th { padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--card-alt); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; }
+    .rubric-tbl th:first-child { width: 56%; }
+    .rubric-tbl th.num { width: 22%; text-align: center; border-left: 1px solid var(--line); }
+    .rubric-tbl td { padding: 11px 14px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 500; }
+    .rubric-tbl tbody tr:hover td { background: var(--card-alt); }
+    .rubric-tbl td.num { text-align: center; border-left: 1px solid var(--line); font-weight: 600; color: var(--text-soft); }
+    .rubric-tbl td.hi { background: var(--pref-bg); color: var(--blue); font-weight: 700; }
+    .rubric-bar { display: block; width: 48px; height: 4px; margin: 5px auto 0; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .rubric-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--muted); }
+    .rubric-tbl td.hi .rubric-bar > i { background: var(--blue); }
+    .rubric-tbl tr.total td { border-bottom: none; border-top: 2px solid var(--line-soft); background: var(--card-alt); padding: 12px 14px; font-weight: 700; color: var(--heading); }
+    .rubric-tbl tr.total td.hi { color: var(--blue); }
+
+    /* Experience */
+    .exp-list { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card-alt); }
+    .exp-row { display: grid; grid-template-columns: 270px 1fr; gap: 40px; padding: 34px 36px; border-bottom: 1px solid var(--line); }
+    .exp-row:last-child { border-bottom: none; }
+    .exp-org { font-size: 17px; font-weight: 700; color: var(--heading); margin: 0 0 6px; }
+    .exp-date { font-size: 13.5px; color: var(--muted); margin: 0 0 4px; }
+    .exp-type { font-size: 13.5px; font-weight: 600; color: var(--blue); margin: 0; }
+    .exp-role { font-size: 21px; font-weight: 700; color: var(--heading); margin: 0 0 14px; }
+    .exp-bullets { margin: 0; padding-left: 20px; color: var(--text-soft); font-size: 16px; line-height: 1.74; }
+    .exp-bullets li { margin-bottom: 10px; }
+    .exp-bullets li::marker { color: var(--blue); }
+    .exp-row[hidden] { display: none; }
+    .metrics-note { margin: 22px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+
+    /* Certifications */
+    .cert-featured {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      margin-top: 48px; margin-bottom: 20px; padding: 30px 36px;
+      border-radius: 8px; background: var(--band-dark); color: #fff; flex-wrap: wrap;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .cert-featured-meta { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #93c5fd; }
+    .cert-featured-meta span.sep { color: rgba(255,255,255,.3); margin: 0 10px; }
+    .cert-featured h3 { margin: 0; font-size: 22px; font-weight: 700; color: #fff; line-height: 1.3; }
+    .cert-featured-score { margin: 0; font-size: 17px; font-weight: 600; color: #bfdbfe; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .cert-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 0;
+    }
+    .cert-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+    .cert-thumb-btn {
+      position: relative; display: block; width: 100%; border: none; border-bottom: 1px solid var(--line);
+      background: #f1f5f9; padding: 0; cursor: pointer; overflow: hidden; text-align: left;
+    }
+    html.dark .cert-thumb-btn { background: #0c1a2e; }
+    .cert-card.wide .cert-thumb-btn { border-bottom: none; border-right: 1px solid var(--line); }
+    .cert-thumb-box { aspect-ratio: 10 / 7; width: 100%; overflow: hidden; background: #fff; }
+    .cert-thumb-box img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .28s ease; }
+    .cert-thumb-btn:hover .cert-thumb-box img,
+    .cert-thumb-btn:hover .vc-wrap { transform: scale(1.02); }
+    .vc-wrap { width: 100%; height: 100%; transition: transform .28s ease; }
+    .cert-zoom-badge {
+      position: absolute; right: 12px; bottom: 12px; padding: 5px 10px; border-radius: 4px;
+      background: rgba(11, 31, 58, .9); color: #fff; font-size: 11.5px; font-weight: 600;
+      letter-spacing: .01em; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+    }
+    .cert-thumb-btn:hover .cert-zoom-badge,
+    .cert-thumb-btn:focus-visible .cert-zoom-badge { opacity: 1; }
+    .cert-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding: 24px 26px; }
+    .cert-card.wide .cert-body { padding: 36px 40px; }
+    .cert-card.wide .cert-body > div:first-child { margin: auto 0; padding: 12px 0; }
+    .cert-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+    .cert-issuer { font-size: 13px; font-weight: 600; color: var(--blue); }
+    .cert-idx { font-size: 12.5px; color: var(--muted); }
+    .cert-card h3 { font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--heading); margin: 0; }
+    .cert-card.wide h3 { font-size: 25px; }
+    .cert-meta-id { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+    .cert-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 13px;
+    }
+    .cert-date { color: var(--muted); font-weight: 500; }
+    .cert-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .cert-preview-btn {
+      background: none; border: none; padding: 0; margin: 0; cursor: pointer;
+      color: var(--text-soft); font: inherit; font-weight: 600;
+    }
+    .cert-preview-btn:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 4px; }
+    .cert-link { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .cert-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .cert-note { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--text-soft); }
+
+    /* Vector mini-certs (Mercor & Sovrano) */
+    .vc-mercor {
+      display: flex; width: 100%; height: 100%; background: #fff; color: #0f172a;
+      container-type: inline-size; overflow: hidden; font-family: 'Inter', system-ui, sans-serif;
+    }
+    .vc-mercor-side { width: 30%; flex-shrink: 0; display: flex; flex-direction: column; background: #fff; }
+    .vc-mercor-side span { flex: 1; min-height: 0; background: linear-gradient(90deg, #4f46e5, #6366f1, #818cf8); }
+    .vc-mercor-main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 3.4cqi 3.5cqi 3.2cqi 2cqi; }
+    .vc-mercor-head { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; }
+    .vc-mercor-kicker { font-family: 'JetBrains Mono', monospace; font-size: 1.4cqi; font-weight: 500; text-transform: uppercase; letter-spacing: .22em; color: #0f172a; }
+    .vc-mercor-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .vc-mercor-name { margin-top: 1.4cqi; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 5.1cqi; font-weight: 600; line-height: 1.06; letter-spacing: -.03em; color: #0f172a; }
+    .vc-mercor-rule { height: 1px; background: #e2e8f0; margin: 2cqi 0 1.6cqi; }
+    .vc-mercor-desc { margin: 0; font-size: 1.45cqi; line-height: 1.5; color: #1e293b; }
+    .vc-mercor-foot { margin-top: 2.6cqi; display: flex; align-items: flex-end; justify-content: space-between; gap: 2cqi; }
+    .vc-mercor-meta { display: flex; flex: 1; min-width: 0; align-items: flex-end; gap: 0; }
+    .vc-mercor-meta > div { padding: 0 2.2cqi; border-left: 1px solid #e2e8f0; }
+    .vc-mercor-meta > div:first-child { padding-left: 0; border-left: none; }
+    .vc-mval { font-family: 'JetBrains Mono', monospace; font-size: 1.3cqi; font-weight: 500; color: #0f172a; white-space: nowrap; }
+    .vc-mlbl { margin-top: .3cqi; font-family: 'JetBrains Mono', monospace; font-size: 1cqi; color: #94a3b8; white-space: nowrap; }
+
+    .vc-sov {
+      position: relative; display: flex; flex-direction: column; width: 100%; height: 100%;
+      background: #fff; color: #0f172a; text-align: center; container-type: inline-size; overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .vc-sov-head {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(90deg, #042b57, #063f7a, #0a559d); color: #fff; padding: 2.2cqi 4.2cqi;
+    }
+    .vc-sov-brand { display: flex; align-items: center; gap: 1.8cqi; text-align: left; }
+    .vc-sov-body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3.6cqi 7cqi; }
+    .vc-sov-corner { position: absolute; width: 4.5cqi; height: 4.5cqi; color: #9cb8d9; }
+    .vc-sov-name { margin-top: 1.3cqi; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 4.8cqi; font-weight: 700; color: #072a52; letter-spacing: -.02em; }
+    .vc-sov-badge {
+      margin-top: 2.2cqi; display: inline-flex; align-items: center; gap: 1.4cqi;
+      padding: .85cqi 2.2cqi; border-radius: 999px; background: #e9f1fa; border: 1px solid #a8c5e5;
+    }
+
+    /* Certificate Lightbox Modal */
+    .cert-modal {
+      position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+      background: rgba(2, 6, 23, .82); padding: 24px; backdrop-filter: blur(4px);
+    }
+    .cert-modal[hidden] { display: none; }
+    .cert-modal-panel {
+      width: 100%; max-width: 920px; max-height: 92vh; display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
+    }
+    .cert-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+    .cert-modal-issuer { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--blue); }
+    .cert-modal-title { margin: 3px 0 0; font-size: 18px; font-weight: 700; color: var(--heading); line-height: 1.3; }
+    .cert-modal-close {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--line-soft);
+      background: transparent; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer;
+    }
+    .cert-modal-close:hover { background: var(--card-alt); color: var(--heading); }
+    .cert-modal-stage { overflow: auto; background: var(--bg-soft); padding: 22px; }
+    .cert-modal-frame { max-width: 780px; margin: 0 auto; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 30px -12px rgba(11, 31, 58, .22); }
+    .cert-modal-frame img { display: block; width: 100%; height: auto; }
+    .cert-modal-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--card); }
+
+    /* Featured Web Project (KidOL) */
+    .proj-card {
+      display: grid; grid-template-columns: 320px 1fr; overflow: hidden; text-decoration: none;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-top: 40px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .proj-card:hover { border-color: var(--blue); box-shadow: 0 20px 50px -28px rgba(11, 31, 58, .28); }
+    .proj-art {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px; background: #fff; border-right: 1px solid var(--line); overflow: hidden;
+    }
+    .proj-art img {
+      display: block; width: 100%; max-width: 300px; aspect-ratio: 3 / 2;
+      object-fit: contain; transition: transform .28s ease;
+    }
+    .proj-card:hover .proj-art img { transform: scale(1.03); }
+    .proj-content { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 30px 36px; }
+    .proj-cat { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+    .proj-content h3 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; color: var(--heading); }
+    .proj-card:hover .proj-content h3 { color: var(--blue); }
+    .proj-sub { margin: 12px 0 0; max-width: 62ch; font-size: 16.5px; line-height: 1.72; color: var(--text-soft); }
+    .proj-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .proj-tags { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .proj-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 6px;
+      background: var(--heading); color: var(--card); font-size: 13.5px; font-weight: 600;
+      transition: background .15s ease;
+    }
+    html.dark .proj-btn { background: var(--blue); color: #fff; }
+    .proj-card:hover .proj-btn { background: var(--blue); color: #fff; }
+
+
+    /* Education */
+    .edu-list { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card-alt); margin-top: 48px; }
+    .edu-row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 34px 36px; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .edu-row:last-child { border-bottom: none; }
+    .edu-period { font-size: 15px; font-weight: 600; color: var(--blue); }
+    .edu-row h3 { font-size: 20px; font-weight: 700; color: var(--heading); margin: 0 0 6px; }
+    .edu-row p { margin: 0; font-size: 16px; font-weight: 500; color: var(--text-soft); }
+
+    /* Languages & Area of Interest */
+    .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+    .lang-card { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 32px; }
+    .lang-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .lang-card h3 { font-size: 24px; font-weight: 700; color: var(--heading); margin: 0; }
+    .lang-lvl { font-size: 14px; font-weight: 600; color: var(--blue); }
+    .lang-card p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--text-soft); }
+    .interests { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .interests h3.int-kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--muted); margin: 0 0 28px; }
+    .interest-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .interest-col { border-top: 1px solid var(--line); padding-top: 20px; }
+    .interest-col h4 { margin: 0 0 14px; font-size: 17px; font-weight: 700; color: var(--heading); line-height: 1.35; }
+    .interest-col ul { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: 15px; line-height: 1.65; }
+    .interest-col li { margin-bottom: 8px; }
+    .interest-col li::marker { color: var(--blue); }
+
+    /* Contact & Form */
+    section.contact { background: var(--band-dark); color: #fff; padding: 88px 0; }
+    .contact-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 56px; align-items: start; }
+    .contact-grid h2 { color: #fff; font-size: clamp(28px, 3vw, 38px); margin: 12px 0 16px; font-weight: 700; letter-spacing: -.025em; }
+    .contact-grid p.c-lead { color: #cbd5e1; font-size: 16.5px; line-height: 1.75; max-width: 56ch; margin: 0 0 30px; }
+    .contact-cards { border-top: 1px solid rgba(255,255,255,.15); border-bottom: 1px solid rgba(255,255,255,.15); }
+    .c-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.15); text-decoration: none; }
+    .c-row:last-child { border-bottom: none; }
+    .c-lbl { display: block; font-size: 13px; color: #94a3b8; }
+    .c-val { display: block; font-size: 16px; font-weight: 600; color: #fff; }
+    .copy-btn { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 5px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .copy-btn:hover { background: rgba(255,255,255,.1); }
+    .c-form { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.04); border-radius: 8px; padding: 30px; }
+    .c-form h3 { margin: 0 0 6px; color: #fff; font-size: 20px; }
+    .c-form .sub { margin: 0 0 22px; font-size: 13.5px; color: #cbd5e1; }
+    .f-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .f-group { margin-bottom: 14px; }
+    .f-group label { display: block; font-size: 13px; font-weight: 500; color: #e2e8f0; margin-bottom: 6px; }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%; border-radius: 6px; border: 1px solid rgba(255,255,255,.22);
+      background: #071529; color: #fff; padding: 10px 14px; font-size: 14.5px; font-family: inherit;
+    }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus { outline: none; border-color: #60a5fa; }
+    .f-err { margin: 4px 0 0; font-size: 12px; color: #fcd34d; }
+    .f-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .f-btn-submit {
+      border: none; border-radius: 6px; background: #fff; color: #0b1f3a; padding: 11px 20px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .f-btn-submit:hover { background: #eff6ff; }
+    .f-btn-copy {
+      border: 1px solid rgba(255,255,255,.32); border-radius: 6px; background: transparent; color: #fff;
+      padding: 11px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .f-btn-copy:hover { background: rgba(255,255,255,.1); }
+    .f-status { margin: 12px 0 0; font-size: 13.5px; color: #6ee7b7; font-weight: 500; }
+
+    footer { padding: 28px 0; border-top: 1px solid var(--line); background: var(--bg); font-size: 14px; color: var(--muted); }
+    .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .foot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .foot-meta .sep { color: var(--line-soft); }
+    .foot-in a { color: var(--heading); font-weight: 600; text-decoration: none; }
+    .foot-in a:hover { color: var(--blue); }
+
+    @media (max-width: 960px) {
+      nav.links { display: none; }
+      .hero-grid, .about-grid, .contact-grid, .rlhf-split, .rlhf-bottom, .f-row2 { grid-template-columns: 1fr; }
+      .rlhf-col { border-right: none; border-bottom: 1px solid var(--line); }
+      .portrait-frame { margin: 0 auto; max-width: 340px; }
+      .portrait-wrap { order: -1; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(2) { border-right: none; }
+      .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,.15); }
+      .skills-grid, .cert-grid, .hp-cols, .lang-grid, .interest-cols, .proj-card { grid-template-columns: 1fr; }
+      .proj-art { border-right: none; border-bottom: 1px solid var(--line); }
+      .cert-card.wide { grid-template-columns: 1fr; }
+      .cert-card.wide .cert-thumb-btn { border-right: none; border-bottom: 1px solid var(--line); }
+      .hp-col { border-right: none; border-bottom: 1px solid var(--line); }
+      .hp-col:last-child { border-bottom: none; }
+      .exp-row, .edu-row { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
+      .hp-metric { text-align: left; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 20px; }
+      .hero-toolbar { padding: 12px 20px; }
+      .hero-grid { padding: 32px 20px 44px; gap: 32px; }
+      section.band { padding: 64px 0; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .metric { border-right: none; border-bottom: 1px solid rgba(255,255,255,.15); }
+      .metric:last-child { border-bottom: none; }
+      .brand { font-size: 17px; }
+    }
+
+    /* New editorial & interactive sections */
+    .scroll-prog { height: 2px; width: 100%; background: var(--blue); transform-origin: left center; transform: scaleX(0); pointer-events: none; transition: transform 75ms ease-out; }
+    .links a.active { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    .snap-foot { border-top: 1px solid var(--border); padding: 14px 24px; }
+    .btn-brief { width: 100%; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--heading); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: border-color .15s, background .15s; }
+    .btn-brief:hover { border-color: var(--heading); background: var(--surface-alt); }
+
+    .vol-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .vol-row { display: grid; grid-template-columns: 310px 1fr 88px; align-items: center; gap: 24px; padding: 20px 30px; border-bottom: 1px solid var(--border); }
+    .vol-row:hover { background: var(--surface-alt); }
+    .vol-lbl { font-size: 15.5px; font-weight: 700; color: var(--heading); margin: 0; }
+    .vol-src { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+    .vol-ok { display: block; margin-top: 2px; font-size: 12.5px; color: var(--emerald); font-weight: 600; }
+    .vol-track { height: 12px; width: 100%; background: var(--surface-soft); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+    .vol-bar { height: 100%; background: var(--blue); border-radius: 2px; }
+    .vol-num { font-size: 16px; font-weight: 700; color: var(--heading); text-align: right; }
+    .vol-hours { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 30px; background: var(--surface-alt); flex-wrap: wrap; }
+    .vol-total-box { text-align: right; flex-shrink: 0; }
+    .vol-total-box strong { display: block; font-size: 32px; color: var(--heading); line-height: 1.1; }
+    .vol-total-box span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    .wf-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .wf-tab { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 20px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--heading); cursor: pointer; font-family: inherit; transition: border-color .15s, background .15s, color .15s; }
+    .wf-tab:hover { border-color: var(--border-strong); }
+    .wf-tab .wf-n { font-size: 12.5px; font-weight: 600; color: var(--blue); margin-bottom: 8px; }
+    .wf-tab .wf-t { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .wf-tab[aria-selected="true"] { background: #0b1f3a; border-color: #0b1f3a; color: #fff; }
+    html.dark .wf-tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); }
+    .wf-tab[aria-selected="true"] .wf-n { color: #bfdbfe; }
+    .wf-panel { display: grid; grid-template-columns: 1.1fr 0.9fr; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-alt); }
+    .wf-panel[hidden] { display: none; }
+    .wf-left { padding: 34px; border-right: 1px solid var(--border); }
+    .wf-right { padding: 34px; background: var(--surface); }
+    .wf-left h3 { font-size: 24px; color: var(--heading); margin: 6px 0 12px; }
+    .wf-left p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--body); }
+    .wf-out { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .wf-out .lbl { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+    .wf-out p { font-size: 15.5px; font-weight: 600; color: var(--heading); }
+    .wf-right h4 { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin: 0 0 16px; }
+    .wf-right ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15.5px; line-height: 1.65; color: var(--heading); }
+    .wf-right li::before { content: "✓"; color: var(--blue); font-weight: 700; margin-right: 10px; }
+
+    .reg-card { margin-top: 42px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+    .reg-head { padding: 15px 26px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--heading); background: var(--surface-alt); border-bottom: 1px solid var(--border); margin: 0; }
+    .reg-scroll { overflow-x: auto; }
+    .reg-tbl { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; font-size: 15px; }
+    .reg-tbl th { padding: 13px 24px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg-soft); border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .reg-tbl th + th, .reg-tbl td + td { border-left: 1px solid var(--border); }
+    .reg-tbl th:nth-child(1) { width: 24%; }
+    .reg-tbl th:nth-child(2) { width: 15%; text-align: center; }
+    .reg-tbl th:nth-child(3) { width: 61%; }
+    .reg-tbl td { padding: 16px 24px; border-bottom: 1px solid var(--border); color: var(--body); line-height: 1.65; }
+    .reg-tbl tbody tr:nth-child(even) td { background: var(--surface-alt); }
+    .reg-tbl tbody tr:hover td { background: var(--pref-bg); }
+    .reg-tbl tr:last-child td { border-bottom: none; }
+    .reg-tbl td.var { font-weight: 600; color: var(--heading); white-space: nowrap; }
+    .reg-tbl td.lvl { text-align: center; white-space: nowrap; }
+    .reg-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 3px; border: 1px solid var(--line-soft); background: var(--pref-bg); color: var(--blue); font-size: 12.5px; font-weight: 600; }
+    .reg-tbl td.scp { text-align: justify; text-justify: inter-word; text-wrap: pretty; hyphens: none; overflow-wrap: break-word; }
+
+    .faq-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 52px; align-items: start; }
+    .faq-list { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-alt); }
+    .faq-item + .faq-item { border-top: 1px solid var(--border); }
+    .faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 26px; background: transparent; border: none; color: var(--heading); text-align: left; font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif; font-size: 16.5px; font-weight: 700; line-height: 1.38; cursor: pointer; }
+    .faq-btn:hover { background: var(--surface-soft); }
+    .faq-chev { color: var(--blue); font-size: 14px; transition: transform .2s ease; flex-shrink: 0; }
+    .faq-btn[aria-expanded="true"] .faq-chev { transform: rotate(180deg); }
+    .faq-panel { padding: 18px 26px 22px; background: var(--surface); border-top: 1px solid var(--border); font-size: 15.5px; line-height: 1.75; color: var(--body); }
+    .faq-panel[hidden] { display: none; }
+
+    .rt-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .rt-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; }
+    .rt-panel[hidden] { display: none; }
+    .rt-left { display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--surface); }
+    .rt-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #07111f; cursor: ew-resize; user-select: none; touch-action: none; }
+    .rt-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+    .rt-before-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .rt-tag { position: absolute; top: 14px; padding: 4px 10px; border-radius: 3px; background: rgba(7,17,31,.82); color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; pointer-events: none; backdrop-filter: blur(4px); }
+    .rt-tag.before { left: 14px; }
+    .rt-tag.after { right: 14px; }
+    .rt-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 12px rgba(0,0,0,.45); }
+    .rt-handle { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; border-radius: 999px; transform: translate(-50%,-50%); border: 2px solid #fff; background: rgba(11,31,58,.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+    .rt-range { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    .rt-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; background: var(--surface-soft); border-top: 1px solid var(--border); }
+    .rt-hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .rt-presets { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--surface); padding: 2px; gap: 2px; }
+    .rt-preset { border: none; background: transparent; color: var(--body); font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 3px; cursor: pointer; font-family: inherit; }
+    .rt-preset.active { background: var(--heading); color: var(--surface); }
+    html.dark .rt-preset.active { background: var(--blue); color: #fff; }
+    .rt-info { padding: 28px 30px; display: flex; flex-direction: column; gap: 18px; }
+    .rt-disc { font-size: 12.5px; font-weight: 600; color: var(--blue); margin: 0 0 6px; letter-spacing: .03em; }
+    .rt-info h3 { font-size: 21px; font-weight: 700; color: var(--heading); margin: 0 0 10px; line-height: 1.25; }
+    .rt-sum { font-size: 14.5px; line-height: 1.7; color: var(--body); margin: 0; text-align: justify; text-justify: inter-word; hyphens: none; overflow-wrap: break-word; }
+    .rt-blk { border-top: 1px solid var(--border); padding-top: 16px; }
+    .rt-blk h4 { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; text-transform: uppercase; }
+    .rt-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14px; line-height: 1.6; color: var(--body); }
+    .rt-list li { display: flex; gap: 8px; align-items: flex-start; }
+    .rt-list .ck { color: var(--blue); font-weight: 700; }
+    .rt-list .qa { color: var(--emerald); font-weight: 700; }
+
+    @media (max-width: 960px) {
+      .vol-row { grid-template-columns: 1fr; gap: 10px; }
+      .vol-num { text-align: left; }
+      .wf-tabs { grid-template-columns: repeat(2, 1fr); }
+      .wf-panel { grid-template-columns: 1fr; }
+      .wf-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .faq-grid { grid-template-columns: 1fr; gap: 30px; }
+      .rt-grid { grid-template-columns: 1fr; }
+      .rt-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .an-grid { grid-template-columns: 1fr; }
+      .an-left { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+
+    /* Interactive Image Annotation & Visual QA Showcase */
+    .an-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .an-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; }
+    .an-left { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+    .an-stage { position: relative; aspect-ratio: 1200 / 896; width: 100%; overflow: hidden; background: #07111f; user-select: none; }
+    .an-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .an-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .an-box-g { cursor: pointer; outline: none; transition: opacity .15s; }
+    .an-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); background: var(--card-alt); }
+    .an-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .an-tgl { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 5px; border: 1px solid var(--line-soft); background: var(--card); color: var(--heading); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .an-tgl[aria-pressed="true"] { background: var(--heading); color: var(--card); border-color: var(--heading); }
+    html.dark .an-tgl[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .an-tgl.flag[aria-pressed="true"] { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    html.dark .an-tgl.flag[aria-pressed="true"] { background: #451a03; color: #fcd34d; border-color: #b45309; }
+    .an-tgl:disabled { opacity: .45; cursor: not-allowed; }
+    .an-chips-wrap { padding: 14px 18px; border-top: 1px solid var(--line); }
+    .an-chips-hint { margin: 0 0 10px; font-size: 12px; color: var(--muted); font-weight: 500; }
+    .an-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .an-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--line-soft); background: var(--card); color: var(--heading); font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit; }
+    .an-chip[aria-pressed="true"] { background: var(--heading); color: var(--card); border-color: var(--heading); }
+    html.dark .an-chip[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .an-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; }
+    .an-info { padding: 24px 26px; display: flex; flex-direction: column; gap: 16px; }
+    .an-disc { font-size: 12px; font-weight: 600; color: var(--blue); margin: 0 0 6px; letter-spacing: .03em; }
+    .an-info h3 { font-size: 20px; font-weight: 700; color: var(--heading); margin: 0 0 8px; line-height: 1.25; }
+    .an-sum { font-size: 14px; line-height: 1.68; color: var(--text-soft); margin: 0; text-align: justify; text-justify: inter-word; hyphens: none; overflow-wrap: break-word; }
+    .an-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card-alt); text-align: center; }
+    .an-kpis dt { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .an-kpis dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: var(--heading); }
+    .an-insp { border: 1px solid var(--line); border-radius: 6px; background: var(--card-alt); padding: 16px; }
+    .an-insp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 10px; }
+    .an-insp-id { margin: 0; font-size: 11px; color: var(--muted); }
+    .an-insp-head h4 { margin: 2px 0 0; font-size: 17px; color: var(--heading); }
+    .an-badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 4px; }
+    .an-badge.ok { background: #dcfce7; color: #166534; }
+    html.dark .an-badge.ok { background: #052e16; color: #86efac; }
+    .an-badge.flag { background: #fef3c7; color: #92400e; }
+    html.dark .an-badge.flag { background: #451a03; color: #fcd34d; }
+    .an-bbox { font-size: 11.5px; color: var(--muted); margin: 0 0 12px; }
+    .an-sub { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .an-attrs { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--card); overflow: hidden; }
+    .an-attr { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; font-size: 12.5px; border-bottom: 1px solid var(--line); }
+    .an-attr:last-child { border-bottom: none; }
+    .an-attr dt { color: var(--muted); font-weight: 500; }
+    .an-attr dd { margin: 0; color: var(--heading); font-weight: 600; text-align: right; }
+    .an-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text); text-align: justify; text-justify: inter-word; hyphens: none; }
+    .an-qa { border-top: 1px solid var(--line); padding-top: 14px; }
+    .an-qa ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
+    .an-qa li { display: flex; gap: 8px; align-items: flex-start; }
+    .an-qa li .qa { color: var(--green); font-weight: 700; }
+  </style>
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top">Md Mozaharul Islam</a>
+      <nav class="links" aria-label="Primary">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#evaluation" data-i18n="navSample">Sample QA</a>
+        <a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#certifications" data-i18n="navCertifications">Certifications</a>
+      </nav>
+      <a class="btn-nav" href="#contact" data-i18n="navContact">Contact</a>
+    </div>
+    <div class="scroll-prog" id="scroll-prog" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-toolbar">
+        <div class="seg-group" role="group" aria-label="Language switch">
+          <button type="button" class="seg-btn" id="lang-en" aria-pressed="true">English</button>
+          <button type="button" class="seg-btn" id="lang-bn" aria-pressed="false">বাংলা</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle">Dark</button>
+      </div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="meta-line">
+            Dhaka, Bangladesh<span class="sep">·</span>Remote opportunities<span class="sep">·</span><span class="avail" data-i18n="avail">Immediately available (40+ hrs/week)</span>
+          </p>
+          <h1>Md Mozaharul Islam</h1>
+          <div class="roles-wrap"><p class="roles">
+            <span class="role-item"><span class="sep" aria-hidden="true">|</span>IMAGE &amp; MULTIMODAL QA SPECIALIST</span><span class="role-item"><span class="sep" aria-hidden="true">|</span>RUBRIC-BASED REVIEW</span><span class="role-item"><span class="sep" aria-hidden="true">|</span>BENGALI LANGUAGE EXPERT</span><span class="role-item"><span class="sep" aria-hidden="true">|</span>RLHF &amp; LLM EVALUATION</span><span class="role-item"><span class="sep" aria-hidden="true">|</span>WEB DEVELOPER</span>
+          </p></div>
+          <p class="lead justify" data-i18n="lead">
+            AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="./Md_Mozaharul_Islam_Resume.pdf" download="Md_Mozaharul_Islam_Resume.pdf" data-i18n="download">Download Resume (PDF)</a>
+            <a class="btn-secondary" href="./Md_Mozaharul_Islam_Resume.pdf" target="_blank" rel="noopener" data-i18n="preview">Preview Resume PDF</a>
+          </div>
+          <div class="contact-line">
+            <a href="mailto:mozahar34@gmail.com">mozahar34@gmail.com</a>
+            <a href="https://wa.me/8801714425644" target="_blank" rel="noopener">+880 1714-425644</a>
+            <a href="https://www.linkedin.com/in/mdmozaharulislam/" target="_blank" rel="noopener">linkedin.com/in/mdmozaharulislam</a>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <figure class="portrait-frame">
+            <img src="./profile.png" alt="Md Mozaharul Islam — Portrait" width="1200" height="1200">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Career metrics">
+      <div class="wrap metrics-grid">
+        <div class="metric"><strong class="mono">5 Years</strong><span data-i18n="m1">Project-based experience (2022–2026)</span></div>
+        <div class="metric"><strong class="mono">2,500</strong><span data-i18n="m2">Bengali SMS QA · 95% accuracy</span></div>
+        <div class="metric"><strong class="mono">2,400</strong><span data-i18n="m3">Audio, video &amp; multimodal QA tasks</span></div>
+        <div class="metric"><strong class="mono">1,500</strong><span data-i18n="m4">AI-generated responses evaluated</span></div>
+      </div>
+    </section>
+
+    <section id="about" class="band">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="kicker" data-i18n="sumK">Professional Summary</p>
+          <h2 class="sec-title" data-i18n="sumT">Precision across language, audio, video, and model evaluation.</h2>
+          <p class="justify" data-i18n="sumP1">AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization.</p>
+          <p class="justify" data-i18n="sumP2">Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy. Skilled in structured rubric scoring, evidence-based evaluation rationales, taxonomy-based labeling, dataset validation, and linguistic quality assurance.</p>
+          <p class="justify" data-i18n="sumP3">Known for precise guideline execution, systematic error detection, and privacy-aware data handling. Holds a B.Sc. in Computer Science and Engineering from BRAC University and is immediately available for remote opportunities at 40+ hours per week.</p>
+          <div class="platforms">
+            <p class="lbl" data-i18n="platL">Platforms &amp; Tools</p>
+            <ul class="plat-chips" aria-label="Platforms and Tools"><li class="plat-chip">Outlier</li><li class="plat-chip">OneForma</li><li class="plat-chip">Scale AI</li><li class="plat-chip">RWS TrainAI</li><li class="plat-chip">Mindrift</li><li class="plat-chip">AfterQuery</li><li class="plat-chip">Microsoft Excel</li><li class="plat-chip">Word</li><li class="plat-chip">Google Sheets</li><li class="plat-chip">Google Docs</li><li class="plat-chip">SQL</li><li class="plat-chip">Canva</li></ul>
+          </div>
+        </div>
+        <aside class="snapshot">
+          <h3 data-i18n="snapT">Profile Snapshot</h3>
+          <dl>
+            <div class="fact"><dt>Location</dt><dd>Dhaka, Bangladesh</dd></div>
+            <div class="fact"><dt>Work Arrangement</dt><dd>Remote opportunities</dd></div>
+            <div class="fact"><dt>Availability</dt><dd>Immediate · 40+ hrs/week</dd></div>
+            <div class="fact"><dt>Experience</dt><dd>2022–2026 (5 years)</dd></div>
+            <div class="fact"><dt>Degree</dt><dd>B.Sc. in CSE, BRAC University</dd></div>
+            <div class="fact"><dt>Bengali</dt><dd>Native (BD &amp; IN variants)</dd></div>
+            <div class="fact"><dt>English</dt><dd>Advanced (US, UK &amp; AU usage)</dd></div>
+            <div class="fact"><dt>Safety Certification</dt><dd>100% (OneForma)</dd></div>
+          </dl>
+          <div class="snap-foot">
+            <button type="button" class="btn-brief" id="copy-brief-btn" data-i18n="copyBrief">Copy Recruiter Summary</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="band soft">
+      <div class="wrap">
+        <p class="kicker" data-i18n="skK">Core Skills</p>
+        <h2 class="sec-title" data-i18n="skT">Capabilities across the AI data lifecycle</h2>
+        <p class="sec-lead justify" data-i18n="skL">Comprehensive technical, linguistic, and quality assurance skills drawn directly from five years of project-based AI evaluation, transcription QA, localization, and multimodal annotation work.</p>
+        <div class="skills-grid">
+          <article class="skill-cell"><span class="skill-num mono">01</span><h3>AI Model Evaluation &amp; RLHF</h3><ul class="skill-list"><li>LLM response evaluation</li><li>Rubric-based scoring</li><li>Response ranking</li><li>Side-by-side model comparison</li><li>Prompt and instruction-following assessment</li><li>Factuality, relevance, clarity, completeness, and contextual accuracy</li><li>AI safety and harmful-content review</li><li>Evidence-based scoring rationales</li></ul></article>
+          <article class="skill-cell"><span class="skill-num mono">02</span><h3>Multimodal Annotation &amp; Data QA</h3><ul class="skill-list"><li>Text, audio, video, and image annotation</li><li>Multimodal content review</li><li>Image segmentation</li><li>Data labeling and classification</li><li>Taxonomy application</li><li>Annotation validation</li><li>Label accuracy</li><li>Dataset completeness, consistency, and quality audits</li></ul></article>
+          <article class="skill-cell"><span class="skill-num mono">03</span><h3>Speech, Audio &amp; Transcription QA</h3><ul class="skill-list"><li>Bengali speech transcription review</li><li>Transcript verification</li><li>Speaker-turn tagging</li><li>Disfluency and background-noise notation</li><li>Timing alignment</li><li>Punctuation and formatting checks</li><li>Source-audio fidelity</li><li>Transcription guideline compliance</li></ul></article>
+          <article class="skill-cell"><span class="skill-num mono">04</span><h3>Bengali Localization &amp; Linguistic Evaluation</h3><ul class="skill-list"><li>Bangladeshi and Indian Bengali language evaluation</li><li>Translation review and post-editing</li><li>Grammar and terminology validation</li><li>Meaning preservation</li><li>Cultural and contextual accuracy</li><li>Naturalness, readability, and regional usage assessment</li><li>English content review (US, UK, and Australian usage)</li></ul></article>
+          <article class="skill-cell"><span class="skill-num mono">05</span><h3>Quality Control, Research &amp; Guideline Execution</h3><ul class="skill-list"><li>Detailed guideline interpretation</li><li>Instruction and acceptance-criteria compliance</li><li>Systematic error identification</li><li>Fact-checking and online research</li><li>Privacy and PII-redaction awareness</li><li>Confidentiality</li><li>Document review</li><li>Data entry</li><li>Consistent quality across repetitive tasks</li></ul></article>
+          <article class="skill-cell"><span class="skill-num mono">06</span><h3>Image QA &amp; Visual Review</h3><ul class="skill-list"><li>Image annotation &amp; visual QA checks</li><li>Bounding-box tightness &amp; edge accuracy</li><li>Attribute tagging &amp; taxonomy compliance</li><li>Occlusion &amp; truncation flag verification</li><li>Image Editing QA &amp; retouching review</li><li>Artifact, halo &amp; seam inspection</li><li>Lighting, shadow &amp; color consistency</li><li>Guideline-based visual defect reporting</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" class="band bordered">
+      <div class="wrap">
+        <div class="head-flex">
+          <div>
+            <p class="kicker" data-i18n="hlK">Verified Project Highlights</p>
+            <h2 class="sec-title" data-i18n="hlT">Documented scope and quality standards</h2>
+            <p class="sec-lead justify" data-i18n="hlL">Select a workstream below to inspect verified deliverables, evaluation criteria, and documented outcomes reported across Appen Experts, TELUS Digital AI Community, and Outlier.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Project highlights">
+            <button class="tab-btn hl-tab" type="button" role="tab" aria-selected="true" data-target="hl-transcription">Transcription QA</button>
+            <button class="tab-btn hl-tab" type="button" role="tab" aria-selected="false" data-target="hl-sms">Bengali SMS QA</button>
+            <button class="tab-btn hl-tab" type="button" role="tab" aria-selected="false" data-target="hl-rlhf">RLHF &amp; Multimodal</button>
+          </div>
+        </div>
+
+        <article id="hl-transcription" class="panel hl-panel" role="tabpanel">
+          <div class="hp-head">
+            <div><p class="meta-line" style="margin:0;">Appen Experts · Short-term project · <span class="mono">Oct 2026 – Dec 2026</span></p><h3>Audio Transcription Quality Assurance</h3><p class="justify" style="margin:0;font-size:16px;color:var(--text-soft);max-width:68ch;">Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.</p></div>
+            <div class="hp-metric"><strong class="mono">50 hrs audited</strong><span style="font-size:13px;color:var(--muted);">Verified volume</span></div>
+          </div>
+          <div class="hp-cols">
+            <div class="hp-col"><h4>Key Responsibilities</h4><ul class="bullets"><li class="justify">Audited 50 hours of audio transcription for completeness, linguistic accuracy, timing alignment, punctuation, and formatting.</li><li class="justify">Verified speaker-turn labels and applied required notation for disfluencies and background noise to accurately reflect source audio.</li><li class="justify">Identified transcription and formatting inconsistencies, checked files against project guidelines, and maintained consistent quality across submissions.</li></ul></div>
+            <div class="hp-col"><h4>Quality Benchmarks</h4><ul class="checks"><li>✓ Speaker-turn label verification</li><li>✓ Disfluency &amp; background-noise notation</li><li>✓ Timing, punctuation &amp; formatting standards</li></ul></div>
+            <div class="hp-col"><h4>Documented Outcome</h4><p class="justify" style="margin:0;font-size:16px;font-weight:500;color:var(--heading);">Maintained consistent transcript quality and source-audio fidelity across all audited project submissions.</p></div>
+          </div>
+        </article>
+
+        <article id="hl-sms" class="panel hl-panel" role="tabpanel" hidden>
+          <div class="hp-head">
+            <div><p class="meta-line" style="margin:0;">TELUS Digital AI Community · Contract · <span class="mono">Aug 2026 – Oct 2026</span></p><h3>SMS Data Collection Quality Assurance</h3><p class="justify" style="margin:0;font-size:16px;color:var(--text-soft);max-width:68ch;">Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance, with a reported project accuracy rate of 95%.</p></div>
+            <div class="hp-metric"><strong class="mono">2,500 tasks · 95%</strong><span style="font-size:13px;color:var(--muted);">Verified volume</span></div>
+          </div>
+          <div class="hp-cols">
+            <div class="hp-col"><h4>Key Responsibilities</h4><ul class="bullets"><li class="justify">Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance.</li><li class="justify">Evaluated linguistic authenticity and regional usage across Bangladeshi and Indian Bengali variants.</li><li class="justify">Applied privacy and PII-redaction requirements during quality review and checked submissions for privacy-related issues and guideline compliance.</li></ul></div>
+            <div class="hp-col"><h4>Quality Benchmarks</h4><ul class="checks"><li>✓ 95% reported QA accuracy rate</li><li>✓ Privacy &amp; PII-redaction compliance</li><li>✓ Bangladeshi &amp; Indian Bengali authenticity</li></ul></div>
+            <div class="hp-col"><h4>Documented Outcome</h4><p class="justify" style="margin:0;font-size:16px;font-weight:500;color:var(--heading);">Delivered privacy-compliant, linguistically natural SMS submissions meeting project instructions at 95% reported QA accuracy.</p></div>
+          </div>
+        </article>
+
+        <article id="hl-rlhf" class="panel hl-panel" role="tabpanel" hidden>
+          <div class="hp-head">
+            <div><p class="meta-line" style="margin:0;">Outlier · Remote · <span class="mono">Jan 2026 – Jul 2026</span></p><h3>AI Data Annotation &amp; Rubric-Based LLM Evaluation</h3><p class="justify" style="margin:0;font-size:16px;color:var(--text-soft);max-width:68ch;">Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses using structured rubrics and side-by-side model comparisons.</p></div>
+            <div class="hp-metric"><strong class="mono">3,900 total items</strong><span style="font-size:13px;color:var(--muted);">Verified volume</span></div>
+          </div>
+          <div class="hp-cols">
+            <div class="hp-col"><h4>Key Responsibilities</h4><ul class="bullets"><li class="justify">Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.</li><li class="justify">Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks.</li><li class="justify">Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements.</li></ul></div>
+            <div class="hp-col"><h4>Quality Benchmarks</h4><ul class="checks"><li>✓ Taxonomy-based labeling &amp; acceptance criteria</li><li>✓ Side-by-side RLHF model comparison</li><li>✓ Evidence-based scoring rationales</li></ul></div>
+            <div class="hp-col"><h4>Documented Outcome</h4><p class="justify" style="margin:0;font-size:16px;font-weight:500;color:var(--heading);">Consistent label accuracy, completeness, and guideline-aligned RLHF evaluation across multimodal and bilingual tasks.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="volume" class="band soft">
+      <div class="wrap">
+        <div class="head-flex">
+          <div>
+            <p class="kicker" data-i18n="volK">Documented Task Volume</p>
+            <h2 class="sec-title" data-i18n="volT">Verified volume across modalities and QA queues</h2>
+            <p class="sec-lead justify" data-i18n="volL">Proportional breakdown of documented project task counts drawn directly from my resume. Audio transcription hours are displayed separately to keep units accurate.</p>
+          </div>
+          <div class="vol-total-box">
+            <strong class="mono">6,400</strong>
+            <span data-i18n="volTotal">Total documented item tasks</span>
+          </div>
+        </div>
+        <div class="vol-card">
+          <div class="vol-row">
+            <div><p class="vol-lbl">Bengali SMS Data QA</p><p class="vol-src">TELUS Digital AI Community · Aug–Oct 2026</p><p class="vol-ok">95% reported QA accuracy</p></div>
+            <div class="vol-track" role="progressbar" aria-valuenow="2500" aria-valuemin="0" aria-valuemax="2500" aria-label="Bengali SMS Data QA"><div class="vol-bar" style="width:100%;"></div></div>
+            <span class="vol-num mono">2,500</span>
+          </div>
+          <div class="vol-row">
+            <div><p class="vol-lbl">Audio Annotations</p><p class="vol-src">Outlier · Jan–Jul 2026</p></div>
+            <div class="vol-track" role="progressbar" aria-valuenow="2000" aria-valuemin="0" aria-valuemax="2500" aria-label="Audio Annotations"><div class="vol-bar" style="width:80%;"></div></div>
+            <span class="vol-num mono">2,000</span>
+          </div>
+          <div class="vol-row">
+            <div><p class="vol-lbl">AI-Generated Responses Evaluated</p><p class="vol-src">Outlier · Jan–Jul 2026</p></div>
+            <div class="vol-track" role="progressbar" aria-valuenow="1500" aria-valuemin="0" aria-valuemax="2500" aria-label="AI-Generated Responses Evaluated"><div class="vol-bar" style="width:60%;"></div></div>
+            <span class="vol-num mono">1,500</span>
+          </div>
+          <div class="vol-row">
+            <div><p class="vol-lbl">Video Annotations</p><p class="vol-src">Outlier · Jan–Jul 2026</p></div>
+            <div class="vol-track" role="progressbar" aria-valuenow="200" aria-valuemin="0" aria-valuemax="2500" aria-label="Video Annotations"><div class="vol-bar" style="width:8%;"></div></div>
+            <span class="vol-num mono">200</span>
+          </div>
+          <div class="vol-row">
+            <div><p class="vol-lbl">Multimodal Data QA Tasks</p><p class="vol-src">Outlier · Jan–Jul 2026</p></div>
+            <div class="vol-track" role="progressbar" aria-valuenow="200" aria-valuemin="0" aria-valuemax="2500" aria-label="Multimodal Data QA Tasks"><div class="vol-bar" style="width:8%;"></div></div>
+            <span class="vol-num mono">200</span>
+          </div>
+          <div class="vol-hours">
+            <div><p class="vol-lbl">Audio Transcription QA Audited</p><p class="vol-src">Appen Experts · Oct–Dec 2026 · Tracked separately in hours (not combined with item counts).</p></div>
+            <span class="mono" style="font-size:18px;font-weight:700;color:var(--blue);">50 hrs</span>
+          </div>
+        </div>
+        <p class="metrics-note justify"><strong style="color:var(--heading);" data-i18n="pmPrefix">Project metrics:</strong> Task volumes are approximate totals compiled from completed project assignments and submitted task counts; the 95% figure is the reported QA accuracy for the TELUS Digital project.</p>
+      </div>
+    </section>
+
+    <section id="methodology" class="band bordered">
+      <div class="wrap">
+        <p class="kicker" data-i18n="wfK">Evaluation &amp; QA Methodology</p>
+        <h2 class="sec-title" data-i18n="wfT">How I maintain accuracy from prompt to rationale</h2>
+        <p class="sec-lead justify" data-i18n="wfL" style="margin-bottom:34px;">A disciplined four-stage process applied across RLHF evaluation, multilingual localization, audio transcription QA, and multimodal annotation.</p>
+        <div class="wf-tabs" role="tablist" aria-label="QA methodology">
+          <button type="button" class="wf-tab" role="tab" aria-selected="true" data-target="wf-1"><span class="wf-n mono">01</span><span class="wf-t">Guidelines</span></button>
+          <button type="button" class="wf-tab" role="tab" aria-selected="false" data-target="wf-2"><span class="wf-n mono">02</span><span class="wf-t">Modality &amp; Privacy</span></button>
+          <button type="button" class="wf-tab" role="tab" aria-selected="false" data-target="wf-3"><span class="wf-n mono">03</span><span class="wf-t">Rubric Scoring</span></button>
+          <button type="button" class="wf-tab" role="tab" aria-selected="false" data-target="wf-4"><span class="wf-n mono">04</span><span class="wf-t">Rationale</span></button>
+        </div>
+        <article class="wf-panel" id="wf-1" role="tabpanel">
+          <div class="wf-left">
+            <span class="mono" style="font-size:13px;font-weight:600;color:var(--blue);">01</span>
+            <h3>Guideline &amp; Taxonomy Calibration</h3>
+            <p class="justify">Map every prompt instruction, negative constraint, acceptance criterion, and target regional variant before scoring or labeling.</p>
+            <div class="wf-out"><div class="lbl" data-i18n="wfOut">Expected Output</div><p>Clear evaluation checklist anchored to the project specification</p></div>
+          </div>
+          <div class="wf-right">
+            <h4 data-i18n="wfChk">Quality Checks</h4>
+            <ul>
+              <li>Parse explicit constraints, formatting rules, and edge-case definitions</li>
+              <li>Confirm target variant: Bangladeshi Bengali, Indian Bengali, or US/UK/AU English</li>
+              <li>Align label definitions with task-specific taxonomies</li>
+            </ul>
+          </div>
+        </article>
+        <article class="wf-panel" id="wf-2" role="tabpanel" hidden>
+          <div class="wf-left">
+            <span class="mono" style="font-size:13px;font-weight:600;color:var(--blue);">02</span>
+            <h3>Modality, Fidelity &amp; Privacy Review</h3>
+            <p class="justify">Inspect text, audio, video, and image inputs for source fidelity, speaker-turn accuracy, timing alignment, and PII-redaction compliance.</p>
+            <div class="wf-out"><div class="lbl" data-i18n="wfOut">Expected Output</div><p>Policy-compliant, error-checked annotations and transcripts</p></div>
+          </div>
+          <div class="wf-right">
+            <h4 data-i18n="wfChk">Quality Checks</h4>
+            <ul>
+              <li>Check disfluency, background-noise notation, and punctuation accuracy</li>
+              <li>Screen submissions for personal identifiable information (PII) and confidentiality rules</li>
+              <li>Audit dataset completeness and consistent label formatting</li>
+            </ul>
+          </div>
+        </article>
+        <article class="wf-panel" id="wf-3" role="tabpanel" hidden>
+          <div class="wf-left">
+            <span class="mono" style="font-size:13px;font-weight:600;color:var(--blue);">03</span>
+            <h3>Comparative Rubric Scoring &amp; Audits</h3>
+            <p class="justify">Evaluate model outputs side by side across factuality, relevance, clarity, completeness, safety, and linguistic naturalness.</p>
+            <div class="wf-out"><div class="lbl" data-i18n="wfOut">Expected Output</div><p>Calibrated numeric scores and defensible preference rankings</p></div>
+          </div>
+          <div class="wf-right">
+            <h4 data-i18n="wfChk">Quality Checks</h4>
+            <ul>
+              <li>Verify factual claims through targeted online research and cross-checking</li>
+              <li>Distinguish natural regional phrasing from literal translationese</li>
+              <li>Apply harmful-content and AI safety conformity guidelines rigorously</li>
+            </ul>
+          </div>
+        </article>
+        <article class="wf-panel" id="wf-4" role="tabpanel" hidden>
+          <div class="wf-left">
+            <span class="mono" style="font-size:13px;font-weight:600;color:var(--blue);">04</span>
+            <h3>Evidence-Based Rationale &amp; QA Sign-Off</h3>
+            <p class="justify">Document concise, traceable justifications highlighting concrete strengths, omissions, factual errors, and guideline deviations.</p>
+            <div class="wf-out"><div class="lbl" data-i18n="wfOut">Expected Output</div><p>Audit-ready RLHF rationale supporting downstream model tuning</p></div>
+          </div>
+          <div class="wf-right">
+            <h4 data-i18n="wfChk">Quality Checks</h4>
+            <ul>
+              <li>Cite exact text spans, timestamps, or guideline clauses behind each score</li>
+              <li>Re-check formatting, completeness, and consistency prior to submission</li>
+              <li>Maintain reproducible quality across high-volume repetitive queues</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="evaluation" class="band soft">
+      <div class="wrap">
+        <div class="head-flex">
+          <div>
+            <p class="kicker" data-i18n="rlhfK">Sample RLHF Evaluation Showcase</p>
+            <h2 class="sec-title" data-i18n="rlhfT">How I score and justify AI model outputs</h2>
+            <p class="sec-lead justify" data-i18n="rlhfL">Fictional, de-identified examples illustrating my side-by-side comparison workflow, rubric scoring, and evidence-based rationale writing—zero confidential client data.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Sample evaluations">
+            <button class="tab-btn rlhf-tab" type="button" role="tab" aria-selected="true" data-target="rlhf-bn">Bengali Localization</button>
+            <button class="tab-btn rlhf-tab" type="button" role="tab" aria-selected="false" data-target="rlhf-en">Instruction &amp; Factuality</button>
+          </div>
+        </div>
+
+        <article id="rlhf-bn" class="panel rlhf-panel" role="tabpanel">
+          <div class="hp-head" style="flex-direction:column;gap:14px;">
+            <p class="meta-line" style="margin:0;">Illustrative Sample · Regional Variant &amp; Tone</p>
+            <p class="justify" style="margin:0;font-size:16px;font-weight:500;color:var(--heading);"><strong>Prompt:</strong> Write a polite two-sentence Bangladeshi Bengali SMS notifying a customer that their parcel delivery has been rescheduled to tomorrow afternoon due to rain.</p>
+          </div>
+          <div class="rlhf-split">
+            <div class="rlhf-col preferred">
+              <div class="rlhf-head"><h4>Response A</h4><span class="rlhf-score-tag mono">Preferred · 20/20</span></div>
+              <p class="rlhf-text">প্রিয় গ্রাহক, বৃষ্টির কারণে আপনার পার্সেলের ডেলিভারি আগামীকাল দুপুরের পর নির্ধারণ করা হয়েছে। সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত; যেকোনো প্রয়োজনে আমাদের হেল্পলাইনে যোগাযোগ করুন।</p>
+            </div>
+            <div class="rlhf-col">
+              <div class="rlhf-head"><h4>Response B</h4><span class="rlhf-score-tag mono">11/20</span></div>
+              <p class="rlhf-text">হ্যালো কাস্টমার, বৃষ্টি হওয়ার দরুন আপনার প্যাকেজ আজকে পৌঁছানো সম্ভবপর হচ্ছে না। আমরা কালকে পরের বেলাতে এটি পুনঃনির্ধারণ করছি এবং আশা করছি আপনি বুঝবেন। ধন্যবাদ!</p>
+            </div>
+          </div>
+          <div class="rlhf-bottom">
+            <div class="hp-col">
+              <h4>Rubric Scorecard (1–5)</h4>
+              <div class="rubric-wrap"><table class="rubric-tbl">
+                <thead><tr><th data-i18n="rlhfCrit">Criterion</th><th class="num mono">A</th><th class="num mono">B</th></tr></thead>
+                <tbody>
+                  <tr><td>Regional Naturalness</td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td><td class="num mono">2/5<span class="rubric-bar"><i style="width:40%"></i></span></td></tr>
+                  <tr><td>Instruction Adherence</td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td><td class="num mono">3/5<span class="rubric-bar"><i style="width:60%"></i></span></td></tr>
+                  <tr><td>Tone &amp; Courtesy</td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td><td class="num mono">3/5<span class="rubric-bar"><i style="width:60%"></i></span></td></tr>
+                  <tr><td>Clarity &amp; Readability</td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td><td class="num mono">3/5<span class="rubric-bar"><i style="width:60%"></i></span></td></tr>
+                  <tr class="total"><td>Total</td><td class="num mono hi">20/20</td><td class="num mono">11/20</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div class="hp-col">
+              <p class="kicker" style="margin-bottom:6px;">Preferred Response: Response A</p>
+              <h4 style="font-size:18px;color:var(--heading);letter-spacing:0;">Evidence-Based Rationale</h4>
+              <p class="justify" style="margin:0;font-size:15.5px;line-height:1.78;color:var(--text-soft);">Response A is clearly preferred. It uses natural, idiomatic Bangladeshi Bengali ("প্রিয় গ্রাহক", "আগামীকাল দুপুরের পর"), keeps the exact two-sentence constraint, and conveys both the weather cause and apology professionally. Response B reads as awkward translationese ("সম্ভবপর হচ্ছে না", "কালকে পরের বেলাতে"), breaks the two-sentence limit with a third fragment ("ধন্যবাদ!"), and uses less polished customer-service wording.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="rlhf-en" class="panel rlhf-panel" role="tabpanel" hidden>
+          <div class="hp-head" style="flex-direction:column;gap:14px;">
+            <p class="meta-line" style="margin:0;">Illustrative Sample · Rubric-Based LLM Evaluation</p>
+            <p class="justify" style="margin:0;font-size:16px;font-weight:500;color:var(--heading);"><strong>Prompt:</strong> In strictly 3 bullet points (each under 18 words), explain why PII redaction matters when preparing conversational text datasets for AI training. Do not include an intro or outro sentence.</p>
+          </div>
+          <div class="rlhf-split">
+            <div class="rlhf-col">
+              <div class="rlhf-head"><h4>Response A</h4><span class="rlhf-score-tag mono">15/20</span></div>
+              <p class="rlhf-text">Sure! Here is why PII redaction is important:
+• It removes names, phones, and addresses so user identities stay protected during dataset review.
+• It reduces the risk of models memorizing and leaking sensitive personal details later.
+• It helps teams stay compliant with privacy regulations and internal data-handling guidelines.
+Hope this helps!</p>
+            </div>
+            <div class="rlhf-col preferred">
+              <div class="rlhf-head"><h4>Response B</h4><span class="rlhf-score-tag mono">Preferred · 20/20</span></div>
+              <p class="rlhf-text">• Removes names, numbers, and addresses to protect individual user identities during annotation.
+• Prevents models from memorizing and accidentally exposing sensitive personal information in future outputs.
+• Supports compliance with privacy rules and responsible dataset-governance standards across evaluation teams.</p>
+            </div>
+          </div>
+          <div class="rlhf-bottom">
+            <div class="hp-col">
+              <h4>Rubric Scorecard (1–5)</h4>
+              <div class="rubric-wrap"><table class="rubric-tbl">
+                <thead><tr><th data-i18n="rlhfCrit">Criterion</th><th class="num mono">A</th><th class="num mono">B</th></tr></thead>
+                <tbody>
+                  <tr><td>Negative Constraint Adherence</td><td class="num mono">2/5<span class="rubric-bar"><i style="width:40%"></i></span></td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td></tr>
+                  <tr><td>Word-Count Precision</td><td class="num mono">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td><td class="num mono">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td></tr>
+                  <tr><td>Factuality &amp; Completeness</td><td class="num mono">4/5<span class="rubric-bar"><i style="width:80%"></i></span></td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td></tr>
+                  <tr><td>Clarity &amp; Conciseness</td><td class="num mono">4/5<span class="rubric-bar"><i style="width:80%"></i></span></td><td class="num mono hi">5/5<span class="rubric-bar"><i style="width:100%"></i></span></td></tr>
+                  <tr class="total"><td>Total</td><td class="num mono">15/20</td><td class="num mono hi">20/20</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div class="hp-col">
+              <p class="kicker" style="margin-bottom:6px;">Preferred Response: Response B</p>
+              <h4 style="font-size:18px;color:var(--heading);letter-spacing:0;">Evidence-Based Rationale</h4>
+              <p class="justify" style="margin:0;font-size:15.5px;line-height:1.78;color:var(--text-soft);">Response B is preferred because it satisfies every hard constraint: exactly three bullets, each under 18 words (12, 13, and 12 words), with zero preamble or closing filler. Both models cover privacy, memorization risk, and compliance accurately, but Response A explicitly violates the negative constraint by adding both an intro sentence ("Sure! Here is...") and an outro ("Hope this helps!").</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="retouching" class="band bordered">
+      <div class="wrap">
+        <div class="sec-row">
+          <div class="sec-head" style="margin-bottom:0;">
+            <p class="kicker" data-i18n="retK">Visual QA, Retouching &amp; Compositing Showcase</p>
+            <h2 data-i18n="retT">Before-and-after retouching and compositing precision</h2>
+            <p class="lead justify" data-i18n="retL">Illustrative demonstrations showcasing texture-preserving portrait retouching, commercial product compositing, architectural day-to-dusk cleanup, and structured visual QA checks—zero confidential client data.</p>
+          </div>
+          <div class="tablist" role="tablist" aria-label="Retouching Showcase">
+            <button class="tab-btn rt-tab" type="button" role="tab" aria-selected="true" data-target="rt-portrait">Portrait Retouching</button>
+            <button class="tab-btn rt-tab" type="button" role="tab" aria-selected="false" data-target="rt-product">Product Compositing</button>
+            <button class="tab-btn rt-tab" type="button" role="tab" aria-selected="false" data-target="rt-arch">Day-to-Dusk &amp; Cleanup</button>
+          </div>
+        </div>
+
+        <article class="rt-card rt-panel" id="rt-portrait" role="tabpanel">
+          <div class="rt-grid">
+            <div class="rt-left">
+              <div class="rt-stage" data-split="50">
+                <img src="./portrait-after.jpg" alt="Retouched commercial studio portrait with preserved natural skin texture" draggable="false" />
+                <div class="rt-before-wrap" style="clip-path:inset(0 50% 0 0);">
+                  <img src="./portrait-before.jpg" alt="Unretouched studio portrait before frequency-separation cleanup" draggable="false" />
+                </div>
+                <span class="rt-tag before" data-i18n="retB">Before</span>
+                <span class="rt-tag after" data-i18n="retA">After</span>
+                <div class="rt-line" style="left:50%;"><span class="rt-handle">⇄</span></div>
+                <input class="rt-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after portrait retouching" />
+              </div>
+              <div class="rt-bar">
+                <p class="rt-hint" data-i18n="retHint">Drag slider or use arrow keys to compare</p>
+                <div class="rt-presets">
+                  <button class="rt-preset" type="button" data-val="100">Before</button>
+                  <button class="rt-preset active" type="button" data-val="50">50 / 50</button>
+                  <button class="rt-preset" type="button" data-val="0">After</button>
+                </div>
+              </div>
+            </div>
+            <div class="rt-info">
+              <div>
+                <p class="rt-disc">Illustrative Demonstration · Editorial Beauty &amp; Studio Cleanup</p>
+                <h3>Frequency-Separation Portrait Retouching</h3>
+                <p class="rt-sum">Demonstrates commercial studio retouching that removes distracting blemishes, flyaway hairs, garment lint, and backdrop creases while strictly preserving authentic skin pores and natural facial structure.</p>
+              </div>
+              <div class="rt-blk">
+                <h4 data-i18n="retTech">Techniques Applied</h4>
+                <ul class="rt-list">
+                  <li><span class="ck">✓</span><span>Texture-preserving blemish, redness, and under-eye shadow balancing</span></li>
+                  <li><span class="ck">✓</span><span>Fine flyaway hair cleanup while keeping an authentic silhouette</span></li>
+                  <li><span class="ck">✓</span><span>Blazer lint removal and seamless studio backdrop smoothing</span></li>
+                  <li><span class="ck">✓</span><span>Subtle key-light sculpting, eye catchlight clarity, and editorial color grade</span></li>
+                </ul>
+              </div>
+              <div class="rt-blk">
+                <h4 data-i18n="retQa">Visual QA Verification</h4>
+                <ul class="rt-list">
+                  <li><span class="qa">●</span><span>Zero over-smoothing or plastic skin artifacts at 100% zoom inspection</span></li>
+                  <li><span class="qa">●</span><span>Consistent skin-tone harmony between face, neck, and ears</span></li>
+                  <li><span class="qa">●</span><span>No haloing along hairline edges or blazer shoulders</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rt-card rt-panel" id="rt-product" role="tabpanel" hidden>
+          <div class="rt-grid">
+            <div class="rt-left">
+              <div class="rt-stage" data-split="50">
+                <img src="./product-after.jpg" alt="Retouched and composited perfume bottle on wet dark slate with amber caustics" draggable="false" />
+                <div class="rt-before-wrap" style="clip-path:inset(0 50% 0 0);">
+                  <img src="./product-before.jpg" alt="Raw flat-lit glass perfume bottle on plain grey paper sweep before compositing" draggable="false" />
+                </div>
+                <span class="rt-tag before" data-i18n="retB">Before</span>
+                <span class="rt-tag after" data-i18n="retA">After</span>
+                <div class="rt-line" style="left:50%;"><span class="rt-handle">⇄</span></div>
+                <input class="rt-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after product compositing" />
+              </div>
+              <div class="rt-bar">
+                <p class="rt-hint" data-i18n="retHint">Drag slider or use arrow keys to compare</p>
+                <div class="rt-presets">
+                  <button class="rt-preset" type="button" data-val="100">Before</button>
+                  <button class="rt-preset active" type="button" data-val="50">50 / 50</button>
+                  <button class="rt-preset" type="button" data-val="0">After</button>
+                </div>
+              </div>
+            </div>
+            <div class="rt-info">
+              <div>
+                <p class="rt-disc">Illustrative Demonstration · Luxury Packshot &amp; Relighting</p>
+                <h3>Glass Cleanup, Background Composite &amp; Relighting</h3>
+                <p class="rt-sum">Transforms a flat raw packshot into a moody commercial advertising composite by removing dust and glare, masking clean glass edges, grounding the bottle on wet volcanic slate, and painting realistic amber caustics.</p>
+              </div>
+              <div class="rt-blk">
+                <h4 data-i18n="retTech">Techniques Applied</h4>
+                <ul class="rt-list">
+                  <li><span class="ck">✓</span><span>Dust-speck removal across matte black cap and transparent glass edges</span></li>
+                  <li><span class="ck">✓</span><span>Clean alpha extraction preserving refraction through liquid and glass walls</span></li>
+                  <li><span class="ck">✓</span><span>Wet volcanic slate surface composite with moody atmospheric backdrop</span></li>
+                  <li><span class="ck">✓</span><span>Painted amber backlighting, realistic contact shadows, and water caustics</span></li>
+                </ul>
+              </div>
+              <div class="rt-blk">
+                <h4 data-i18n="retQa">Visual QA Verification</h4>
+                <ul class="rt-list">
+                  <li><span class="qa">●</span><span>Contact shadow density matches light direction and bottle weight</span></li>
+                  <li><span class="qa">●</span><span>Specular rim highlights align consistently with background glow</span></li>
+                  <li><span class="qa">●</span><span>Zero fringe pixels or color contamination along glass silhouette</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="rt-card rt-panel" id="rt-arch" role="tabpanel" hidden>
+          <div class="rt-grid">
+            <div class="rt-left">
+              <div class="rt-stage" data-split="50">
+                <img src="./arch-after.jpg" alt="Twilight day-to-dusk retouched concrete villa with warm interior lights and clean sky" draggable="false" />
+                <div class="rt-before-wrap" style="clip-path:inset(0 50% 0 0);">
+                  <img src="./arch-before.jpg" alt="Overcast modern concrete villa with power lines and orange traffic cone before retouching" draggable="false" />
+                </div>
+                <span class="rt-tag before" data-i18n="retB">Before</span>
+                <span class="rt-tag after" data-i18n="retA">After</span>
+                <div class="rt-line" style="left:50%;"><span class="rt-handle">⇄</span></div>
+                <input class="rt-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after architectural day-to-dusk retouching" />
+              </div>
+              <div class="rt-bar">
+                <p class="rt-hint" data-i18n="retHint">Drag slider or use arrow keys to compare</p>
+                <div class="rt-presets">
+                  <button class="rt-preset" type="button" data-val="100">Before</button>
+                  <button class="rt-preset active" type="button" data-val="50">50 / 50</button>
+                  <button class="rt-preset" type="button" data-val="0">After</button>
+                </div>
+              </div>
+            </div>
+            <div class="rt-info">
+              <div>
+                <p class="rt-disc">Illustrative Demonstration · Architectural Retouching</p>
+                <h3>Object Removal, Sky Replacement &amp; Twilight Relighting</h3>
+                <p class="rt-sum">Converts an overcast architectural shot into a twilight hero image by erasing overhead wires and street clutter, replacing the sky, balancing interior window glow, and keeping foreground wet asphalt physically authentic.</p>
+              </div>
+              <div class="rt-blk">
+                <h4 data-i18n="retTech">Techniques Applied</h4>
+                <ul class="rt-list">
+                  <li><span class="ck">✓</span><span>Clean removal of overhead utility wires, pole, and foreground traffic cone</span></li>
+                  <li><span class="ck">✓</span><span>Natural twilight blue-hour sky replacement with warm horizon blending</span></li>
+                  <li><span class="ck">✓</span><span>Balanced interior window illumination and exterior architectural uplighting</span></li>
+                  <li><span class="ck">✓</span><span>Perspective-accurate reflection blending confined strictly inside the pool</span></li>
+                </ul>
+              </div>
+              <div class="rt-blk">
+                <h4 data-i18n="retQa">Visual QA Verification</h4>
+                <ul class="rt-list">
+                  <li><span class="qa">●</span><span>Foreground asphalt road preserved realistically with zero false reflections</span></li>
+                  <li><span class="qa">●</span><span>Straight architectural verticals and roofline edges free of cloning artifacts</span></li>
+                  <li><span class="qa">●</span><span>Cool sky ambient light balanced cleanly against warm interior color temperature</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <p class="note-line justify" data-i18n="retNote">Note: These pairs are illustrative demonstration samples created to highlight retouching, compositing, and visual QA standards rather than confidential client deliveries.</p>
+      </div>
+    </section>
+
+    <section id="annotation" class="band bordered" style="background:var(--bg-soft);">
+      <div class="wrap">
+        <div class="sec-row">
+          <div class="sec-head" style="margin-bottom:0;">
+            <p class="kicker" data-i18n="anK">Image Annotation &amp; Visual QA Showcase</p>
+            <h2 data-i18n="anT">Precision bounding boxes, attributes, and QA audits</h2>
+            <p class="lead justify" data-i18n="anL">Interactive computer-vision demonstrations showing tight 2D bounding-box labeling, structured attribute tagging, nested PPE schemas, and guideline-based QA audit flags—zero confidential client data.</p>
+          </div>
+          <div class="tablist" role="tablist" aria-label="Image Annotation Showcase">
+            <button class="tab-btn an-tab" type="button" role="tab" aria-selected="true" data-sample="street-detection">Street Detection</button>
+            <button class="tab-btn an-tab" type="button" role="tab" aria-selected="false" data-sample="retail-attributes">Product Attributes</button>
+            <button class="tab-btn an-tab" type="button" role="tab" aria-selected="false" data-sample="warehouse-ppe">Warehouse PPE QA</button>
+          </div>
+        </div>
+        <article class="an-card" id="an-root" aria-live="polite">
+          <div class="an-grid">
+            <div class="an-left">
+              <div class="an-stage">
+                <img id="an-img" src="./anno-street.jpg" alt="Annotated sample scene" draggable="false" />
+                <svg id="an-svg" viewBox="0 0 1200 896" role="group" aria-label="Annotation overlay"></svg>
+              </div>
+              <div class="an-bar">
+                <div class="an-toggles">
+                  <button type="button" class="an-tgl" id="an-tgl-boxes" aria-pressed="true" data-i18n="anBoxes">Bounding Boxes</button>
+                  <button type="button" class="an-tgl" id="an-tgl-labels" aria-pressed="true" data-i18n="anLabels">Labels</button>
+                  <button type="button" class="an-tgl flag" id="an-tgl-flags" aria-pressed="true" data-i18n="anFlags">Highlight QA Flags</button>
+                </div>
+              </div>
+              <div class="an-chips-wrap">
+                <p class="an-chips-hint" data-i18n="anPrompt">Click any box on the image or object chip below to inspect its taxonomy attributes and QA note.</p>
+                <div class="an-chips" id="an-chips"></div>
+              </div>
+            </div>
+            <div class="an-info">
+              <div>
+                <p class="an-disc" id="an-disc"></p>
+                <h3 id="an-title"></h3>
+                <p class="an-sum" id="an-sum"></p>
+              </div>
+              <dl class="an-kpis">
+                <div><dt data-i18n="anStTotal">Objects</dt><dd class="mono" id="an-k-total">0</dd></div>
+                <div><dt data-i18n="anStOk">Verified</dt><dd class="mono" id="an-k-ok" style="color:var(--green);">0</dd></div>
+                <div><dt data-i18n="anStFlag">QA Flagged</dt><dd class="mono" id="an-k-flag" style="color:#b45309;">0</dd></div>
+                <div><dt data-i18n="anStCls">Classes</dt><dd class="mono" id="an-k-cls" style="color:var(--blue);">0</dd></div>
+              </dl>
+              <div class="an-insp">
+                <div class="an-insp-head">
+                  <div>
+                    <p class="an-insp-id mono" id="an-insp-id"></p>
+                    <h4 id="an-insp-title"></h4>
+                  </div>
+                  <span class="an-badge ok" id="an-insp-status"></span>
+                </div>
+                <p class="an-bbox mono" id="an-insp-bbox"></p>
+                <p class="an-sub" data-i18n="anAttrT">Labeled Attributes</p>
+                <dl class="an-attrs" id="an-insp-attrs"></dl>
+                <p class="an-sub" data-i18n="anNoteT">Auditor Note</p>
+                <p class="an-note" id="an-insp-note"></p>
+              </div>
+              <div class="an-qa">
+                <h4 class="an-sub" data-i18n="anQaT">Scene QA Verification</h4>
+                <ul id="an-qa-list"></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <p class="note-line justify" data-i18n="anNote">Note: These scenes are illustrative demonstration samples created to highlight bounding-box tightness, taxonomy discipline, and visual QA review standards rather than confidential client datasets.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="band soft">
+      <div class="wrap">
+        <p class="kicker" data-i18n="projK">Featured Web Project</p>
+        <h2 class="sec-title" data-i18n="projT">Built &amp; launched on the web</h2>
+        <p class="sec-lead justify" data-i18n="projL">Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.</p>
+        <a class="proj-card" href="https://mozahar34.github.io/kidol/" target="_blank" rel="noopener noreferrer" aria-label="KidOL — Visit Website">
+          <div class="proj-art">
+            <img src="./kidol-emblem.png" alt="KidOL emblem — playful illustrated kids with a graduation cap, open storybook, and star" loading="lazy">
+          </div>
+          <div class="proj-content">
+            <div>
+              <p class="proj-cat" data-i18n="projCat">Live Web Project</p>
+              <h3>KidOL</h3>
+              <p class="proj-sub justify" data-i18n="projSub">Original watercolor storybook art &amp; expressive voice narration for kids.</p>
+            </div>
+            <div class="proj-foot">
+              <span class="proj-tags" data-i18n="projTags">Storybook Web App · Watercolor Art · Voice Narration</span>
+              <span class="proj-btn" data-i18n="visitSite">Visit Website ↗</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="experience" class="band bordered">
+      <div class="wrap">
+        <div class="head-flex">
+          <div>
+            <p class="kicker" data-i18n="expK">Professional Experience</p>
+            <h2 class="sec-title" data-i18n="expT">Career history (2022–2026)</h2>
+          </div>
+          <div class="tabs" role="group" aria-label="Filter experience">
+            <button class="tab-btn filter-btn" type="button" aria-pressed="true" data-filter="All">All</button>
+            <button class="tab-btn filter-btn" type="button" aria-pressed="false" data-filter="Short-term project">Short-term project</button>
+            <button class="tab-btn filter-btn" type="button" aria-pressed="false" data-filter="Contract">Contract</button>
+            <button class="tab-btn filter-btn" type="button" aria-pressed="false" data-filter="Remote">Remote</button>
+            <button class="tab-btn filter-btn" type="button" aria-pressed="false" data-filter="Self-Employed">Self-Employed</button>
+          </div>
+        </div>
+        <div class="exp-list">
+          <article class="exp-row" data-type="Short-term project"><div><h3 class="exp-org">Appen Experts</h3><p class="exp-date mono">Oct 2026 – Dec 2026</p><p class="exp-type">Short-term project</p></div><div><h4 class="exp-role">Transcription QA</h4><ul class="exp-bullets"><li class="justify">Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.</li><li class="justify">Verified speaker-turn labels and applied required notation for disfluencies and background noise to ensure transcripts accurately reflected source audio and annotation instructions.</li><li class="justify">Identified transcription and formatting inconsistencies, checked files against project guidelines, and maintained consistent quality across submissions.</li></ul></div></article>
+          <article class="exp-row" data-type="Contract"><div><h3 class="exp-org">TELUS Digital AI Community</h3><p class="exp-date mono">Aug 2026 – Oct 2026</p><p class="exp-type">Contract</p></div><div><h4 class="exp-role">SMS Data Collection Quality Assurance</h4><ul class="exp-bullets"><li class="justify">Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance, with a reported project accuracy rate of 95%.</li><li class="justify">Evaluated linguistic authenticity and regional usage across Bangladeshi and Indian Bengali, ensuring messages were natural, contextually appropriate, and consistent with the intended variant.</li><li class="justify">Applied privacy and PII-redaction requirements during quality review and checked submissions for privacy-related issues and guideline compliance.</li></ul></div></article>
+          <article class="exp-row" data-type="Remote"><div><h3 class="exp-org">Outlier</h3><p class="exp-date mono">Jan 2026 – Jul 2026</p><p class="exp-type">Remote</p></div><div><h4 class="exp-role">AI Data Annotation &amp; Evaluation Contributor</h4><ul class="exp-bullets"><li class="justify">Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks, following task-specific taxonomies, labeling rules, and acceptance criteria.</li><li class="justify">Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks.</li><li class="justify">Applied structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.</li><li class="justify">Wrote concise, evidence-based scoring rationales that identified strengths, errors, omissions, and deviations from task requirements to support consistent RLHF evaluation.</li><li class="justify">Reviewed multimodal content and annotation outputs for label accuracy, consistency, completeness, and alignment with project guidelines.</li></ul></div></article>
+          <article class="exp-row" data-type="Contract"><div><h3 class="exp-org">RWS</h3><p class="exp-date mono">Jul 2025 – Dec 2025</p><p class="exp-type">Contract</p></div><div><h4 class="exp-role">Bengali Localization &amp; Data Evaluator</h4><ul class="exp-bullets"><li class="justify">Reviewed Bengali source and translated content for grammar, linguistic accuracy, clarity, terminology, and cultural relevance across Bangladeshi and Indian Bengali usage.</li><li class="justify">Performed terminology validation, localization checks, and post-editing to identify language inconsistencies and improve naturalness, readability, and suitability.</li><li class="justify">Checked translated materials for meaning preservation, contextual accuracy, consistent language usage, and alignment with localization requirements.</li></ul></div></article>
+          <article class="exp-row" data-type="Self-Employed"><div><h3 class="exp-org">Self-Employed</h3><p class="exp-date mono">Jan 2022 – Present</p><p class="exp-type">Self-Employed</p></div><div><h4 class="exp-role">Freelance AI Training, Annotation &amp; Bengali Language Work</h4><ul class="exp-bullets"><li class="justify">Completed 200+ freelance jobs across 100+ projects involving AI training, language evaluation, and data annotation, adapting to project-specific guidelines, quality standards, and deliverables.</li><li class="justify">Evaluated AI-generated responses against project rubrics for factual and contextual accuracy, relevance, clarity, completeness, and instruction adherence.</li><li class="justify">Annotated text, audio, and image datasets for AI training workflows, applying labeling instructions and validating submissions for completeness, accuracy, and consistency.</li><li class="justify">Performed image annotation and visual QA checks against project guidelines.</li><li class="justify">Reviewed Bengali localization, translation, chatbot dialogue, prompts, and AI-generated responses for terminology, grammar, cultural nuance, readability, and natural phrasing across Bangladeshi and Indian Bengali variants.</li><li class="justify">Conducted online research and fact-checking and completed data-entry and document-review tasks in line with project instructions, quality expectations, and confidentiality requirements.</li></ul></div></article>
+        </div>
+        <p class="metrics-note justify"><strong style="color:var(--heading);" data-i18n="pmPrefix">Project metrics:</strong> Task volumes are approximate totals compiled from completed project assignments and submitted task counts; the 95% figure is the reported QA accuracy for the TELUS Digital project.</p>
+      </div>
+    </section>
+
+    <section id="certifications" class="band soft">
+      <div class="wrap">
+        <p class="kicker" data-i18n="certK">Selected Certifications &amp; Assessments</p>
+        <h2 class="sec-title" data-i18n="certT">Verified credentials and platform assessments</h2>
+        <p class="sec-lead justify" data-i18n="certL">Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements. Selected credentials are highlighted below.</p>
+        <article class="cert-featured">
+          <div>
+            <p class="cert-featured-meta">OneForma<span class="sep">·</span><span class="mono" style="color:#cbd5e1;">01</span></p>
+            <h3>Harmful Content Conformity Certification</h3>
+          </div>
+          <p class="cert-featured-score mono">100% score</p>
+        </article>
+        <div class="cert-grid">
+          <article class="cert-card">
+            <button type="button" class="cert-thumb-btn" data-cert-idx="0" aria-label="View Certificate: OneForma Community — AI Expert Foundations Pathway">
+              <div class="cert-thumb-box"><img src="./cert-oneforma.png" alt="OneForma Community Certificate of Completion — AI Expert Foundations Pathway for Md Mozaharul Islam" loading="lazy"></div>
+              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
+            </button>
+            <div class="cert-body">
+              <div>
+                <div class="cert-top"><span class="cert-issuer">OneForma Community</span><span class="cert-idx mono">02</span></div>
+                <h3>AI Expert Foundations Pathway</h3>
+                <p class="cert-meta-id mono">October 17, 2026 · ID: qgz9lge0u9</p>
+              </div>
+              <div class="cert-foot"><span class="cert-date mono">Oct 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="0" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://community.oneforma.com/public/certificate/qgz9lge0u9" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <button type="button" class="cert-thumb-btn" data-cert-idx="1" aria-label="View Certificate: Mercor — Introduction to AI Agent">
+              <div class="cert-thumb-box"><div class="vc-wrap" id="vc-slot-mercor"></div></div>
+              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
+            </button>
+            <div class="cert-body">
+              <div>
+                <div class="cert-top"><span class="cert-issuer">Mercor</span><span class="cert-idx mono">03</span></div>
+                <h3>Introduction to AI Agent</h3>
+                <p class="cert-meta-id mono">October 10, 2026 · ID: MRC-2026-T2CRV6JD</p>
+              </div>
+              <div class="cert-foot"><span class="cert-date mono">Oct 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="1" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <button type="button" class="cert-thumb-btn" data-cert-idx="2" aria-label="View Certificate: Sovrano AI — AI Training and Evaluation: The Basics">
+              <div class="cert-thumb-box"><div class="vc-wrap" id="vc-slot-sovrano"></div></div>
+              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
+            </button>
+            <div class="cert-body">
+              <div>
+                <div class="cert-top"><span class="cert-issuer">Sovrano AI</span><span class="cert-idx mono">04</span></div>
+                <h3>AI Training and Evaluation: The Basics</h3>
+                <p class="cert-meta-id mono">December 14, 2026 · ID: SOV-S35HSAAE</p>
+              </div>
+              <div class="cert-foot"><span class="cert-date mono">Dec 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="2" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&amp;utm_source=user&amp;utm_medium=referral&amp;utm_campaign=certificateShare" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            </div>
+          </article>
+
+          <article class="cert-card">
+            <button type="button" class="cert-thumb-btn" data-cert-idx="3" aria-label="View Certificate: Corpshore AI — English Reading and Usage Skill Assessment">
+              <div class="cert-thumb-box"><img src="./cert-corpshore.png" alt="Corpshore AI Certificate of Achievement — English Reading and Usage Skill Assessment (98%) for Md Mozaharul Islam" loading="lazy"></div>
+              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
+            </button>
+            <div class="cert-body">
+              <div>
+                <div class="cert-top"><span class="cert-issuer">Corpshore AI</span><span class="cert-idx mono">05</span></div>
+                <h3>English (International Standard) Reading and Usage Skill Assessment Certificate</h3>
+                <p class="cert-meta-id mono">October 27, 2026 · ID: JW-2026-0F926338</p>
+              </div>
+              <div class="cert-foot"><span class="cert-date mono">98% score · Oct 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="3" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://platform.corpshore.ai/api/certificate/JW-2026-0F926338" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            </div>
+          </article>
+
+          <article class="cert-card wide">
+            <button type="button" class="cert-thumb-btn" data-cert-idx="4" aria-label="View Certificate: University of Helsinki &amp; MinnaLearn — Elements of AI">
+              <div class="cert-thumb-box"><img src="./cert-elements-of-ai.png" alt="University of Helsinki and MinnaLearn Certificate of Completion — Elements of AI (2 ECTS) for MD MOZAHARUL ISLAM" loading="lazy"></div>
+              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
+            </button>
+            <div class="cert-body">
+              <div>
+                <div class="cert-top"><span class="cert-issuer">University of Helsinki &amp; MinnaLearn</span><span class="cert-idx mono">06</span></div>
+                <h3>Elements of AI</h3>
+                <p class="cert-meta-id mono">December 26, 2026 · ID: nfqukgpx8v</p>
+              </div>
+              <div class="cert-foot"><span class="cert-date mono">2 ECTS · Dec 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="4" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://certificates.mooc.fi/validate/nfqukgpx8v" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            </div>
+          </article>
+        </div>
+        <p class="cert-note justify"><strong style="color:var(--heading);" data-i18n="addPrefix">Additional:</strong> Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements (approximate total).</p>
+      </div>
+    </section>
+
+    <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+      <div class="cert-modal-panel">
+        <div class="cert-modal-head">
+          <div>
+            <p id="cert-modal-issuer" class="cert-modal-issuer"></p>
+            <h3 id="cert-modal-title" class="cert-modal-title"></h3>
+          </div>
+          <button type="button" id="cert-modal-close" class="cert-modal-close" aria-label="Close Preview">&times;</button>
+        </div>
+        <div class="cert-modal-stage">
+          <div id="cert-modal-frame" class="cert-modal-frame"></div>
+        </div>
+        <div class="cert-modal-foot">
+          <span id="cert-modal-detail" class="cert-date mono"></span>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <a id="cert-modal-verify" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;font-size:13px;" data-i18n="verifyCert">Verify Certificate ↗</a>
+            <button type="button" id="cert-modal-done" class="btn-secondary" style="padding:8px 14px;font-size:13px;" data-i18n="closeModal">Close Preview</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="education" class="band bordered">
+      <div class="wrap">
+        <p class="kicker" data-i18n="eduK">Education</p>
+        <h2 class="sec-title" data-i18n="eduT">Academic background</h2>
+        <p class="sec-lead justify" data-i18n="eduL">Formal foundation in computer science, engineering, and analytical problem-solving supporting rigorous AI evaluation and quality assurance.</p>
+        <div class="edu-list">
+          <article class="edu-row"><span class="edu-period mono">2016–2020</span><div><h3>B.Sc. in Computer Science and Engineering</h3><p>BRAC University</p></div></article>
+          <article class="edu-row"><span class="edu-period mono">2013–2015</span><div><h3>Higher Secondary Certificate (HSC), Science</h3><p>Gaibandha Government College</p></div></article>
+          <article class="edu-row"><span class="edu-period mono">2012–2013</span><div><h3>Secondary School Certificate (SSC), Science</h3><p>Bazarpara High School</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" class="band soft">
+      <div class="wrap">
+        <p class="kicker" data-i18n="langK">Languages &amp; Focus Areas</p>
+        <h2 class="sec-title" data-i18n="langT">Bilingual proficiency and fields of interest</h2>
+        <p class="sec-lead justify" data-i18n="langL">Native Bengali and advanced English coverage across regional variants, combined with focused specialization in responsible AI, evaluation, and low-resource language technology.</p>
+        <div class="lang-grid">
+          <article class="lang-card"><div class="lang-head"><h3>Bengali</h3><span class="lang-lvl">Native</span></div><p class="justify">Reading, writing, localization, and review across Bangladeshi and Indian variants.</p></article>
+          <article class="lang-card"><div class="lang-head"><h3>English</h3><span class="lang-lvl">Advanced</span></div><p class="justify">Reading, writing, evaluation, and QA across US, UK, and Australian usage.</p></article>
+        </div>
+        <div class="reg-card">
+          <h3 class="reg-head" data-i18n="regLabel">Regional Variant Coverage</h3>
+          <div class="reg-scroll">
+            <table class="reg-tbl">
+              <thead><tr><th data-i18n="colVar">Variant</th><th data-i18n="colLvl">Proficiency</th><th data-i18n="colScp">Verified Evaluation Scope</th></tr></thead>
+              <tbody>
+                <tr><td class="var">Bengali (Bangladesh)</td><td class="lvl"><span class="reg-tag">Native</span></td><td class="scp">SMS QA, speech transcription review, naturalness, cultural nuance &amp; post-editing</td></tr>
+                <tr><td class="var">Bengali (India)</td><td class="lvl"><span class="reg-tag">Native</span></td><td class="scp">Regional variant validation, terminology checks, meaning preservation &amp; localization QA</td></tr>
+                <tr><td class="var">English (US, UK &amp; AU)</td><td class="lvl"><span class="reg-tag">Advanced</span></td><td class="scp">LLM rubric evaluation, instruction adherence, fact-checking &amp; English usage QA</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="interests">
+          <h3 class="int-kicker" data-i18n="areaT">Area of Interest</h3>
+          <div class="interest-cols">
+            <div class="interest-col"><h4>AI Evaluation &amp; Responsible AI</h4><ul><li>RLHF</li><li>Rubric-based LLM evaluation</li><li>Conversational AI and chatbot response assessment</li><li>AI safety</li><li>Harmful-content evaluation</li><li>Bias awareness and responsible data practices</li></ul></div>
+            <div class="interest-col"><h4>Multimodal &amp; Speech AI</h4><ul><li>Multimodal AI data annotation and quality assurance across audio, video, image, and text</li><li>Image Editing QA</li><li>Speech and transcription QA</li><li>Audio AI workflows</li></ul></div>
+            <div class="interest-col"><h4>Language Technology &amp; Data Quality</h4><ul><li>Bengali NLP and low-resource language AI</li><li>Bengali language technology and localization</li><li>Linguistic data quality</li><li>Privacy-aware data collection</li><li>Quality assurance and dataset standards</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band bordered">
+      <div class="wrap faq-grid">
+        <div>
+          <p class="kicker" data-i18n="faqK">Recruiter Quick Answers</p>
+          <h2 class="sec-title" data-i18n="faqT">Key details before we start</h2>
+          <p class="sec-lead justify" data-i18n="faqL">Concise answers covering availability, language variants, privacy standards, and platform readiness.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="true" aria-controls="faq-p1"><span>What is your current availability and preferred work arrangement?</span><span class="faq-chev" aria-hidden="true">▾</span></button>
+            <div class="faq-panel" id="faq-p1"><p class="justify" style="margin:0;">I am immediately available for remote contract, project-based, and ongoing roles at 40+ hours per week. Based in Dhaka, Bangladesh, I work smoothly with distributed global AI training and QA teams.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-p2"><span>Which Bengali and English regional variants do you cover?</span><span class="faq-chev" aria-hidden="true">▾</span></button>
+            <div class="faq-panel" id="faq-p2" hidden><p class="justify" style="margin:0;">I am a native Bengali evaluator covering both Bangladeshi and Indian Bengali variants across localization, SMS QA, and speech transcription. In English, I work at an advanced level across US, UK, and Australian usage.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-p3"><span>Do you have experience with PII redaction, confidentiality, and AI safety rules?</span><span class="faq-chev" aria-hidden="true">▾</span></button>
+            <div class="faq-panel" id="faq-p3" hidden><p class="justify" style="margin:0;">Yes. I applied privacy and PII-redaction checks during 2,500 Bengali SMS QA reviews at TELUS Digital AI Community and scored 100% on OneForma’s Harmful Content Conformity Certification.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-p4"><span>Which AI platforms and productivity tools are you already familiar with?</span><span class="faq-chev" aria-hidden="true">▾</span></button>
+            <div class="faq-panel" id="faq-p4" hidden><p class="justify" style="margin:0;">Platforms include Outlier, OneForma, Scale AI, RWS TrainAI, Mindrift, and AfterQuery, alongside Microsoft Excel, Word, Google Sheets, Google Docs, SQL, and Canva.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker" style="color:#93c5fd;" data-i18n="ctK">Contact &amp; Availability</p>
+          <h2 data-i18n="ctT">Available immediately for remote AI training and QA engagements.</h2>
+          <p class="c-lead justify" data-i18n="ctL">Open to contract, project-based, and ongoing remote roles in RLHF and LLM evaluation, transcription QA, multimodal data annotation, and Bengali–English localization at 40+ hours per week.</p>
+          <div class="contact-cards">
+            <div class="c-row">
+              <a href="mailto:mozahar34@gmail.com" style="text-decoration:none;"><span class="c-lbl">Email</span><span class="c-val">mozahar34@gmail.com</span></a>
+              <button type="button" class="copy-btn" id="copy-email">Copy</button>
+            </div>
+            <a class="c-row" href="https://wa.me/8801714425644" target="_blank" rel="noopener"><div><span class="c-lbl">WhatsApp</span><span class="c-val mono">+880 1714-425644</span></div></a>
+            <a class="c-row" href="https://www.linkedin.com/in/mdmozaharulislam/" target="_blank" rel="noopener"><div><span class="c-lbl">LinkedIn</span><span class="c-val">linkedin.com/in/mdmozaharulislam</span></div></a>
+          </div>
+        </div>
+
+        <form class="c-form" id="contact-form" novalidate>
+          <h3 data-i18n="fmT">Send a Direct Message</h3>
+          <p class="sub" data-i18n="fmSub">Prepares a structured message for your email app or instant clipboard copy—no server storage.</p>
+          <div class="f-row2">
+            <div class="f-group" style="margin:0;">
+              <label for="cf-name" data-i18n="fmName">Your Name</label>
+              <input id="cf-name" type="text" placeholder="e.g., Recruiter / Project Manager">
+              <p class="f-err" id="err-name" hidden></p>
+            </div>
+            <div class="f-group" style="margin:0;">
+              <label for="cf-email" data-i18n="fmEmail">Your Email</label>
+              <input id="cf-email" type="email" placeholder="name@company.com">
+              <p class="f-err" id="err-email" hidden></p>
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="cf-type" data-i18n="fmType">Engagement Type</label>
+            <select id="cf-type">
+              <option value="RLHF & LLM Evaluation">RLHF &amp; LLM Evaluation</option>
+              <option value="Bengali Localization & QA">Bengali Localization &amp; QA</option>
+              <option value="Audio / Transcription QA">Audio / Transcription QA</option>
+              <option value="Multimodal Data Annotation">Multimodal Data Annotation</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="cf-msg" data-i18n="fmMsg">Project Details</label>
+            <textarea id="cf-msg" rows="4" placeholder="Share role scope, timeline, or language pair..."></textarea>
+            <p class="f-err" id="err-msg" hidden></p>
+          </div>
+          <div class="f-actions">
+            <button type="submit" class="f-btn-submit" data-i18n="fmSubmit">Open in Email Client</button>
+            <button type="button" class="f-btn-copy" id="cf-copy" data-i18n="fmCopy">Copy Message</button>
+          </div>
+          <p class="f-status" id="cf-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <div class="foot-meta">
+        <span>© 2026 Md Mozaharul Islam</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Dhaka, Bangladesh</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://mozahar34.github.io/Portfolio/" target="_blank" rel="noopener" style="font-weight:500;">mozahar34.github.io/Portfolio</a>
+      </div>
+      <a href="#top" data-i18n="top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    var I18N = {
+      en: {
+        navAbout: 'About', navSkills: 'Skills', navSample: 'Sample QA', navExperience: 'Experience', navCertifications: 'Certifications', navContact: 'Contact',
+        avail: 'Immediately available (40+ hrs/week)',
+        lead: 'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy.',
+        download: 'Download Resume (PDF)', preview: 'Preview Resume PDF',
+        m1: 'Project-based experience (2022–2026)', m2: 'Bengali SMS QA · 95% accuracy', m3: 'Audio, video & multimodal QA tasks', m4: 'AI-generated responses evaluated',
+        sumK: 'Professional Summary', sumT: 'Precision across language, audio, video, and model evaluation.',
+        sumP1: 'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization.',
+        sumP2: 'Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy. Skilled in structured rubric scoring, evidence-based evaluation rationales, taxonomy-based labeling, dataset validation, and linguistic quality assurance.',
+        sumP3: 'Known for precise guideline execution, systematic error detection, and privacy-aware data handling. Holds a B.Sc. in Computer Science and Engineering from BRAC University and is immediately available for remote opportunities at 40+ hours per week.',
+        platL: 'Platforms & Tools', snapT: 'Profile Snapshot',
+        skK: 'Core Skills', skT: 'Capabilities across the AI data lifecycle', skL: 'Comprehensive technical, linguistic, and quality assurance skills drawn directly from five years of project-based AI evaluation, transcription QA, localization, and multimodal annotation work.',
+        hlK: 'Verified Project Highlights', hlT: 'Documented scope and quality standards', hlL: 'Select a workstream below to inspect verified deliverables, evaluation criteria, and documented outcomes reported across Appen Experts, TELUS Digital AI Community, and Outlier.',
+        rlhfK: 'Sample RLHF Evaluation Showcase', rlhfT: 'How I score and justify AI model outputs', rlhfL: 'Fictional, de-identified examples illustrating my side-by-side comparison workflow, rubric scoring, and evidence-based rationale writing—zero confidential client data.',
+        expK: 'Professional Experience', expT: 'Career history (2022–2026)', pmPrefix: 'Project metrics:',
+        certK: 'Selected Certifications & Assessments', certT: 'Verified credentials and platform assessments', certL: 'Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements. Selected credentials are highlighted below.',
+        verifyCert: 'Verify Certificate ↗', viewCert: 'View Certificate', closeModal: 'Close Preview', addPrefix: 'Additional:',
+        projK: 'Featured Web Project', projT: 'Built & launched on the web', projL: 'Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.', projCat: 'Live Web Project', projSub: 'Original watercolor storybook art & expressive voice narration for kids.', projTags: 'Storybook Web App · Watercolor Art · Voice Narration', visitSite: 'Visit Website ↗',
+        eduK: 'Education', eduT: 'Academic background', eduL: 'Formal foundation in computer science, engineering, and analytical problem-solving supporting rigorous AI evaluation and quality assurance.',
+        langK: 'Languages & Focus Areas', langT: 'Bilingual proficiency and fields of interest', langL: 'Native Bengali and advanced English coverage across regional variants, combined with focused specialization in responsible AI, evaluation, and low-resource language technology.',
+        areaT: 'Area of Interest',
+        ctK: 'Contact & Availability', ctT: 'Available immediately for remote AI training and QA engagements.', ctL: 'Open to contract, project-based, and ongoing remote roles in RLHF and LLM evaluation, transcription QA, multimodal data annotation, and Bengali–English localization at 40+ hours per week.',
+        fmT: 'Send a Direct Message', fmSub: 'Prepares a structured message for your email app or instant clipboard copy—no server storage.', fmName: 'Your Name', fmEmail: 'Your Email', fmType: 'Engagement Type', fmMsg: 'Project Details', fmSubmit: 'Open in Email Client', fmCopy: 'Copy Message',
+        top: 'Back to top ↑', dark: 'Dark', light: 'Light',
+        rlhfCrit: 'Criterion',
+        copyBrief: 'Copy Recruiter Summary', copiedBrief: 'Summary Copied',
+        volK: 'Documented Task Volume', volT: 'Verified volume across modalities and QA queues', volL: 'Proportional breakdown of documented project task counts drawn directly from my resume. Audio transcription hours are displayed separately to keep units accurate.', volTotal: 'Total documented item tasks',
+        wfK: 'Evaluation & QA Methodology', wfT: 'How I maintain accuracy from prompt to rationale', wfL: 'A disciplined four-stage process applied across RLHF evaluation, multilingual localization, audio transcription QA, and multimodal annotation.', wfChk: 'Quality Checks', wfOut: 'Expected Output',
+        regLabel: 'Regional Variant Coverage', colVar: 'Variant', colLvl: 'Proficiency', colScp: 'Verified Evaluation Scope',
+        faqK: 'Recruiter Quick Answers', faqT: 'Key details before we start', faqL: 'Concise answers covering availability, language variants, privacy standards, and platform readiness.',
+        retK: 'Visual QA, Retouching & Compositing Showcase', retT: 'Before-and-after retouching and compositing precision', retL: 'Illustrative demonstrations showcasing texture-preserving portrait retouching, commercial product compositing, architectural day-to-dusk cleanup, and structured visual QA checks—zero confidential client data.', retB: 'Before', retA: 'After', retHint: 'Drag slider or use arrow keys to compare', retTech: 'Techniques Applied', retQa: 'Visual QA Verification', retNote: 'Note: These pairs are illustrative demonstration samples created to highlight retouching, compositing, and visual QA standards rather than confidential client deliveries.',
+        anK: 'Image Annotation & Visual QA Showcase', anT: 'Precision bounding boxes, attributes, and QA audits', anL: 'Interactive computer-vision demonstrations showing tight 2D bounding-box labeling, structured attribute tagging, nested PPE schemas, and guideline-based QA audit flags—zero confidential client data.', anBoxes: 'Bounding Boxes', anLabels: 'Labels', anFlags: 'Highlight QA Flags', anPrompt: 'Click any box on the image or object chip below to inspect its taxonomy attributes and QA note.', anStTotal: 'Objects', anStOk: 'Verified', anStFlag: 'QA Flagged', anStCls: 'Classes', anAttrT: 'Labeled Attributes', anNoteT: 'Auditor Note', anQaT: 'Scene QA Verification', anNote: 'Note: These scenes are illustrative demonstration samples created to highlight bounding-box tightness, taxonomy discipline, and visual QA review standards rather than confidential client datasets.',
+        errName: 'Please enter your name.', errEmail: 'Please enter a valid email address.', errMsg: 'Please include a short message (at least 10 characters).',
+        sent: 'Email draft ready. You can also copy the message below.', copiedMsg: 'Message Copied'
+      },
+      bn: {
+        navAbout: 'পরিচিতি', navSkills: 'দক্ষতা', navSample: 'মূল্যায়ন নমুনা', navExperience: 'অভিজ্ঞতা', navCertifications: 'সার্টিফিকেট', navContact: 'যোগাযোগ',
+        avail: 'তাৎক্ষণিক যোগদানের জন্য প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)',
+        lead: 'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট। ১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল কাজ এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA পর্যালোচনা সম্পন্ন করেছি।',
+        download: 'রেজুমে ডাউনলোড (PDF)', preview: 'রেজুমে প্রিভিউ',
+        m1: 'প্রজেক্ট-ভিত্তিক অভিজ্ঞতা (২০২২–২০২৬)', m2: 'বাংলা SMS QA · ৯৫% অ্যাকুরেসি', m3: 'অডিও, ভিডিও ও মাল্টিমোডাল QA কাজ', m4: 'মূল্যায়নকৃত AI-জেনারেটেড উত্তর',
+        sumK: 'পেশাগত সারসংক্ষেপ', sumT: 'ভাষা, অডিও, ভিডিও এবং মডেল মূল্যায়নে নির্ভুল দক্ষতা।',
+        sumP1: 'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট।',
+        sumP2: '১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল অ্যানোটেশন/QA কাজ সম্পন্ন এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA সাবমিশন পর্যালোচনা করেছি। স্ট্রাকচার্ড রুব্রিক স্কোরিং, প্রমাণ-ভিত্তিক যৌক্তিক ব্যাখ্যা, ট্যাক্সোনমি-ভিত্তিক লেবেলিং এবং ভাষাগত মান নিশ্চয়তায় দক্ষ।',
+        sumP3: 'নিখুঁত গাইডলাইন অনুসরণ, পদ্ধতিগত ত্রুটি শনাক্তকরণ এবং গোপনীয়তা-সচেতন ডেটা ব্যবস্থাপনার জন্য পরিচিত। BRAC University থেকে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে B.Sc. ডিগ্রিধারী এবং সপ্তাহে ৪০+ ঘণ্টা রিমোট কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত।',
+        platL: 'প্ল্যাটফর্ম ও টুলস', snapT: 'সংক্ষিপ্ত তথ্য',
+        skK: 'মূল দক্ষতা', skT: 'AI ডেটা লাইফসাইকেলের প্রতিটি ধাপে দক্ষতা', skL: 'পাঁচ বছরের বাস্তব AI মূল্যায়ন, ট্রান্সক্রিপশন QA, লোকালাইজেশন এবং মাল্টিমোডাল অ্যানোটেশন অভিজ্ঞতা থেকে অর্জিত প্রযুক্তিগত, ভাষাগত ও মান নিয়ন্ত্রণ দক্ষতা।',
+        hlK: 'যাচাইকৃত প্রজেক্ট হাইলাইট', hlT: 'প্রমাণিত কাজের পরিধি ও মানদণ্ড', hlL: 'Appen Experts, TELUS Digital AI Community এবং Outlier-এর প্রতিটি প্রজেক্টে সম্পন্ন কাজ, মানদণ্ড ও ফলাফল দেখতে নিচের ট্যাব নির্বাচন করুন।',
+        rlhfK: 'নমুনা RLHF মূল্যায়ন প্রদর্শনী', rlhfT: 'কীভাবে AI উত্তর স্কোর ও যৌক্তিকভাবে ব্যাখ্যা করি', rlhfL: 'গোপন কোনো ক্লায়েন্ট ডেটা ছাড়া, কাল্পনিক উদাহরণের মাধ্যমে দেখানো হয়েছে কীভাবে পাশাপাশি তুলনা (side-by-side comparison), রুব্রিক স্কোরিং ও প্রমাণ-ভিত্তিক ব্যাখ্যা লেখা হয়।',
+        expK: 'পেশাগত অভিজ্ঞতা', expT: 'ক্যারিয়ার ইতিহাস (২০২২–২০২৬)', pmPrefix: 'প্রজেক্ট মেট্রিক্স:',
+        certK: 'নির্বাচিত সার্টিফিকেট ও মূল্যায়ন', certT: 'যাচাইকৃত সনদ ও প্ল্যাটফর্ম অ্যাসেসমেন্ট', certL: 'AI ট্রেনিং, ডেটা অ্যানোটেশন, ভাষা মূল্যায়ন এবং প্ল্যাটফর্মের শর্তানুযায়ী মোট ৬০টির বেশি সার্টিফিকেট ও মূল্যায়ন সম্পন্ন। নির্বাচিত ৬টি নিচে দেওয়া হলো।',
+        verifyCert: 'সার্টিফিকেট দেখুন ↗', viewCert: 'বড় করে দেখুন', closeModal: 'বন্ধ করুন', addPrefix: 'অতিরিক্ত:',
+        projK: 'নির্বাচিত ওয়েব প্রজেক্ট', projT: 'নির্মিত ও প্রকাশিত ওয়েব প্রজেক্ট', projL: 'শিশুদের উপযোগী গল্প, মৌলিক শিল্পকর্ম ও সহজ অডিও অভিজ্ঞতার জন্য তৈরি স্বাধীন ওয়েব প্রজেক্ট।', projCat: 'লাইভ ওয়েব প্রজেক্ট', projSub: 'শিশুদের জন্য মৌলিক জলরঙের গল্পের বইয়ের শিল্পকর্ম ও অভিব্যক্তিপূর্ণ কণ্ঠে গল্প পাঠ।', projTags: 'গল্পের ওয়েব অ্যাপ · জলরঙ শিল্পকর্ম · ভয়েস ন্যারেশন', visitSite: 'ওয়েবসাইট দেখুন ↗',
+        eduK: 'শিক্ষাগত যোগ্যতা', eduT: 'একাডেমিক পটভূমি', eduL: 'কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং বিষয়ে প্রাতিষ্ঠানিক ভিত্তি, যা বিশ্লেষণাত্মক AI মূল্যায়ন ও মান নিয়ন্ত্রণে সহায়তা করে।',
+        langK: 'ভাষা ও আগ্রহের ক্ষেত্র', langT: 'দ্বিভাষিক দক্ষতা ও গবেষণার ক্ষেত্রসমূহ', langL: 'বাংলাদেশি ও ভারতীয় বাংলা এবং আন্তর্জাতিক ইংরেজি (US, UK ও Australian) ভাষায় দক্ষতা, সাথে রেসপন্সিবল AI ও লো-রিসোর্স ল্যাঙ্গুয়েজ টেকনোলজিতে বিশেষ আগ্রহ।',
+        areaT: 'আগ্রহের ক্ষেত্রসমূহ',
+        ctK: 'যোগাযোগ ও প্রাপ্যতা', ctT: 'রিমোট AI ট্রেনিং ও QA কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত।', ctL: 'RLHF ও LLM মূল্যায়ন, ট্রান্সক্রিপশন QA, মাল্টিমোডাল অ্যানোটেশন এবং বাংলা–ইংরেজি লোকালাইজেশনে সপ্তাহে ৪০+ ঘণ্টা রিমোট ও প্রজেক্ট-ভিত্তিক কাজের জন্য উন্মুক্ত।',
+        fmT: 'সরাসরি মেসেজ পাঠান', fmSub: 'আপনার ইমেইল অ্যাপের জন্য সাজানো ড্রাফট তৈরি হবে অথবা এক ক্লিকে কপি করতে পারবেন—কোনো সার্ভারে তথ্য সংরক্ষণ করা হয় না।', fmName: 'আপনার নাম', fmEmail: 'আপনার ইমেইল', fmType: 'কাজের ধরন', fmMsg: 'প্রজেক্টের বিবরণ', fmSubmit: 'ইমেইল অ্যাপে খুলুন', fmCopy: 'মেসেজ কপি করুন',
+        top: 'উপরে ফিরে যান ↑', dark: 'ডার্ক', light: 'লাইট',
+        rlhfCrit: 'মানদণ্ড',
+        copyBrief: 'সংক্ষিপ্ত বায়ো কপি করুন', copiedBrief: 'বায়ো কপি হয়েছে',
+        volK: 'প্রমাণিত কাজের পরিমাণ', volT: 'মডালিটি ও QA কিউ অনুযায়ী কাজের বিভাজন', volL: 'আমার রেজুমেতে উল্লিখিত প্রতিটি প্রজেক্টের আনুমানিক কাজের সংখ্যার অনুপাতিক চিত্র। ইউনিটের নির্ভুলতা বজায় রাখতে অডিও ট্রান্সক্রিপশনের ঘণ্টা আলাদাভাবে দেখানো হয়েছে।', volTotal: 'মোট প্রমাণিত আইটেম কাজ',
+        wfK: 'মূল্যায়ন ও QA কর্মপদ্ধতি', wfT: 'প্রম্পট থেকে যৌক্তিক ব্যাখ্যা পর্যন্ত মান নিয়ন্ত্রণের ধাপ', wfL: 'RLHF মূল্যায়ন, বহুভাষিক লোকালাইজেশন, অডিও ট্রান্সক্রিপশন QA এবং মাল্টিমোডাল অ্যানোটেশনে ব্যবহৃত চার ধাপের শৃঙ্খলাবদ্ধ প্রক্রিয়া।', wfChk: 'মান যাচাই', wfOut: 'প্রত্যাশিত ফলাফল',
+        regLabel: 'আঞ্চলিক ভাষার পরিধি', colVar: 'ভাষার ধরন', colLvl: 'দক্ষতার স্তর', colScp: 'যাচাইকৃত মূল্যায়ন ক্ষেত্র',
+        faqK: 'রিক্রুটারদের জন্য সংক্ষিপ্ত উত্তর', faqT: 'কাজ শুরুর আগে প্রয়োজনীয় তথ্য', faqL: 'প্রাপ্যতা, আঞ্চলিক ভাষা, ডেটা গোপনীয়তা এবং প্ল্যাটফর্ম অভিজ্ঞতা সম্পর্কিত সাধারণ প্রশ্নের সংক্ষিপ্ত উত্তর।',
+        retK: 'ভিজ্যুয়াল QA, রিটাচিং ও কম্পোজিটিং নমুনা', retT: 'উন্নত রিটাচিং ও কম্পোজিটিংয়ের Before / After প্রদর্শনী', retL: 'প্রাকৃতিক টেক্সচার বজায় রেখে পোর্ট্রেট রিটাচিং, প্রোডাক্ট কম্পোজিটিং, আর্কিটেকচারাল ডে-টু-ডাস্ক ক্লিনআপ এবং ভিজ্যুয়াল QA দক্ষতার নমুনা প্রদর্শনী—কোনো গোপন ক্লায়েন্ট ডেটা ছাড়াই।', retB: 'আগে (Before)', retA: 'পরে (After)', retHint: 'তুলনা করতে স্লাইডারটি ডানে-বামে টানুন বা অ্যারো কী ব্যবহার করুন', retTech: 'ব্যবহৃত টেকনিক', retQa: 'ভিজ্যুয়াল QA যাচাইকরণ', retNote: 'দ্রষ্টব্য: এই ছবিগুলো গোপন ক্লায়েন্ট কাজের বদলে রিটাচিং, কম্পোজিটিং ও ভিজ্যুয়াল QA মানদণ্ড প্রদর্শনের জন্য তৈরি নমুনা।',
+        anK: 'ইমেজ অ্যানোটেশন ও ভিজ্যুয়াল QA নমুনা', anT: 'নিখুঁত বাউন্ডিং বক্স, অ্যাট্রিবিউট ও QA অডিট প্রদর্শনী', anL: 'কম্পিউটার ভিশন ও মাল্টিমোডাল ডেটাসেটের জন্য নিখুঁত ২ডি বাউন্ডিং বক্স, স্ট্রাকচার্ড অ্যাট্রিবিউট ট্যাগিং, নেস্টেড PPE স্কিমা এবং গাইডলাইন-ভিত্তিক QA অডিটের ইন্টারেক্টিভ নমুনা—কোনো গোপন ক্লায়েন্ট ডেটা ছাড়াই।', anBoxes: 'বাউন্ডিং বক্স', anLabels: 'লেবেল', anFlags: 'QA ফ্ল্যাগ হাইলাইট', anPrompt: 'অ্যাট্রিবিউট ও QA নোট দেখতে ছবির যেকোনো বক্স অথবা নিচের অবজেক্ট ট্যাগে ক্লিক করুন।', anStTotal: 'অবজেক্ট', anStOk: 'যাচাইকৃত', anStFlag: 'QA ফ্ল্যাগ', anStCls: 'ক্লাস', anAttrT: 'লেবেলকৃত অ্যাট্রিবিউট', anNoteT: 'অডিটর নোট', anQaT: 'ভিজ্যুয়াল QA যাচাইকরণ', anNote: 'দ্রষ্টব্য: এই নমুনাগুলো গোপন ক্লায়েন্ট ডেটাসেটের বদলে বাউন্ডিং-বক্স নির্ভুলতা, ট্যাক্সোনমি নিয়ম এবং ভিজ্যুয়াল QA মানদণ্ড প্রদর্শনের জন্য তৈরি কাল্পনিক উদাহরণ।',
+        errName: 'অনুগ্রহ করে আপনার নাম লিখুন।', errEmail: 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন।', errMsg: 'অনুগ্রহ করে সংক্ষিপ্ত একটি মেসেজ লিখুন (কমপক্ষে ১০ অক্ষর)।',
+        sent: 'ইমেইল ড্রাফট প্রস্তুত হয়েছে। চাইলে নিচের বাটন থেকে মেসেজ কপি করেও পাঠাতে পারেন।', copiedMsg: 'কপি হয়েছে'
+      }
+    };
+
+    var currentLang = document.documentElement.lang === 'bn' ? 'bn' : 'en';
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('portfolio_lang', lang); } catch(e) {}
+      document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      document.getElementById('lang-bn').setAttribute('aria-pressed', lang === 'bn' ? 'true' : 'false');
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      syncThemeLabel();
+    }
+    function syncThemeLabel() {
+      var isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-toggle').textContent = isDark ? I18N[currentLang].light : I18N[currentLang].dark;
+    }
+    document.getElementById('lang-en').addEventListener('click', function() { applyLang('en'); });
+    document.getElementById('lang-bn').addEventListener('click', function() { applyLang('bn'); });
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+      var isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light'); } catch(e) {}
+      syncThemeLabel();
+    });
+    applyLang(currentLang);
+
+    // Highlight & RLHF tab switchers
+    function wireTabs(btnSel, panelSel) {
+      document.querySelectorAll(btnSel).forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var target = btn.getAttribute('data-target');
+          document.querySelectorAll(btnSel).forEach(function(t) { t.setAttribute('aria-selected', t === btn ? 'true' : 'false'); });
+          document.querySelectorAll(panelSel).forEach(function(p) { p.hidden = p.id !== target; });
+        });
+      });
+    }
+    wireTabs('.hl-tab', '.hl-panel');
+    wireTabs('.wf-tab', '.wf-panel');
+    wireTabs('.rlhf-tab', '.rlhf-panel');
+    wireTabs('.rt-tab', '.rt-panel');
+
+    // Interactive Before / After retouching sliders
+    document.querySelectorAll('.rt-stage').forEach(function(stage) {
+      var wrap = stage.querySelector('.rt-before-wrap');
+      var line = stage.querySelector('.rt-line');
+      var range = stage.querySelector('.rt-range');
+      var beforeTag = stage.querySelector('.rt-tag.before');
+      var afterTag = stage.querySelector('.rt-tag.after');
+      var card = stage.closest('.rt-panel');
+      var presets = card ? card.querySelectorAll('.rt-preset') : [];
+      var dragging = false;
+
+      function setSplit(val) {
+        var v = Math.max(0, Math.min(100, val));
+        wrap.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+        line.style.left = v + '%';
+        if (range) range.value = String(Math.round(v));
+        if (beforeTag) beforeTag.style.opacity = v < 10 ? '0' : '1';
+        if (afterTag) afterTag.style.opacity = v > 90 ? '0' : '1';
+        presets.forEach(function(p) {
+          p.classList.toggle('active', Math.abs(v - Number(p.getAttribute('data-val'))) < 3);
+        });
+      }
+      function updateFromEvent(e) {
+        var r = stage.getBoundingClientRect();
+        if (r.width <= 0) return;
+        setSplit(((e.clientX - r.left) / r.width) * 100);
+      }
+      stage.addEventListener('pointerdown', function(e) {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        updateFromEvent(e);
+      });
+      stage.addEventListener('pointermove', function(e) {
+        if (!dragging) return;
+        updateFromEvent(e);
+      });
+      stage.addEventListener('pointerup', function(e) {
+        dragging = false;
+        if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointercancel', function() { dragging = false; });
+      if (range) range.addEventListener('input', function() { setSplit(Number(range.value)); });
+      presets.forEach(function(btn) {
+        btn.addEventListener('click', function() { setSplit(Number(btn.getAttribute('data-val'))); });
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.faq-btn').forEach(function(b) {
+          b.setAttribute('aria-expanded', 'false');
+          document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+        });
+        if (!expanded) {
+          btn.setAttribute('aria-expanded', 'true');
+          document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+        }
+      });
+    });
+
+    // Scroll progress bar & active nav scroll-spy
+    (function() {
+      var bar = document.getElementById('scroll-prog');
+      var ids = ['about', 'skills', 'evaluation', 'experience', 'certifications'];
+      var links = document.querySelectorAll('.links a');
+      function onScroll() {
+        var top = window.scrollY;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, top / max)) : 0) + ')';
+        var cur = '';
+        ids.forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && el.offsetTop <= top + 140) cur = id;
+        });
+        links.forEach(function(a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Copy Recruiter Summary
+    var briefBtn = document.getElementById('copy-brief-btn');
+    if (briefBtn) {
+      briefBtn.addEventListener('click', function() {
+        var text = currentLang === 'bn'
+          ? 'Md Mozaharul Islam — IMAGE & MULTIMODAL QA SPECIALIST | RUBRIC-BASED REVIEW | BENGALI LANGUAGE EXPERT | RLHF & LLM EVALUATION | WEB DEVELOPER\nঅবস্থান: Dhaka, Bangladesh (Remote opportunities)\nপ্রাপ্যতা: তাৎক্ষণিকভাবে প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)\nপ্রমাণিত অভিজ্ঞতা: ৫ বছর (২০২২–২০২৬) · ২,৫০০ বাংলা SMS QA (৯৫% অ্যাকুরেসি) · ২,৪০০ অডিও/ভিডিও/মাল্টিমোডাল কাজ · ১,৫০০ AI উত্তর মূল্যায়ন · ৫০ ঘণ্টা অডিও ট্রান্সক্রিপশন অডিট\nশিক্ষা: B.Sc. in CSE, BRAC University (2016–2020)\nইমেইল: mozahar34@gmail.com | WhatsApp: +880 1714-425644\nপোর্টফোলিও: https://mozahar34.github.io/Portfolio/'
+          : 'Md Mozaharul Islam — IMAGE & MULTIMODAL QA SPECIALIST | RUBRIC-BASED REVIEW | BENGALI LANGUAGE EXPERT | RLHF & LLM EVALUATION | WEB DEVELOPER\nLocation: Dhaka, Bangladesh (Remote opportunities)\nAvailability: Immediately available (40+ hrs/week)\nKey Metrics: 5 years (2022–2026) · 2,500 Bengali SMS QA (95% accuracy) · 2,400 audio/video/multimodal tasks · 1,500 AI responses evaluated · 50 hrs audio transcription QA audited\nEducation: B.Sc. in CSE, BRAC University (2016–2020)\nEmail: mozahar34@gmail.com | WhatsApp: +880 1714-425644\nPortfolio: https://mozahar34.github.io/Portfolio/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() {
+            briefBtn.textContent = I18N[currentLang].copiedBrief;
+            setTimeout(function() { briefBtn.textContent = I18N[currentLang].copyBrief; }, 2200);
+          });
+        }
+      });
+    }
+
+    // Experience filters
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var f = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        document.querySelectorAll('.exp-row').forEach(function(row) {
+          row.hidden = f !== 'All' && row.getAttribute('data-type') !== f;
+        });
+      });
+    });
+
+    // Copy helper
+    function copyText(str, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(onDone).catch(fallback);
+      } else { fallback(); }
+      function fallback() {
+        var t = document.createElement('textarea');
+        t.value = str; t.setAttribute('readonly', '');
+        t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); onDone(); } catch(e) {}
+        t.remove();
+      }
+    }
+    var copyEmailBtn = document.getElementById('copy-email');
+    copyEmailBtn.addEventListener('click', function() {
+      copyText('mozahar34@gmail.com', function() {
+        copyEmailBtn.textContent = 'Copied';
+        setTimeout(function() { copyEmailBtn.textContent = 'Copy'; }, 2000);
+      });
+    });
+
+    // Working contact form
+    function validateForm() {
+      var name = document.getElementById('cf-name').value.trim();
+      var email = document.getElementById('cf-email').value.trim();
+      var msg = document.getElementById('cf-msg').value.trim();
+      var type = document.getElementById('cf-type').value;
+      var ok = true;
+      var en = document.getElementById('err-name'), ee = document.getElementById('err-email'), em = document.getElementById('err-msg');
+      en.hidden = ee.hidden = em.hidden = true;
+      if (name.length < 2) { en.textContent = I18N[currentLang].errName; en.hidden = false; ok = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ee.textContent = I18N[currentLang].errEmail; ee.hidden = false; ok = false; }
+      if (msg.length < 10) { em.textContent = I18N[currentLang].errMsg; em.hidden = false; ok = false; }
+      return ok ? { name: name, email: email, type: type, msg: msg } : null;
+    }
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = validateForm();
+      var st = document.getElementById('cf-status');
+      if (!data) { st.hidden = true; return; }
+      var subject = '[Portfolio Inquiry] ' + data.type + ' — ' + data.name;
+      var body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nEngagement Type: ' + data.type + '\n\n' + data.msg;
+      st.textContent = I18N[currentLang].sent;
+      st.hidden = false;
+      window.location.href = 'mailto:mozahar34@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+    var copyMsgBtn = document.getElementById('cf-copy');
+    copyMsgBtn.addEventListener('click', function() {
+      var data = validateForm();
+      if (!data) return;
+      var body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nEngagement Type: ' + data.type + '\n\n' + data.msg;
+      copyText(body, function() {
+        copyMsgBtn.textContent = I18N[currentLang].copiedMsg;
+        setTimeout(function() { copyMsgBtn.textContent = I18N[currentLang].fmCopy; }, 2200);
+      });
+    });
+
+    // Interactive Image Annotation & Visual QA Showcase
+    var ANNO_CAT = {
+      vehicle: { s: '#2563eb', f: 'rgba(37,99,235,0.14)', c: '#1d4ed8' },
+      person:  { s: '#059669', f: 'rgba(5,150,105,0.15)', c: '#047857' },
+      signal:  { s: '#7c3aed', f: 'rgba(124,58,237,0.16)', c: '#6d28d9' },
+      object:  { s: '#0284c7', f: 'rgba(2,132,199,0.14)', c: '#0369a1' },
+      ppe:     { s: '#0d9488', f: 'rgba(13,148,136,0.16)', c: '#0f766e' },
+      safety:  { s: '#ea580c', f: 'rgba(234,88,12,0.16)', c: '#c2410c' }
+    };
+    var ANNO_SAMPLES = [
+      {
+        id: 'street-detection', img: './anno-street.jpg',
+        disc: 'Illustrative Demonstration · 2D Bounding Box & Traffic QA',
+        title: 'Urban Intersection Object Detection & Attribute Labeling',
+        sum: 'Demonstrates tight 2D bounding-box placement, hierarchical taxonomy classes, occlusion/truncation flags, and guideline-driven QA auditing across dynamic road users.',
+        qa: ['Checked bounding-box tightness against ≤ 2 px tolerance across all primary road users','Verified rider+bicycle grouping rule vs. separate-class schema consistency','Confirmed truncation flag caught near right border edge'],
+        boxes: [
+          { id:'car_01', label:'Car (Sedan)', cat:'vehicle', x:158, y:492, w:350, h:162, st:'verified', note:'Tight fit across front bumper, roof edge, rear bumper, and contact tires with zero excess asphalt margin.', attrs:[['Color','Silver'],['State','Moving'],['Occlusion','0%'],['Truncated','false']] },
+          { id:'ped_01', label:'Pedestrian', cat:'person', x:626, y:478, w:88, h:168, st:'verified', note:'Backpack correctly included inside the person instance box per standard pedestrian taxonomy rules.', attrs:[['Zone','Crosswalk'],['Action','Walking'],['Gear','Backpack'],['Occlusion','0%']] },
+          { id:'van_01', label:'Delivery Van', cat:'vehicle', x:702, y:420, w:132, h:120, st:'verified', note:'Rear-view silhouette properly separated from background lane markings and distant traffic.', attrs:[['Class','Light Commercial'],['Color','White'],['State','Moving'],['Occlusion','0%']] },
+          { id:'cyc_01', label:'Cyclist + Bicycle', badge:'Cyclist', cat:'person', x:1036, y:452, w:152, h:152, st:'flagged', note:'QA Audit Catch: Rear tire approaches right frame edge — verify Truncated=true flag and check rider+bike grouped taxonomy.', attrs:[['Class','Vulnerable Road User'],['Helmet','true'],['Occlusion','0%'],['Truncated','true (~4%)']] },
+          { id:'sig_01', label:'Traffic Signal', cat:'signal', x:698, y:127, w:42, h:89, st:'verified', note:'Tight signal housing crop excluding mounting arm and sky background; state labeled green.', attrs:[['State','Green'],['Mount','Overhead Arm'],['Occlusion','0%']] }
+        ]
+      },
+      {
+        id: 'retail-attributes', img: './anno-retail.jpg',
+        disc: 'Illustrative Demonstration · E-Commerce Detection & Taxonomy QA',
+        title: 'Multi-Object Flat-Lay Classification & Material Tagging',
+        sum: 'Illustrates clean multi-class object localization, fine aspect-ratio QA on thin items, and structured attribute labeling (material, color, orientation) for visual search datasets.',
+        qa: ['Excluded directional studio drop shadows from all 6 object boxes','Flagged high-aspect-ratio ballpoint pen for sub-pixel horizontal tolerance review','Maintained uniform SKU granularity (notebook separate from pen, plant grouped with pot)'],
+        boxes: [
+          { id:'mug_01', label:'Coffee Mug', cat:'object', x:228, y:80, w:214, h:238, st:'verified', note:'Handle fully included inside boundary while soft left cast shadow is cleanly excluded.', attrs:[['Material','Matte Ceramic'],['Color','Off-White'],['Contents','Dark Beverage']] },
+          { id:'hp_01', label:'Headphones', cat:'object', x:738, y:88, w:300, h:282, st:'verified', note:'Headband arc and outer ear-cup contours captured accurately with zero shadow bleed.', attrs:[['Type','Over-Ear Wireless'],['Color','Matte Black'],['Occlusion','0%']] },
+          { id:'bot_01', label:'Water Bottle', cat:'object', x:552, y:294, w:142, h:356, st:'verified', note:'Glass refraction edges checked closely against oak background to keep box centered.', attrs:[['Material','Clear Glass + Metal Cap'],['Fill State','Filled / Transparent'],['Orientation','Vertical']] },
+          { id:'nb_01', label:'Notebook', cat:'object', x:160, y:456, w:288, h:360, st:'verified', note:'Clean rectangular extent matching spine and page-block bottom edge.', attrs:[['Cover','Hardcover Cloth'],['Color','Forest Green'],['State','Closed']] },
+          { id:'pen_01', label:'Ballpoint Pen', cat:'object', x:468, y:534, w:30, h:244, st:'flagged', note:'QA Audit Catch: Elongated thin object — double-check right shadow edge is not inflating box width beyond clip/barrel.', attrs:[['Material','Brushed Metal'],['Aspect Ratio','Thin (1 : 7.5)'],['Occlusion','0%']] },
+          { id:'plt_01', label:'Potted Succulent', cat:'object', x:794, y:518, w:236, h:288, st:'verified', note:'Both outer terracotta rim and plant foliage grouped consistently as a single product SKU.', attrs:[['Container','Terracotta Pot'],['Category','Indoor Plant'],['Occlusion','0%']] }
+        ]
+      },
+      {
+        id: 'warehouse-ppe', img: './anno-warehouse.jpg',
+        disc: 'Illustrative Demonstration · Industrial Safety & Equipment Detection',
+        title: 'Workplace Safety Compliance, PPE & Machinery Labeling',
+        sum: 'Shows nested parent–child PPE annotations (worker, hard hat, high-vis vest, tablet scanner) alongside heavy equipment, hazards, and occlusion checks used in safety-critical AI vision.',
+        qa: ['Validated parent–child PPE relational links (hard hat & vest → worker wrk_01)','Confirmed safety-hazard equipment separation between forklift and floor cone','Flagged forklift rear-rack occlusion overlap for partial-visibility tag check'],
+        boxes: [
+          { id:'wrk_01', label:'Warehouse Worker', cat:'person', x:168, y:202, w:238, h:604, st:'verified', note:'Full-body parent instance spanning top of hard hat through work boots and handheld device.', attrs:[['PPE Compliant','true'],['Posture','Standing / Inspecting'],['Occlusion','0%']] },
+          { id:'ppe_01', label:'Hard Hat (PPE)', badge:'Hard Hat', anchor:'right', cat:'ppe', x:226, y:202, w:90, h:64, st:'verified', note:'Nested PPE child label properly linked to parent worker instance ID wrk_01.', attrs:[['Parent ID','wrk_01'],['Color','White'],['Status','Worn']] },
+          { id:'ppe_02', label:'Safety Vest (PPE)', badge:'Safety Vest', cat:'ppe', x:170, y:296, w:152, h:218, st:'verified', note:'Covers full vest fabric from shoulder straps down to waist hemline.', attrs:[['Parent ID','wrk_01'],['Visibility','High-Vis Neon Yellow'],['Reflective','true']] },
+          { id:'tab_01', label:'Handheld Scanner', badge:'Scanner', anchor:'right', cat:'object', x:328, y:348, w:76, h:64, st:'verified', note:'Captured cleanly along tilted chassis edges without enclosing excessive arm area.', attrs:[['Device','Tablet / Scanner'],['In Use','true']] },
+          { id:'cone_01', label:'Safety Cone', cat:'safety', x:470, y:576, w:106, h:204, st:'verified', note:'Includes square rubber base plate for accurate ground-plane distance estimation.', attrs:[['Color','High-Vis Orange'],['Hazard Role','Floor Marker'],['Occlusion','0%']] },
+          { id:'fk_01', label:'Electric Forklift', cat:'vehicle', x:724, y:254, w:266, h:298, st:'flagged', note:'QA Audit Catch: Rear mast intersects vertical storage racking and right guard rail — verify occluded=partial attribute & fork tip bounds.', attrs:[['State','Parked / Unoccupied'],['Color','Safety Yellow'],['Occlusion','Partial (~12%)']] },
+          { id:'pal_01', label:'Wrapped Pallet', cat:'object', x:734, y:562, w:404, h:246, st:'verified', note:'Groups wooden skid base and stacked wrapped cartons accurately as one cargo obstacle.', attrs:[['Base','Wooden Skid'],['Load','Shrink-Wrapped Boxes'],['Occlusion','0%']] }
+        ]
+      }
+    ];
+    (function() {
+      var img = document.getElementById('an-img');
+      if (!img) return;
+      var svg = document.getElementById('an-svg');
+      var chipsEl = document.getElementById('an-chips');
+      var state = { sampleId: ANNO_SAMPLES[0].id, boxId: ANNO_SAMPLES[0].boxes[0].id, boxes: true, labels: true, flags: true };
+      var btnB = document.getElementById('an-tgl-boxes'), btnL = document.getElementById('an-tgl-labels'), btnF = document.getElementById('an-tgl-flags');
+      function curSample() { return ANNO_SAMPLES.find(function(s){ return s.id === state.sampleId; }) || ANNO_SAMPLES[0]; }
+      function renderAnno() {
+        var s = curSample();
+        var active = s.boxes.find(function(b){ return b.id === state.boxId; }) || s.boxes[0];
+        state.boxId = active.id;
+        img.src = s.img;
+        document.getElementById('an-disc').textContent = s.disc;
+        document.getElementById('an-title').textContent = s.title;
+        document.getElementById('an-sum').textContent = s.sum;
+        document.getElementById('an-k-total').textContent = s.boxes.length;
+        document.getElementById('an-k-ok').textContent = s.boxes.filter(function(b){ return b.st === 'verified'; }).length;
+        document.getElementById('an-k-flag').textContent = s.boxes.filter(function(b){ return b.st === 'flagged'; }).length;
+        var cls = {}; s.boxes.forEach(function(b){ cls[b.label] = 1; });
+        document.getElementById('an-k-cls').textContent = Object.keys(cls).length;
+        document.getElementById('an-insp-id').textContent = 'Annotation Inspector · ' + active.id;
+        document.getElementById('an-insp-title').textContent = active.label;
+        var stEl = document.getElementById('an-insp-status');
+        stEl.textContent = active.st === 'flagged' ? 'QA Audit Flag' : 'QA Verified';
+        stEl.className = 'an-badge ' + (active.st === 'flagged' ? 'flag' : 'ok');
+        document.getElementById('an-insp-bbox').textContent = 'bbox: [' + active.x + ', ' + active.y + ', ' + active.w + ', ' + active.h + '] px';
+        document.getElementById('an-insp-attrs').innerHTML = active.attrs.map(function(a){ return '<div class="an-attr"><dt>' + a[0] + '</dt><dd>' + a[1] + '</dd></div>'; }).join('');
+        document.getElementById('an-insp-note').textContent = active.note;
+        document.getElementById('an-qa-list').innerHTML = s.qa.map(function(q){ return '<li><span class="qa">●</span><span>' + q + '</span></li>'; }).join('');
+        chipsEl.innerHTML = '';
+        s.boxes.forEach(function(b) {
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'an-chip'; btn.setAttribute('aria-pressed', b.id === active.id ? 'true' : 'false');
+          var dot = b.st === 'flagged' ? '#d97706' : ANNO_CAT[b.cat].s;
+          btn.innerHTML = '<span class="an-dot" style="background:' + dot + '"></span><span class="mono" style="font-size:11px;opacity:.8;">' + b.id + '</span><span>' + b.label + '</span>';
+          btn.addEventListener('click', function(){ state.boxId = b.id; renderAnno(); });
+          chipsEl.appendChild(btn);
+        });
+        svg.innerHTML = '';
+        if (state.boxes) {
+          var NS = 'http://www.w3.org/2000/svg';
+          s.boxes.forEach(function(b) {
+            var isSel = b.id === active.id, isFl = b.st === 'flagged', flTone = state.flags && isFl;
+            var pal = ANNO_CAT[b.cat];
+            var stroke = flTone ? '#d97706' : pal.s, fill = flTone ? 'rgba(217,119,6,0.20)' : pal.f, bg = flTone ? '#b45309' : pal.c;
+            var g = document.createElementNS(NS, 'g');
+            g.setAttribute('class', 'an-box-g');
+            g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', b.label + ' (' + b.id + ')');
+            g.style.opacity = (!isSel && !flTone) ? '0.62' : '1';
+            var r = document.createElementNS(NS, 'rect');
+            r.setAttribute('x', b.x); r.setAttribute('y', b.y); r.setAttribute('width', b.w); r.setAttribute('height', b.h);
+            r.setAttribute('fill', isSel ? fill : 'transparent'); r.setAttribute('stroke', stroke); r.setAttribute('stroke-width', isSel ? '4.5' : (flTone ? '3.5' : '2.8'));
+            if (flTone) r.setAttribute('stroke-dasharray', '9 5');
+            g.appendChild(r);
+            var cl = Math.min(18, Math.min(b.w, b.h) * 0.28);
+            var p = document.createElementNS(NS, 'path');
+            p.setAttribute('d', 'M ' + b.x + ' ' + (b.y + cl) + ' V ' + b.y + ' H ' + (b.x + cl) + ' M ' + (b.x + b.w - cl) + ' ' + b.y + ' H ' + (b.x + b.w) + ' V ' + (b.y + cl) + ' M ' + b.x + ' ' + (b.y + b.h - cl) + ' V ' + (b.y + b.h) + ' H ' + (b.x + cl) + ' M ' + (b.x + b.w - cl) + ' ' + (b.y + b.h) + ' H ' + (b.x + b.w) + ' V ' + (b.y + b.h - cl));
+            p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#fff'); p.setAttribute('stroke-width', isSel ? '2.6' : '1.6'); p.setAttribute('opacity', isSel ? '0.95' : '0.72');
+            g.appendChild(p);
+            if (state.labels) {
+              var lbl = (isFl && state.flags ? '⚑ ' : '') + b.id + ' · ' + (b.badge || b.label);
+              var bw = Math.min(1192, Math.max(102, Math.ceil(lbl.length * 8.4 + 20))), bh = 26;
+              var bx = b.x, by = b.y < 34 ? b.y + 4 : b.y - bh;
+              if (b.anchor === 'right') { bx = b.x + b.w + 8; by = Math.max(4, b.y + 4); }
+              else if (b.anchor === 'bottom') { by = Math.min(896 - bh - 4, b.y + b.h + 4); }
+              bx = Math.max(4, Math.min(bx, 1200 - bw - 4));
+              var br = document.createElementNS(NS, 'rect');
+              br.setAttribute('x', bx); br.setAttribute('y', by); br.setAttribute('width', bw); br.setAttribute('height', bh); br.setAttribute('rx', '3'); br.setAttribute('fill', bg);
+              var bt = document.createElementNS(NS, 'text');
+              bt.setAttribute('x', bx + 9); bt.setAttribute('y', by + 17.5); bt.setAttribute('fill', '#fff'); bt.setAttribute('font-size', '13.5'); bt.setAttribute('font-weight', '600'); bt.setAttribute('font-family', 'IBM Plex Mono, ui-monospace, monospace');
+              bt.textContent = lbl;
+              g.appendChild(br); g.appendChild(bt);
+            }
+            g.addEventListener('click', function(){ state.boxId = b.id; renderAnno(); });
+            g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state.boxId = b.id; renderAnno(); } });
+            svg.appendChild(g);
+          });
+        }
+        btnB.setAttribute('aria-pressed', state.boxes ? 'true' : 'false');
+        btnL.setAttribute('aria-pressed', state.labels ? 'true' : 'false'); btnL.disabled = !state.boxes;
+        btnF.setAttribute('aria-pressed', state.flags ? 'true' : 'false'); btnF.disabled = !state.boxes;
+      }
+      document.querySelectorAll('.an-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.an-tab').forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+          state.sampleId = tab.getAttribute('data-sample');
+          state.boxId = curSample().boxes[0].id;
+          renderAnno();
+        });
+      });
+      btnB.addEventListener('click', function(){ state.boxes = !state.boxes; renderAnno(); });
+      btnL.addEventListener('click', function(){ state.labels = !state.labels; renderAnno(); });
+      btnF.addEventListener('click', function(){ state.flags = !state.flags; renderAnno(); });
+      renderAnno();
+    })();
+
+    // Certificate vector previews (Mercor & Sovrano) + Lightbox modal
+    (function() {
+      function mercorHtml(prefix) {
+        var bars = [100,83.6,69.6,53.8,39.2,25.8,39.2,53.8,69.6,83.6,100].map(function(w){
+          return '<span style="width:'+w+'%"></span>';
+        }).join('');
+        return '<div class="vc-mercor">' +
+          '<div class="vc-mercor-side" aria-hidden="true">'+bars+'</div>' +
+          '<div class="vc-mercor-main">' +
+            '<div class="vc-mercor-head">' +
+              '<div class="vc-mercor-kicker">Certificate of Recognition</div>' +
+              '<svg viewBox="0 0 46.2956 40.5565" fill="none" style="height:4.4cqi;width:auto;flex-shrink:0" aria-hidden="true">' +
+                '<path fill-rule="evenodd" clip-rule="evenodd" d="M36.3742 18.8107L36.1641 35.797C36.1641 35.797 35.9649 37.3218 37.4626 37.8897C38.9602 38.4575 44.471 40.5529 44.471 40.5529C44.471 40.5529 45.1405 40.6383 45.749 39.9687C46.3549 39.3006 46.2749 38.6703 46.2749 37.8883V11.9676C46.2749 11.9676 47.0488 2.13337 39.0808 0.157296C39.0808 0.157296 34.7316 -0.901216 31.369 2.47355C32.7053 3.16071 33.9916 4.36424 34.8928 6.41079C36.7646 10.6557 36.3729 18.812 36.3729 18.812H36.3742V18.8107Z" fill="url(#'+prefix+'m0)"/>' +
+                '<path fill-rule="evenodd" clip-rule="evenodd" d="M0.0291231 37.4925C0.0291231 37.4925 -0.365278 40.4417 1.82358 40.4837L8.75609 37.5887C8.75609 37.5887 10.1683 37.1306 10.0911 35.694C10.0138 34.256 9.61266 18.6114 9.61266 18.6114C9.61266 18.6114 6.63093 4.57154 1.91303 3.43442C1.03884 4.67183 0.57261 6.01768 0.32323 7.02604C0.0724936 8.03847 0.0277677 8.59687 0.0182804 9.60523C-0.0278008 14.7799 0.0277677 37.4925 0.0277677 37.4925H0.0291231Z" fill="url(#'+prefix+'m1)"/>' +
+                '<path fill-rule="evenodd" clip-rule="evenodd" d="M9.61259 18.6103C9.61259 18.6103 14.508 29.9002 16.8365 31.6079C16.8365 31.6079 22.0274 26.8168 23.1686 21.5717L17.6565 8.0143C17.6565 8.0143 14.466 -0.620507 7.61754 0.145254C4.79304 0.461046 3.02298 1.85975 1.91296 3.43193C6.63086 4.56905 9.61259 18.6089 9.61259 18.6089V18.6103Z" fill="url(#'+prefix+'m2)"/>' +
+                '<path fill-rule="evenodd" clip-rule="evenodd" d="M16.8368 31.6079C19.1666 33.3156 22.086 34.8688 26.0923 33.4715C30.0987 32.0741 31.5272 28.9677 31.9934 28.0054C32.4597 27.0431 36.3725 18.8122 36.3725 18.8122C36.3725 18.8122 36.7642 10.6572 34.8925 6.41095C33.9898 4.36441 32.705 3.16087 31.3686 2.47372C31.1653 2.67838 30.9648 2.89794 30.7682 3.13648C30.7682 3.13648 29.9076 4.15704 29.253 5.92032C28.5983 7.68225 23.1689 21.5717 23.1689 21.5717C22.0277 26.8168 16.8368 31.6079 16.8368 31.6079Z" fill="url(#'+prefix+'m3)"/>' +
+                '<defs>' +
+                  '<linearGradient id="'+prefix+'m0" x1="49" y1="28" x2="27" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
+                  '<linearGradient id="'+prefix+'m1" x1="7" y1="3" x2="2" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
+                  '<linearGradient id="'+prefix+'m2" x1="21" y1="24" x2="4" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
+                  '<linearGradient id="'+prefix+'m3" x1="36" y1="9" x2="19" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
+                '</defs>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="vc-mercor-mid">' +
+              '<div style="font-size:1.6cqi;color:#334155">This certifies that</div>' +
+              '<div class="vc-mercor-name">MD MOZAHARUL ISLAM</div>' +
+              '<div class="vc-mercor-rule"></div>' +
+              '<p class="vc-mercor-desc">has successfully completed the &ldquo;Introduction to Agents&rdquo; course, demonstrating rigor, calibration, and clarity in AI agent evaluation.</p>' +
+            '</div>' +
+            '<div style="margin-top:1.5cqi">' +
+              '<div style="font-size:1.6cqi;font-weight:600;color:#0f172a">Brendan Foody</div>' +
+              '<div style="font-size:1.4cqi;color:#64748b">CEO of Mercor</div>' +
+            '</div>' +
+            '<div class="vc-mercor-foot">' +
+              '<div class="vc-mercor-meta">' +
+                '<div><div class="vc-mval">October 10, 2026</div><div class="vc-mlbl">Date of completion</div></div>' +
+                '<div><div class="vc-mval">MRC-2026-T2CRV6JD</div><div class="vc-mlbl">Certification Number</div></div>' +
+                '<div><div class="vc-mval" style="color:#4338ca">Mercor Verified</div><div class="vc-mlbl">Authenticity</div></div>' +
+              '</div>' +
+              '<div style="width:5.2cqi;height:5.2cqi;flex-shrink:0;border:1px solid #e2e8f0;background:#fff;border-radius:.4cqi;overflow:hidden">' +
+                '<svg viewBox="0 0 33 33" style="width:100%;height:100%" aria-hidden="true"><path fill="#FFFFFF" d="M0,0 h33v33H0z" shape-rendering="crispEdges"/><path fill="#000000" shape-rendering="crispEdges" d="M0 0h7v1H0zM8 0h1v1H8zM14 0h1v1H14zM16 0h1v1H16zM18 0h1v1H18zM21 0h2v1H21zM26,0 h7v1H26zM0 1h1v1H0zM6 1h1v1H6zM8 1h3v1H8zM17 1h3v1H17zM21 1h2v1H21zM24 1h1v1H24zM26 1h1v1H26zM32,1 h1v1H32zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h5v1H8zM18 2h1v1H18zM21 2h3v1H21zM26 2h1v1H26zM28 2h3v1H28zM32,2 h1v1H32zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM9 3h1v1H9zM12 3h1v1H12zM15 3h1v1H15zM20 3h4v1H20zM26 3h1v1H26zM28 3h3v1H28zM32,3 h1v1H32zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h1v1H8zM11 4h5v1H11zM18 4h1v1H18zM24 4h1v1H24zM26 4h1v1H26zM28 4h3v1H28zM32,4 h1v1H32zM0 5h1v1H0zM6 5h1v1H6zM10 5h1v1H10zM13 5h2v1H13zM23 5h2v1H23zM26 5h1v1H26zM32,5 h1v1H32zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26,6 h7v1H26zM9 7h1v1H9zM12 7h2v1H12zM22 7h3v1H22zM0 8h1v1H0zM3 8h6v1H3zM12 8h1v1H12zM14 8h4v1H14zM19 8h1v1H19zM24 8h2v1H24zM28 8h1v1H28zM30,8 h3v1H30zM0 26h7v1H0zM8 26h3v1H8zM12 26h1v1H12zM15 26h1v1H15zM18 26h3v1H18zM22 26h3v1H22zM26 26h1v1H26zM28 26h1v1H28zM30 26h1v1H30zM0 27h1v1H0zM6 27h1v1H6zM8 27h1v1H8zM13 27h2v1H13zM19 27h1v1H19zM22 27h3v1H22zM28 27h3v1H28zM0 28h1v1H0zM2 28h3v1H2zM6 28h1v1H6zM8 28h1v1H8zM10 28h4v1H10zM15 28h1v1H15zM17 28h3v1H17zM21 28h8v1H21zM31,28 h2v1H31zM0 29h1v1H0zM2 29h3v1H2zM6 29h1v1H6zM8 29h1v1H8zM13 29h2v1H13zM20 29h1v1H20zM22 29h1v1H22zM25 29h1v1H25zM27 29h1v1H27zM29 29h1v1H29zM31,29 h2v1H31zM0 30h1v1H0zM2 30h3v1H2zM6 30h1v1H6zM10 30h1v1H10zM13 30h2v1H13zM16 30h2v1H16zM19 30h1v1H19zM22 30h1v1H22zM25 30h1v1H25zM27 30h2v1H27zM30,30 h3v1H30zM0 31h1v1H0zM6 31h1v1H6zM9 31h3v1H9zM13 31h1v1H13zM15 31h2v1H15zM18 31h1v1H18zM20 31h1v1H20zM22 31h2v1H22zM27 31h2v1H27zM30,31 h3v1H30zM0 32h7v1H0zM8 32h1v1H8zM12 32h3v1H12zM16 32h2v1H16zM19 32h1v1H19zM24 32h1v1H24zM27 32h2v1H27z"/></svg>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+      function sovranoHtml(prefix) {
+        return '<div class="vc-sov">' +
+          '<div class="vc-sov-head">' +
+            '<div class="vc-sov-brand">' +
+              '<svg width="88" height="112" viewBox="0 0 88 112" fill="none" style="height:4.5cqi;width:auto" aria-hidden="true">' +
+                '<path d="M0 93.3267L16.0611 76.7496C18.93 79.7032 22.7713 82.5882 27.5728 85.4388C32.3743 88.278 37.9801 89.6976 44.3781 89.6976C46.9109 89.6976 49.3957 89.2511 51.8325 88.3582C54.2572 87.4652 56.2739 86.1486 57.8704 84.4085C59.4669 82.6684 60.2712 80.5962 60.2712 78.1691C60.2712 74.2767 58.2905 71.22 54.3052 69.0105C50.332 66.801 44.042 64.6945 35.4233 62.691C27.0326 60.6876 20.0824 57.1615 14.5606 52.1128C9.03888 47.064 6.27797 40.5271 6.27797 32.5361C6.27797 26.6402 7.76648 21.2481 10.7434 16.3482C13.7204 11.4483 18.1978 7.5101 24.1517 4.49919C30.1176 1.49973 37.62 0 46.6708 0C54.1732 0 60.4992 0.927314 65.6248 2.75905C70.7625 4.60223 74.8678 6.62858 77.9648 8.8381C81.0498 11.0476 83.2104 12.845 84.4228 14.2074L70.0182 29.3649C67.5935 27.579 64.3885 25.5527 60.4152 23.2859C56.4419 21.0191 51.7484 19.8857 46.3467 19.8857C42.8176 19.8857 39.5286 20.8588 36.4916 22.8051C33.4547 24.7513 31.9421 27.0982 31.9421 29.8343C31.9421 33.4177 33.9348 36.3141 37.9081 38.5236C41.8813 40.7331 47.343 42.5763 54.3052 44.0532C59.7069 45.3125 64.9287 47.2129 69.9583 49.743C74.9758 52.273 79.0931 55.7991 82.2981 60.3212C85.5031 64.8433 87.0997 70.7392 87.0997 78.0089C87.0997 84.3283 85.2151 89.9609 81.4699 94.9066C77.7127 99.8523 72.6351 103.745 66.237 106.595C59.839 109.435 52.6607 110.854 44.7142 110.854C37.4279 110.854 30.9698 110.007 25.34 108.324C19.7102 106.641 14.8007 104.455 10.5994 101.776C6.39805 99.0852 2.86891 96.2804 0 93.3267Z" fill="white"/>' +
+                '<path d="M55.4927 80.4138C54.7606 90.9635 49.6456 98.9734 49.6456 98.9734C46.2219 104.339 41.6704 108.639 39.0002 110.5C41.6978 111.084 45.0402 111.184 49.5002 111C55.3373 110.761 60.69 108.887 63.0434 108.037C67.8076 106.33 71.442 104.063 73.9312 102.226C73.4287 98.511 72.5293 92.9727 70.8931 86.1178C70.6729 85.1979 70.5681 84.7342 70.4057 84.1213C67.0137 71.8378 59.9847 62.1548 59.9847 62.1548C56.3662 57.8007 51.6141 52.8027 45.5267 47.8861C40.9301 44.177 36.4856 41.246 32.5001 38.9335C47.6362 50.2874 56.4785 66.1327 55.4868 80.3942L55.4927 80.4138Z" fill="url(#'+prefix+'s0)"/>' +
+                '<defs><linearGradient id="'+prefix+'s0" x1="17" y1="41" x2="17" y2="111" gradientUnits="userSpaceOnUse"><stop stop-color="#2E91F1"/><stop offset="1" stop-color="#043B72"/></linearGradient></defs>' +
+              '</svg>' +
+              '<div><div style="font-size:1.35cqi;letter-spacing:.28em;text-transform:uppercase;opacity:.8">Sovrano AI</div><div style="font-size:1.8cqi;font-weight:600">Credential Verification</div></div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:1.4cqi;letter-spacing:.2em;opacity:.85">SOV-S35HSAAE</div>' +
+          '</div>' +
+          '<div class="vc-sov-body">' +
+            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="top:2.2cqi;left:2.2cqi" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="top:2.2cqi;right:2.2cqi;transform:rotate(90deg)" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="bottom:2.2cqi;left:2.2cqi;transform:rotate(-90deg)" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="bottom:2.2cqi;right:2.2cqi;transform:rotate(180deg)" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '<div style="font-size:1.4cqi;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#0c4a8a">Certificate of Completion</div>' +
+            '<div style="margin-top:2.8cqi;font-size:1.4cqi;letter-spacing:.22em;text-transform:uppercase;color:#64748b">This certifies that</div>' +
+            '<div class="vc-sov-name">Md Mozaharul Islam</div>' +
+            '<div style="width:18%;height:1px;background:#9cb8d9;margin:1.6cqi auto 0"></div>' +
+            '<div style="margin-top:2cqi;font-size:1.35cqi;letter-spacing:.2em;text-transform:uppercase;color:#64748b">has successfully completed the</div>' +
+            '<div style="margin-top:1cqi;font-size:2.9cqi;font-weight:700;color:#0f172a">AI Training and Evaluation: The Basics</div>' +
+            '<div style="margin-top:1.4cqi;font-size:1.35cqi;color:#475569">Issued on <strong style="color:#0f172a">December 14, 2026</strong></div>' +
+            '<div class="vc-sov-badge"><span style="display:inline-flex;width:3.2cqi;height:3.2cqi;border-radius:999px;background:#0a4c8d;color:#fff;align-items:center;justify-content:center;font-size:1.7cqi">&#10003;</span><div style="text-align:left;line-height:1.15"><div style="font-size:1cqi;text-transform:uppercase;letter-spacing:.16em;color:#0a4c8d;font-weight:600">Verified</div><div style="font-size:1.5cqi;font-weight:700;color:#072a52">Sovrano AI</div></div></div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      var mSlot = document.getElementById('vc-slot-mercor');
+      var sSlot = document.getElementById('vc-slot-sovrano');
+      if (mSlot) mSlot.innerHTML = mercorHtml('th');
+      if (sSlot) sSlot.innerHTML = sovranoHtml('th');
+
+      var certs = [
+        { issuer: 'OneForma Community', title: 'AI Expert Foundations Pathway', meta: 'October 17, 2026 · ID: qgz9lge0u9', detail: 'Oct 2026', url: 'https://community.oneforma.com/public/certificate/qgz9lge0u9', img: './cert-oneforma.png' },
+        { issuer: 'Mercor', title: 'Introduction to AI Agent', meta: 'October 10, 2026 · ID: MRC-2026-T2CRV6JD', detail: 'Oct 2026', url: 'https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD', kind: 'mercor' },
+        { issuer: 'Sovrano AI', title: 'AI Training and Evaluation: The Basics', meta: 'December 14, 2026 · ID: SOV-S35HSAAE', detail: 'Dec 2026', url: 'https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&utm_source=user&utm_medium=referral&utm_campaign=certificateShare', kind: 'sovrano' },
+        { issuer: 'Corpshore AI', title: 'English (International Standard) Reading and Usage Skill Assessment Certificate', meta: 'October 27, 2026 · ID: JW-2026-0F926338', detail: '98% score · Oct 2026', url: 'https://platform.corpshore.ai/api/certificate/JW-2026-0F926338', img: './cert-corpshore.png' },
+        { issuer: 'University of Helsinki & MinnaLearn', title: 'Elements of AI', meta: 'December 26, 2026 · ID: nfqukgpx8v', detail: '2 ECTS · Dec 2026', url: 'https://certificates.mooc.fi/validate/nfqukgpx8v', img: './cert-elements-of-ai.png' }
+      ];
+      var modal = document.getElementById('cert-modal');
+      var mIssuer = document.getElementById('cert-modal-issuer');
+      var mTitle = document.getElementById('cert-modal-title');
+      var mFrame = document.getElementById('cert-modal-frame');
+      var mDetail = document.getElementById('cert-modal-detail');
+      var mVerify = document.getElementById('cert-modal-verify');
+      function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('.cert-thumb-btn, .cert-preview-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var c = certs[Number(btn.getAttribute('data-cert-idx'))];
+          if (!c) return;
+          mIssuer.textContent = c.issuer + ' · ' + c.meta;
+          mTitle.textContent = c.title;
+          mDetail.textContent = c.detail;
+          mVerify.setAttribute('href', c.url);
+          if (c.img) {
+            mFrame.innerHTML = '<img src="' + c.img + '" alt="' + c.issuer + ' — ' + c.title + '">';
+          } else if (c.kind === 'mercor') {
+            mFrame.innerHTML = '<div style="aspect-ratio:10/7">' + mercorHtml('md') + '</div>';
+          } else if (c.kind === 'sovrano') {
+            mFrame.innerHTML = '<div style="aspect-ratio:10/7">' + sovranoHtml('md') + '</div>';
+          }
+          modal.hidden = false;
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      document.getElementById('cert-modal-close').addEventListener('click', closeModal);
+      document.getElementById('cert-modal-done').addEventListener('click', closeModal);
+      modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+      window.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    })();
+  </script>
+</body>
+</html>

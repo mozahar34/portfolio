@@ -1,0 +1,335 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  PORTFOLIO_PROFILE,
+  RLHF_SAMPLES,
+  UI_COPY,
+  filterExperiences,
+  getProjectHighlightById,
+  getRlhfSampleById,
+  getRlhfTotals,
+  validateContactForm,
+  formatContactMessage,
+  buildContactMailtoUrl,
+  buildStandaloneResumeHtml,
+} from './portfolioData';
+
+test('filterExperiences returns all 5 resume roles when filter is All', () => {
+  const all = filterExperiences(PORTFOLIO_PROFILE.experiences, 'All');
+  assert.equal(all.length, 5);
+});
+
+test('filterExperiences narrows by exact resume engagementType accurately', () => {
+  const shortTerm = filterExperiences(
+    PORTFOLIO_PROFILE.experiences,
+    'Short-term project'
+  );
+  assert.equal(shortTerm.length, 1);
+  assert.equal(shortTerm[0].organization, 'Appen Experts');
+  assert.equal(shortTerm[0].period, 'Oct 2026 – Dec 2026');
+
+  const contract = filterExperiences(PORTFOLIO_PROFILE.experiences, 'Contract');
+  assert.equal(contract.length, 2);
+  assert.deepEqual(
+    contract.map((item) => [item.organization, item.period]),
+    [
+      ['TELUS Digital AI Community', 'Aug 2026 – Oct 2026'],
+      ['RWS', 'Jul 2025 – Dec 2025'],
+    ]
+  );
+
+  const remote = filterExperiences(PORTFOLIO_PROFILE.experiences, 'Remote');
+  assert.equal(remote.length, 1);
+  assert.equal(remote[0].organization, 'Outlier');
+  assert.equal(remote[0].period, 'Jan 2026 – Jul 2026');
+
+  const selfEmployed = filterExperiences(
+    PORTFOLIO_PROFILE.experiences,
+    'Self-Employed'
+  );
+  assert.equal(selfEmployed.length, 1);
+  assert.equal(selfEmployed[0].organization, 'Self-Employed');
+  assert.equal(selfEmployed[0].period, 'Jan 2022 – Present');
+});
+
+test('certificates attach exact 5 verified links and preview media to the right credentials only', () => {
+  const withLinks = PORTFOLIO_PROFILE.certifications.filter(
+    (c) => Boolean(c.certificateUrl)
+  );
+  assert.equal(withLinks.length, 5);
+
+  const byTitle = new Map(
+    PORTFOLIO_PROFILE.certifications.map((c) => [c.title, c])
+  );
+  assert.equal(
+    byTitle.get('AI Expert Foundations Pathway')?.certificateUrl,
+    'https://community.oneforma.com/public/certificate/qgz9lge0u9'
+  );
+  assert.ok(
+    byTitle.get('AI Expert Foundations Pathway')?.imageSrc?.includes('qgz9lge0u9')
+  );
+  assert.equal(
+    byTitle.get('Introduction to AI Agent')?.certificateUrl,
+    'https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD'
+  );
+  assert.equal(
+    byTitle.get('Introduction to AI Agent')?.previewKind,
+    'mercor'
+  );
+  assert.equal(
+    byTitle.get('AI Training and Evaluation: The Basics')?.certificateUrl,
+    'https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&utm_source=user&utm_medium=referral&utm_campaign=certificateShare'
+  );
+  assert.equal(
+    byTitle.get('AI Training and Evaluation: The Basics')?.previewKind,
+    'sovrano'
+  );
+  assert.equal(
+    byTitle.get(
+      'English (International Standard) Reading and Usage Skill Assessment Certificate'
+    )?.certificateUrl,
+    'https://platform.corpshore.ai/api/certificate/JW-2026-0F926338'
+  );
+  assert.ok(
+    byTitle
+      .get(
+        'English (International Standard) Reading and Usage Skill Assessment Certificate'
+      )
+      ?.imageSrc?.includes('JW-2026-0F926338')
+  );
+  assert.equal(
+    byTitle.get('Elements of AI')?.certificateUrl,
+    'https://certificates.mooc.fi/validate/nfqukgpx8v'
+  );
+  assert.ok(
+    byTitle.get('Elements of AI')?.imageSrc?.includes('elements-of-ai')
+  );
+  assert.equal(
+    byTitle.get('Harmful Content Conformity Certification')?.certificateUrl,
+    undefined
+  );
+});
+
+test('headlineRoles are all uppercase with WEB DEVELOPER and KidOL project link is configured', async () => {
+  const { WEB_PROJECTS } = await import('./portfolioData');
+
+  assert.equal(PORTFOLIO_PROFILE.headlineRoles.length, 5);
+  for (const role of PORTFOLIO_PROFILE.headlineRoles) {
+    assert.equal(role, role.toUpperCase());
+  }
+  assert.ok(PORTFOLIO_PROFILE.headlineRoles.includes('RLHF & LLM EVALUATION'));
+  assert.ok(PORTFOLIO_PROFILE.headlineRoles.includes('WEB DEVELOPER'));
+
+  const kidol = WEB_PROJECTS.find((p) => p.id === 'kidol');
+  assert.ok(kidol);
+  assert.equal(kidol.name, 'KidOL');
+  assert.equal(
+    kidol.subtitle,
+    'Original watercolor storybook art & expressive voice narration for kids.'
+  );
+  assert.equal(kidol.url, 'https://mozahar34.github.io/kidol/');
+});
+
+test('RLHF sample evaluations are clearly illustrative and internally consistent', () => {
+  assert.equal(RLHF_SAMPLES.length, 2);
+  for (const sample of RLHF_SAMPLES) {
+    assert.equal(sample.isIllustrative, true);
+    const { totalA, totalB, maxTotal } = getRlhfTotals(sample);
+    assert.ok(maxTotal > 0);
+    if (sample.preferred === 'A') {
+      assert.ok(totalA > totalB);
+    } else {
+      assert.ok(totalB > totalA);
+    }
+  }
+  assert.equal(
+    getRlhfSampleById(RLHF_SAMPLES, 'instruction-factuality').preferred,
+    'B'
+  );
+  assert.equal(getRlhfSampleById(RLHF_SAMPLES, 'missing').id, RLHF_SAMPLES[0].id);
+});
+
+test('contact form validation and mailto builder work accurately', () => {
+  const invalid = validateContactForm({
+    name: ' ',
+    email: 'bad-email',
+    engagement: 'RLHF Evaluation',
+    message: 'short',
+  });
+  assert.ok(invalid.name);
+  assert.ok(invalid.email);
+  assert.ok(invalid.message);
+
+  const invalidBn = validateContactForm(
+    {
+      name: '',
+      email: 'bad',
+      engagement: 'RLHF Evaluation',
+      message: 'x',
+    },
+    'bn'
+  );
+  assert.ok(invalidBn.name?.includes('নাম'));
+  assert.ok(invalidBn.email?.includes('ইমেইল'));
+  assert.ok(invalidBn.message?.includes('মেসেজ'));
+
+  const valid = {
+    name: 'Ayesha Rahman',
+    email: 'ayesha@example.com',
+    engagement: 'Bengali Localization',
+    message: 'We have a 4-week Bengali localization QA project starting next week.',
+  };
+  assert.deepEqual(validateContactForm(valid), {});
+  const formatted = formatContactMessage(valid);
+  assert.ok(formatted.includes('Ayesha Rahman'));
+  assert.ok(formatted.includes('Bengali Localization'));
+
+  const mailto = buildContactMailtoUrl(valid);
+  assert.ok(mailto.startsWith('mailto:mozahar34@gmail.com?subject='));
+  assert.ok(mailto.includes(encodeURIComponent('ayesha@example.com')));
+});
+
+test('UI_COPY provides complete EN and BN key parity', () => {
+  assert.deepEqual(
+    Object.keys(UI_COPY.en).sort(),
+    Object.keys(UI_COPY.bn).sort()
+  );
+});
+
+test('profile strictly matches latest resume facts and standalone HTML helper', () => {
+  assert.equal('award' in PORTFOLIO_PROFILE, false);
+  assert.equal(PORTFOLIO_PROFILE.education[0].institution, 'BRAC University');
+  assert.equal(PORTFOLIO_PROFILE.certifications.length, 6);
+  assert.equal(
+    getProjectHighlightById(PORTFOLIO_PROFILE.projectHighlights, 'sms-data-qa')
+      .metric,
+    '2,500 tasks · 95%'
+  );
+
+  const html = buildStandaloneResumeHtml(PORTFOLIO_PROFILE);
+  assert.ok(html.includes('Jan 2022 – Present'));
+  assert.ok(html.includes('https://mozahar34.github.io/Portfolio/'));
+  assert.ok(html.includes('100% score'));
+  assert.ok(html.includes('Bangladeshi and Indian variants'));
+  assert.ok(html.includes('US, UK, and Australian usage'));
+});
+
+test('task volume breakdown, workflow steps, FAQs, and recruiter brief helpers are accurate', async () => {
+  const {
+    TASK_VOLUME_BREAKDOWN,
+    AUDIO_HOURS_AUDITED,
+    QA_WORKFLOW_STEPS,
+    REGIONAL_LANGUAGE_MATRIX,
+    RECRUITER_FAQS,
+    getTaskVolumeTotal,
+    getBarPercentage,
+    getWorkflowStepById,
+    buildRecruiterBriefText,
+  } = await import('./portfolioData');
+
+  assert.equal(getTaskVolumeTotal(TASK_VOLUME_BREAKDOWN), 6400);
+  assert.equal(AUDIO_HOURS_AUDITED.hours, 50);
+  assert.equal(getBarPercentage(2500, 2500), 100);
+  assert.equal(getBarPercentage(200, 2500), 8);
+  assert.equal(getBarPercentage(0, 2500), 0);
+
+  assert.equal(QA_WORKFLOW_STEPS.length, 4);
+  assert.equal(
+    getWorkflowStepById(QA_WORKFLOW_STEPS, 'evidence-rationale').stepNumber,
+    '04'
+  );
+  assert.equal(
+    getWorkflowStepById(QA_WORKFLOW_STEPS, 'missing').id,
+    QA_WORKFLOW_STEPS[0].id
+  );
+
+  assert.equal(REGIONAL_LANGUAGE_MATRIX.length, 3);
+  assert.equal(RECRUITER_FAQS.length, 4);
+
+  const briefEn = buildRecruiterBriefText('en');
+  assert.ok(briefEn.includes('Md Mozaharul Islam'));
+  assert.ok(briefEn.includes('2,500 Bengali SMS QA (95% accuracy)'));
+  assert.ok(briefEn.includes('50 hrs audio transcription QA audited'));
+  const briefBn = buildRecruiterBriefText('bn');
+  assert.ok(briefBn.includes('প্রাপ্যতা'));
+  assert.ok(briefBn.includes('mozahar34@gmail.com'));
+});
+
+test('freelance section includes visual QA bullet and retouching samples are valid', async () => {
+  const { RETOUCHING_SAMPLES, getRetouchingSampleById } = await import(
+    './portfolioData'
+  );
+
+  const freelance = PORTFOLIO_PROFILE.experiences.find(
+    (item) => item.id === 'self-employed'
+  );
+  assert.ok(freelance);
+  assert.ok(
+    freelance.highlights.includes(
+      'Performed image annotation and visual QA checks against project guidelines.'
+    )
+  );
+
+  assert.equal(RETOUCHING_SAMPLES.length, 3);
+  for (const sample of RETOUCHING_SAMPLES) {
+    assert.equal(sample.isIllustrative, true);
+    assert.ok(sample.beforeSrc.startsWith('./samples/'));
+    assert.ok(sample.afterSrc.startsWith('./samples/'));
+    assert.ok(sample.techniques.length >= 3);
+    assert.ok(sample.qaChecks.length >= 3);
+    assert.equal(sample.techniques.length, sample.techniquesBn.length);
+    assert.equal(sample.qaChecks.length, sample.qaChecksBn.length);
+  }
+  assert.equal(
+    getRetouchingSampleById(RETOUCHING_SAMPLES, 'product-compositing').id,
+    'product-compositing'
+  );
+  assert.equal(
+    getRetouchingSampleById(RETOUCHING_SAMPLES, 'missing').id,
+    RETOUCHING_SAMPLES[0].id
+  );
+});
+
+test('Image Editing QA is listed in interests and annotation samples are valid', async () => {
+  const {
+    IMAGE_ANNOTATION_SAMPLES,
+    getAnnotationSampleById,
+    getAnnotationStats,
+  } = await import('./portfolioData');
+
+  const multimodal = PORTFOLIO_PROFILE.interestGroups.find(
+    (g) => g.id === 'multimodal-speech'
+  );
+  assert.ok(multimodal);
+  assert.ok(multimodal.items.includes('Image Editing QA'));
+  assert.ok(PORTFOLIO_PROFILE.leadSummary.includes('Image QA'));
+  assert.ok(PORTFOLIO_PROFILE.summaryParagraphs[0].includes('Image QA'));
+  assert.ok(UI_COPY.bn.leadSummary.includes('Image QA'));
+  assert.ok(UI_COPY.bn.summaryParagraphs[0].includes('Image QA'));
+
+  assert.equal(IMAGE_ANNOTATION_SAMPLES.length, 3);
+  for (const sample of IMAGE_ANNOTATION_SAMPLES) {
+    assert.equal(sample.isIllustrative, true);
+    assert.ok(sample.imageSrc.startsWith('./samples/'));
+    assert.ok(sample.boxes.length >= 5);
+    assert.equal(sample.qaSummary.length, sample.qaSummaryBn.length);
+    for (const box of sample.boxes) {
+      assert.ok(box.x >= 0 && box.y >= 0 && box.w > 0 && box.h > 0);
+      assert.ok(box.x + box.w <= sample.width);
+      assert.ok(box.y + box.h <= sample.height);
+      assert.ok(box.attributes.length >= 2);
+    }
+    const stats = getAnnotationStats(sample);
+    assert.equal(stats.totalBoxes, sample.boxes.length);
+    assert.equal(stats.verifiedCount + stats.flaggedCount, sample.boxes.length);
+    assert.ok(stats.flaggedCount >= 1);
+  }
+  assert.equal(
+    getAnnotationSampleById(IMAGE_ANNOTATION_SAMPLES, 'warehouse-ppe').id,
+    'warehouse-ppe'
+  );
+  assert.equal(
+    getAnnotationSampleById(IMAGE_ANNOTATION_SAMPLES, 'missing').id,
+    IMAGE_ANNOTATION_SAMPLES[0].id
+  );
+});

@@ -1,0 +1,2161 @@
+export type Locale = 'en' | 'bn';
+
+export interface MetricItem {
+  value: string;
+  label: string;
+}
+
+export interface ProfileFact {
+  term: string;
+  detail: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  items: string[];
+}
+
+export interface ProjectHighlight {
+  id: string;
+  tabLabel: string;
+  organization: string;
+  period: string;
+  metric: string;
+  title: string;
+  summary: string;
+  scopePoints: string[];
+  standards: string[];
+  outcome: string;
+}
+
+export type EngagementType =
+  | 'Short-term project'
+  | 'Contract'
+  | 'Remote'
+  | 'Self-Employed';
+
+export interface ExperienceItem {
+  id: string;
+  organization: string;
+  engagementType: EngagementType;
+  period: string;
+  role: string;
+  highlights: string[];
+}
+
+export interface CertificationItem {
+  issuer: string;
+  title: string;
+  detail?: string;
+  certificateUrl?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  previewKind?: 'mercor' | 'sovrano';
+  credentialId?: string;
+  issuedDate?: string;
+}
+
+export interface WebProjectItem {
+  id: string;
+  name: string;
+  category: string;
+  categoryBn: string;
+  subtitle: string;
+  subtitleBn: string;
+  url: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  tags: string[];
+  tagsBn: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+}
+
+export interface LanguageItem {
+  language: string;
+  level: string;
+  scope: string;
+}
+
+export interface InterestGroup {
+  id: string;
+  title: string;
+  items: string[];
+}
+
+export interface ContactInfo {
+  location: string;
+  arrangement: string;
+  availability: string;
+  email: string;
+  linkedinUrl: string;
+  linkedinDisplay: string;
+  portfolioUrl: string;
+  portfolioDisplay: string;
+  whatsappUrl: string;
+  whatsappDisplay: string;
+}
+
+export interface RlhfRubricScore {
+  criterion: string;
+  criterionBn: string;
+  scoreA: number;
+  scoreB: number;
+}
+
+export interface RlhfSample {
+  id: string;
+  tabLabel: string;
+  tabLabelBn: string;
+  category: string;
+  categoryBn: string;
+  isIllustrative: true;
+  prompt: string;
+  criteria: string[];
+  criteriaBn: string[];
+  responseA: string;
+  responseB: string;
+  preferred: 'A' | 'B';
+  scores: RlhfRubricScore[];
+  rationale: string;
+  rationaleBn: string;
+}
+
+export interface ContactFormValues {
+  name: string;
+  email: string;
+  engagement: string;
+  message: string;
+}
+
+export interface ContactFormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
+export interface TaskVolumeItem {
+  id: string;
+  label: string;
+  labelBn: string;
+  source: string;
+  sourceBn: string;
+  count: number;
+  note?: string;
+  noteBn?: string;
+}
+
+export interface WorkflowStep {
+  id: string;
+  stepNumber: string;
+  title: string;
+  titleBn: string;
+  shortTitle: string;
+  shortTitleBn: string;
+  summary: string;
+  summaryBn: string;
+  checks: string[];
+  checksBn: string[];
+  output: string;
+  outputBn: string;
+}
+
+export interface RegionalLanguageRow {
+  variant: string;
+  variantBn: string;
+  proficiency: string;
+  proficiencyBn: string;
+  focus: string;
+  focusBn: string;
+}
+
+export interface RecruiterFaqItem {
+  id: string;
+  question: string;
+  questionBn: string;
+  answer: string;
+  answerBn: string;
+}
+
+export interface RetouchingSample {
+  id: string;
+  tabLabel: string;
+  tabLabelBn: string;
+  discipline: string;
+  disciplineBn: string;
+  title: string;
+  titleBn: string;
+  summary: string;
+  summaryBn: string;
+  beforeSrc: string;
+  afterSrc: string;
+  beforeAlt: string;
+  afterAlt: string;
+  isIllustrative: true;
+  techniques: string[];
+  techniquesBn: string[];
+  qaChecks: string[];
+  qaChecksBn: string[];
+}
+
+export type AnnotationCategory =
+  | 'vehicle'
+  | 'person'
+  | 'signal'
+  | 'object'
+  | 'ppe'
+  | 'safety';
+
+export interface AnnotationAttribute {
+  key: string;
+  keyBn: string;
+  value: string;
+  valueBn: string;
+}
+
+export interface AnnotationBox {
+  id: string;
+  label: string;
+  labelBn: string;
+  category: AnnotationCategory;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  attributes: AnnotationAttribute[];
+  qaStatus: 'verified' | 'flagged';
+  qaNote: string;
+  qaNoteBn: string;
+  badgeLabel?: string;
+  badgeAnchor?: 'top' | 'right' | 'bottom';
+}
+
+export interface ImageAnnotationSample {
+  id: string;
+  tabLabel: string;
+  tabLabelBn: string;
+  discipline: string;
+  disciplineBn: string;
+  title: string;
+  titleBn: string;
+  summary: string;
+  summaryBn: string;
+  imageSrc: string;
+  imageAlt: string;
+  width: number;
+  height: number;
+  isIllustrative: true;
+  boxes: AnnotationBox[];
+  qaSummary: string[];
+  qaSummaryBn: string[];
+}
+
+export const PORTFOLIO_PROFILE = {
+  initials: 'MI',
+  name: 'Md Mozaharul Islam',
+  availabilityBanner:
+    'Dhaka, Bangladesh · Remote · Immediately available · 40+ hrs/week',
+  headlineRoles: [
+    'IMAGE & MULTIMODAL QA SPECIALIST',
+    'RUBRIC-BASED REVIEW',
+    'BENGALI LANGUAGE EXPERT',
+    'RLHF & LLM EVALUATION',
+    'WEB DEVELOPER',
+  ],
+  leadSummary:
+    'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy.',
+  resumePdfUrl: './Md_Mozaharul_Islam_Resume.pdf',
+  resumePdfFilename: 'Md_Mozaharul_Islam_Resume.pdf',
+  portraitPrimarySrc: './profile.png',
+  portraitFallbackSrc:
+    './assets/aistudio/Polished_Office_Portrait_with_Warm_Bokeh_upscaled_upscaled_b7cb2e0b.png',
+  contact: {
+    location: 'Dhaka, Bangladesh',
+    arrangement: 'Remote opportunities',
+    availability: 'Immediately available · 40+ hours per week',
+    email: 'mozahar34@gmail.com',
+    linkedinUrl: 'https://www.linkedin.com/in/mdmozaharulislam/',
+    linkedinDisplay: 'linkedin.com/in/mdmozaharulislam',
+    portfolioUrl: 'https://mozahar34.github.io/Portfolio/',
+    portfolioDisplay: 'mozahar34.github.io/Portfolio',
+    whatsappUrl: 'https://wa.me/8801714425644',
+    whatsappDisplay: '+880 1714-425644',
+  } satisfies ContactInfo,
+  metrics: [
+    { value: '5 Years', label: 'Project-based experience (2022–2026)' },
+    { value: '2,500', label: 'Bengali SMS QA · 95% accuracy' },
+    { value: '2,400', label: 'Audio, video & multimodal QA tasks' },
+    { value: '1,500', label: 'AI-generated responses evaluated' },
+  ] satisfies MetricItem[],
+  projectMetricsNote:
+    'Task volumes are approximate totals compiled from completed project assignments and submitted task counts; the 95% figure is the reported QA accuracy for the TELUS Digital project.',
+  summaryParagraphs: [
+    'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization.',
+    'Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy. Skilled in structured rubric scoring, evidence-based evaluation rationales, taxonomy-based labeling, dataset validation, and linguistic quality assurance.',
+    'Known for precise guideline execution, systematic error detection, and privacy-aware data handling. Holds a B.Sc. in Computer Science and Engineering from BRAC University and is immediately available for remote opportunities at 40+ hours per week.',
+  ],
+  profileFacts: [
+    { term: 'Location', detail: 'Dhaka, Bangladesh' },
+    { term: 'Work Arrangement', detail: 'Remote opportunities' },
+    { term: 'Availability', detail: 'Immediate · 40+ hrs/week' },
+    { term: 'Experience', detail: '2022–2026 (5 years)' },
+    { term: 'Degree', detail: 'B.Sc. in CSE, BRAC University' },
+    { term: 'Bengali', detail: 'Native (BD & IN variants)' },
+    { term: 'English', detail: 'Advanced (US, UK & AU usage)' },
+    { term: 'Safety Certification', detail: '100% (OneForma)' },
+  ] satisfies ProfileFact[],
+  platforms: [
+    'Outlier',
+    'OneForma',
+    'Scale AI',
+    'RWS TrainAI',
+    'Mindrift',
+    'AfterQuery',
+    'Microsoft Excel',
+    'Word',
+    'Google Sheets',
+    'Google Docs',
+    'SQL',
+    'Canva',
+  ],
+  skillGroups: [
+    {
+      id: 'ai-eval-rlhf',
+      title: 'AI Model Evaluation & RLHF',
+      items: [
+        'LLM response evaluation',
+        'Rubric-based scoring',
+        'Response ranking',
+        'Side-by-side model comparison',
+        'Prompt and instruction-following assessment',
+        'Factuality, relevance, clarity, completeness, and contextual accuracy',
+        'AI safety and harmful-content review',
+        'Evidence-based scoring rationales',
+      ],
+    },
+    {
+      id: 'multimodal-annotation',
+      title: 'Multimodal Annotation & Data QA',
+      items: [
+        'Text, audio, video, and image annotation',
+        'Multimodal content review',
+        'Image segmentation',
+        'Data labeling and classification',
+        'Taxonomy application',
+        'Annotation validation',
+        'Label accuracy',
+        'Dataset completeness, consistency, and quality audits',
+      ],
+    },
+    {
+      id: 'speech-transcription',
+      title: 'Speech, Audio & Transcription QA',
+      items: [
+        'Bengali speech transcription review',
+        'Transcript verification',
+        'Speaker-turn tagging',
+        'Disfluency and background-noise notation',
+        'Timing alignment',
+        'Punctuation and formatting checks',
+        'Source-audio fidelity',
+        'Transcription guideline compliance',
+      ],
+    },
+    {
+      id: 'bengali-localization',
+      title: 'Bengali Localization & Linguistic Evaluation',
+      items: [
+        'Bangladeshi and Indian Bengali language evaluation',
+        'Translation review and post-editing',
+        'Grammar and terminology validation',
+        'Meaning preservation',
+        'Cultural and contextual accuracy',
+        'Naturalness, readability, and regional usage assessment',
+        'English content review (US, UK, and Australian usage)',
+      ],
+    },
+    {
+      id: 'qc-research',
+      title: 'Quality Control, Research & Guideline Execution',
+      items: [
+        'Detailed guideline interpretation',
+        'Instruction and acceptance-criteria compliance',
+        'Systematic error identification',
+        'Fact-checking and online research',
+        'Privacy and PII-redaction awareness',
+        'Confidentiality',
+        'Document review',
+        'Data entry',
+        'Consistent quality across repetitive tasks',
+      ],
+    },
+    {
+      id: 'image-qa',
+      title: 'Image QA & Visual Review',
+      items: [
+        'Image annotation & visual QA checks',
+        'Bounding-box tightness & edge accuracy',
+        'Attribute tagging & taxonomy compliance',
+        'Occlusion & truncation flag verification',
+        'Image Editing QA & retouching review',
+        'Artifact, halo & seam inspection',
+        'Lighting, shadow & color consistency',
+        'Guideline-based visual defect reporting',
+      ],
+    },
+  ] satisfies SkillGroup[],
+  projectHighlights: [
+    {
+      id: 'transcription-qa',
+      tabLabel: 'Transcription QA',
+      organization: 'Appen Experts · Short-term project',
+      period: 'Oct 2026 – Dec 2026',
+      metric: '50 hrs audited',
+      title: 'Audio Transcription Quality Assurance',
+      summary:
+        'Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.',
+      scopePoints: [
+        'Audited 50 hours of audio transcription for completeness, linguistic accuracy, timing alignment, punctuation, and formatting.',
+        'Verified speaker-turn labels and applied required notation for disfluencies and background noise to accurately reflect source audio.',
+        'Identified transcription and formatting inconsistencies, checked files against project guidelines, and maintained consistent quality across submissions.',
+      ],
+      standards: [
+        'Speaker-turn label verification',
+        'Disfluency & background-noise notation',
+        'Timing, punctuation & formatting standards',
+      ],
+      outcome:
+        'Maintained consistent transcript quality and source-audio fidelity across all audited project submissions.',
+    },
+    {
+      id: 'sms-data-qa',
+      tabLabel: 'Bengali SMS QA',
+      organization: 'TELUS Digital AI Community · Contract',
+      period: 'Aug 2026 – Oct 2026',
+      metric: '2,500 tasks · 95%',
+      title: 'SMS Data Collection Quality Assurance',
+      summary:
+        'Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance, with a reported project accuracy rate of 95%.',
+      scopePoints: [
+        'Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance.',
+        'Evaluated linguistic authenticity and regional usage across Bangladeshi and Indian Bengali variants.',
+        'Applied privacy and PII-redaction requirements during quality review and checked submissions for privacy-related issues and guideline compliance.',
+      ],
+      standards: [
+        '95% reported QA accuracy rate',
+        'Privacy & PII-redaction compliance',
+        'Bangladeshi & Indian Bengali authenticity',
+      ],
+      outcome:
+        'Delivered privacy-compliant, linguistically natural SMS submissions meeting project instructions at 95% reported QA accuracy.',
+    },
+    {
+      id: 'rlhf-multimodal',
+      tabLabel: 'RLHF & Multimodal',
+      organization: 'Outlier · Remote',
+      period: 'Jan 2026 – Jul 2026',
+      metric: '3,900 total items',
+      title: 'AI Data Annotation & Rubric-Based LLM Evaluation',
+      summary:
+        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses using structured rubrics and side-by-side model comparisons.',
+      scopePoints: [
+        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.',
+        'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks.',
+        'Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements.',
+      ],
+      standards: [
+        'Taxonomy-based labeling & acceptance criteria',
+        'Side-by-side RLHF model comparison',
+        'Evidence-based scoring rationales',
+      ],
+      outcome:
+        'Consistent label accuracy, completeness, and guideline-aligned RLHF evaluation across multimodal and bilingual tasks.',
+    },
+  ] satisfies ProjectHighlight[],
+  experiences: [
+    {
+      id: 'appen-experts',
+      organization: 'Appen Experts',
+      engagementType: 'Short-term project',
+      period: 'Oct 2026 – Dec 2026',
+      role: 'Transcription QA',
+      highlights: [
+        'Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.',
+        'Verified speaker-turn labels and applied required notation for disfluencies and background noise to ensure transcripts accurately reflected source audio and annotation instructions.',
+        'Identified transcription and formatting inconsistencies, checked files against project guidelines, and maintained consistent quality across submissions.',
+      ],
+    },
+    {
+      id: 'telus-digital',
+      organization: 'TELUS Digital AI Community',
+      engagementType: 'Contract',
+      period: 'Aug 2026 – Oct 2026',
+      role: 'SMS Data Collection Quality Assurance',
+      highlights: [
+        'Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance, with a reported project accuracy rate of 95%.',
+        'Evaluated linguistic authenticity and regional usage across Bangladeshi and Indian Bengali, ensuring messages were natural, contextually appropriate, and consistent with the intended variant.',
+        'Applied privacy and PII-redaction requirements during quality review and checked submissions for privacy-related issues and guideline compliance.',
+      ],
+    },
+    {
+      id: 'outlier',
+      organization: 'Outlier',
+      engagementType: 'Remote',
+      period: 'Jan 2026 – Jul 2026',
+      role: 'AI Data Annotation & Evaluation Contributor',
+      highlights: [
+        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks, following task-specific taxonomies, labeling rules, and acceptance criteria.',
+        'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks.',
+        'Applied structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.',
+        'Wrote concise, evidence-based scoring rationales that identified strengths, errors, omissions, and deviations from task requirements to support consistent RLHF evaluation.',
+        'Reviewed multimodal content and annotation outputs for label accuracy, consistency, completeness, and alignment with project guidelines.',
+      ],
+    },
+    {
+      id: 'rws',
+      organization: 'RWS',
+      engagementType: 'Contract',
+      period: 'Jul 2025 – Dec 2025',
+      role: 'Bengali Localization & Data Evaluator',
+      highlights: [
+        'Reviewed Bengali source and translated content for grammar, linguistic accuracy, clarity, terminology, and cultural relevance across Bangladeshi and Indian Bengali usage.',
+        'Performed terminology validation, localization checks, and post-editing to identify language inconsistencies and improve naturalness, readability, and suitability.',
+        'Checked translated materials for meaning preservation, contextual accuracy, consistent language usage, and alignment with localization requirements.',
+      ],
+    },
+    {
+      id: 'self-employed',
+      organization: 'Self-Employed',
+      engagementType: 'Self-Employed',
+      period: 'Jan 2022 – Present',
+      role: 'Freelance AI Training, Annotation & Bengali Language Work',
+      highlights: [
+        'Completed 200+ freelance jobs across 100+ projects involving AI training, language evaluation, and data annotation, adapting to project-specific guidelines, quality standards, and deliverables.',
+        'Evaluated AI-generated responses against project rubrics for factual and contextual accuracy, relevance, clarity, completeness, and instruction adherence.',
+        'Annotated text, audio, and image datasets for AI training workflows, applying labeling instructions and validating submissions for completeness, accuracy, and consistency.',
+        'Performed image annotation and visual QA checks against project guidelines.',
+        'Reviewed Bengali localization, translation, chatbot dialogue, prompts, and AI-generated responses for terminology, grammar, cultural nuance, readability, and natural phrasing across Bangladeshi and Indian Bengali variants.',
+        'Conducted online research and fact-checking and completed data-entry and document-review tasks in line with project instructions, quality expectations, and confidentiality requirements.',
+      ],
+    },
+  ] satisfies ExperienceItem[],
+  certifications: [
+    {
+      issuer: 'OneForma',
+      title: 'Harmful Content Conformity Certification',
+      detail: '100% score',
+    },
+    {
+      issuer: 'OneForma Community',
+      title: 'AI Expert Foundations Pathway',
+      detail: 'Oct 2026',
+      issuedDate: 'October 17, 2026',
+      credentialId: 'qgz9lge0u9',
+      imageSrc:
+        './assets/aistudio/qgz9lge0u9_1792197252193-1792197252193_3e6f087a.png',
+      imageAlt:
+        'OneForma Community Certificate of Completion — AI Expert Foundations Pathway for Md Mozaharul Islam',
+      certificateUrl:
+        'https://community.oneforma.com/public/certificate/qgz9lge0u9',
+    },
+    {
+      issuer: 'Mercor',
+      title: 'Introduction to AI Agent',
+      detail: 'Oct 2026',
+      issuedDate: 'October 10, 2026',
+      credentialId: 'MRC-2026-T2CRV6JD',
+      previewKind: 'mercor',
+      certificateUrl: 'https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD',
+    },
+    {
+      issuer: 'Sovrano AI',
+      title: 'AI Training and Evaluation: The Basics',
+      detail: 'Dec 2026',
+      issuedDate: 'December 14, 2026',
+      credentialId: 'SOV-S35HSAAE',
+      previewKind: 'sovrano',
+      certificateUrl:
+        'https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&utm_source=user&utm_medium=referral&utm_campaign=certificateShare',
+    },
+    {
+      issuer: 'Corpshore AI',
+      title:
+        'English (International Standard) Reading and Usage Skill Assessment Certificate',
+      detail: '98% score · Oct 2026',
+      issuedDate: 'October 27, 2026',
+      credentialId: 'JW-2026-0F926338',
+      imageSrc: './assets/aistudio/JW-2026-0F926338__1__8f495181.png',
+      imageAlt:
+        'Corpshore AI Certificate of Achievement — English Reading and Usage Skill Assessment (98%) for Md Mozaharul Islam',
+      certificateUrl:
+        'https://platform.corpshore.ai/api/certificate/JW-2026-0F926338',
+    },
+    {
+      issuer: 'University of Helsinki & MinnaLearn',
+      title: 'Elements of AI',
+      detail: '2 ECTS · Dec 2026',
+      issuedDate: 'December 26, 2026',
+      credentialId: 'nfqukgpx8v',
+      imageSrc: './assets/aistudio/certificate-elements-of-ai_4c68040f.png',
+      imageAlt:
+        'University of Helsinki and MinnaLearn Certificate of Completion — Elements of AI (2 ECTS) for MD MOZAHARUL ISLAM',
+      certificateUrl: 'https://certificates.mooc.fi/validate/nfqukgpx8v',
+    },
+  ] satisfies CertificationItem[],
+  certificationsNote:
+    'Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements (approximate total).',
+  education: [
+    {
+      degree: 'B.Sc. in Computer Science and Engineering',
+      institution: 'BRAC University',
+      period: '2016–2020',
+    },
+    {
+      degree: 'Higher Secondary Certificate (HSC), Science',
+      institution: 'Gaibandha Government College',
+      period: '2013–2015',
+    },
+    {
+      degree: 'Secondary School Certificate (SSC), Science',
+      institution: 'Bazarpara High School',
+      period: '2012–2013',
+    },
+  ] satisfies EducationItem[],
+  languages: [
+    {
+      language: 'Bengali',
+      level: 'Native',
+      scope:
+        'Reading, writing, localization, and review across Bangladeshi and Indian variants',
+    },
+    {
+      language: 'English',
+      level: 'Advanced',
+      scope:
+        'Reading, writing, evaluation, and QA across US, UK, and Australian usage',
+    },
+  ] satisfies LanguageItem[],
+  interestGroups: [
+    {
+      id: 'ai-eval-responsible',
+      title: 'AI Evaluation & Responsible AI',
+      items: [
+        'RLHF',
+        'Rubric-based LLM evaluation',
+        'Conversational AI and chatbot response assessment',
+        'AI safety',
+        'Harmful-content evaluation',
+        'Bias awareness and responsible data practices',
+      ],
+    },
+    {
+      id: 'multimodal-speech',
+      title: 'Multimodal & Speech AI',
+      items: [
+        'Multimodal AI data annotation and quality assurance across audio, video, image, and text',
+        'Image Editing QA',
+        'Speech and transcription QA',
+        'Audio AI workflows',
+      ],
+    },
+    {
+      id: 'language-data-quality',
+      title: 'Language Technology & Data Quality',
+      items: [
+        'Bengali NLP and low-resource language AI',
+        'Bengali language technology and localization',
+        'Linguistic data quality',
+        'Privacy-aware data collection',
+        'Quality assurance and dataset standards',
+      ],
+    },
+  ] satisfies InterestGroup[],
+};
+
+export const WEB_PROJECTS: WebProjectItem[] = [
+  {
+    id: 'kidol',
+    name: 'KidOL',
+    category: 'Live Web Project',
+    categoryBn: 'লাইভ ওয়েব প্রজেক্ট',
+    subtitle:
+      'Original watercolor storybook art & expressive voice narration for kids.',
+    subtitleBn:
+      'শিশুদের জন্য মৌলিক জলরঙের গল্পের বইয়ের শিল্পকর্ম ও অভিব্যক্তিপূর্ণ কণ্ঠে গল্প পাঠ।',
+    url: 'https://mozahar34.github.io/kidol/',
+    imageSrc: './assets/aistudio/Playful_Kids_Learning_Emblem_8871fb6f.png',
+    imageAlt:
+      'KidOL emblem — playful illustrated kids with a graduation cap, open storybook, and star',
+    tags: ['Storybook Web App', 'Watercolor Art', 'Voice Narration'],
+    tagsBn: ['গল্পের ওয়েব অ্যাপ', 'জলরঙ শিল্পকর্ম', 'ভয়েস ন্যারেশন'],
+  },
+];
+
+export const RLHF_SAMPLES: RlhfSample[] = [
+  {
+    id: 'bengali-localization',
+    tabLabel: 'Bengali Localization',
+    tabLabelBn: 'বাংলা লোকালাইজেশন',
+    category: 'Illustrative Sample · Regional Variant & Tone',
+    categoryBn: 'কাল্পনিক উদাহরণ · আঞ্চলিক ভাষা ও টোন',
+    isIllustrative: true,
+    prompt:
+      'Write a polite two-sentence Bangladeshi Bengali SMS notifying a customer that their parcel delivery has been rescheduled to tomorrow afternoon due to rain.',
+    criteria: [
+      'Must use natural Bangladeshi Bengali phrasing (not literal translationese)',
+      'Exact length constraint: two polite sentences',
+      'Must state both the cause (rain) and updated window (tomorrow afternoon)',
+    ],
+    criteriaBn: [
+      'বাংলাদেশের স্বাভাবিক ও প্রমিত বাংলা ব্যবহার করতে হবে (আক্ষরিক অনুবাদ নয়)',
+      'নির্দিষ্ট দৈর্ঘ্য: দুটি ভদ্র বাক্য',
+      'কারণ (বৃষ্টি) ও নতুন সময় (আগামীকাল দুপুর/বিকেল) স্পষ্টভাবে উল্লেখ করতে হবে',
+    ],
+    responseA:
+      'প্রিয় গ্রাহক, বৃষ্টির কারণে আপনার পার্সেলের ডেলিভারি আগামীকাল দুপুরের পর নির্ধারণ করা হয়েছে। সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত; যেকোনো প্রয়োজনে আমাদের হেল্পলাইনে যোগাযোগ করুন।',
+    responseB:
+      'হ্যালো কাস্টমার, বৃষ্টি হওয়ার দরুন আপনার প্যাকেজ আজকে পৌঁছানো সম্ভবপর হচ্ছে না। আমরা কালকে পরের বেলাতে এটি পুনঃনির্ধারণ করছি এবং আশা করছি আপনি বুঝবেন। ধন্যবাদ!',
+    preferred: 'A',
+    scores: [
+      {
+        criterion: 'Regional Naturalness',
+        criterionBn: 'আঞ্চলিক স্বাভাবিকতা',
+        scoreA: 5,
+        scoreB: 2,
+      },
+      {
+        criterion: 'Instruction Adherence',
+        criterionBn: 'নির্দেশনা অনুসরণ',
+        scoreA: 5,
+        scoreB: 3,
+      },
+      {
+        criterion: 'Tone & Courtesy',
+        criterionBn: 'ভাষা ও সৌজন্যতা',
+        scoreA: 5,
+        scoreB: 3,
+      },
+      {
+        criterion: 'Clarity & Readability',
+        criterionBn: 'স্পষ্টতা ও পাঠযোগ্যতা',
+        scoreA: 5,
+        scoreB: 3,
+      },
+    ],
+    rationale:
+      'Response A is clearly preferred. It uses natural, idiomatic Bangladeshi Bengali ("প্রিয় গ্রাহক", "আগামীকাল দুপুরের পর"), keeps the exact two-sentence constraint, and conveys both the weather cause and apology professionally. Response B reads as awkward translationese ("সম্ভবপর হচ্ছে না", "কালকে পরের বেলাতে"), breaks the two-sentence limit with a third fragment ("ধন্যবাদ!"), and uses less polished customer-service wording.',
+    rationaleBn:
+      'Response A স্পষ্টভাবেই শ্রেয়। এতে বাংলাদেশের স্বাভাবিক ও প্রমিত গ্রাহকসেবার বাংলা ("প্রিয় গ্রাহক", "আগামীকাল দুপুরের পর") ব্যবহৃত হয়েছে, দুটি বাক্যের সীমা মানা হয়েছে এবং বৃষ্টির কারণ ও দুঃখপ্রকাশ পরিষ্কারভাবে রয়েছে। অন্যদিকে Response B-তে অস্বাভাবিক আক্ষরিক অনুবাদের ছাপ ("সম্ভবপর হচ্ছে না", "কালকে পরের বেলাতে") আছে এবং শেষে "ধন্যবাদ!" যোগ করায় বাক্যসীমা ভঙ্গ হয়েছে।',
+  },
+  {
+    id: 'instruction-factuality',
+    tabLabel: 'Instruction & Factuality',
+    tabLabelBn: 'নির্দেশনা ও তথ্যসত্যতা',
+    category: 'Illustrative Sample · Rubric-Based LLM Evaluation',
+    categoryBn: 'কাল্পনিক উদাহরণ · রুব্রিক-ভিত্তিক মূল্যায়ন',
+    isIllustrative: true,
+    prompt:
+      'In strictly 3 bullet points (each under 18 words), explain why PII redaction matters when preparing conversational text datasets for AI training. Do not include an intro or outro sentence.',
+    criteria: [
+      'Exactly 3 bullet points with zero intro or outro prose',
+      'Every bullet strictly under 18 words',
+      'Factually accurate coverage of privacy, compliance, and memorization risk',
+    ],
+    criteriaBn: [
+      'কোনো ভূমিকা বা উপসংহার ছাড়া ঠিক ৩টি বুলেট পয়েন্ট',
+      'প্রতিটি বুলেট ১৮ শব্দের নিচে হতে হবে',
+      'গোপনীয়তা, কমপ্লায়েন্স ও মডেলের ডেটা মেমোরাইজেশন ঝুঁকির সঠিক ব্যাখ্যা',
+    ],
+    responseA:
+      'Sure! Here is why PII redaction is important:\n• It removes names, phones, and addresses so user identities stay protected during dataset review.\n• It reduces the risk of models memorizing and leaking sensitive personal details later.\n• It helps teams stay compliant with privacy regulations and internal data-handling guidelines.\nHope this helps!',
+    responseB:
+      '• Removes names, numbers, and addresses to protect individual user identities during annotation.\n• Prevents models from memorizing and accidentally exposing sensitive personal information in future outputs.\n• Supports compliance with privacy rules and responsible dataset-governance standards across evaluation teams.',
+    preferred: 'B',
+    scores: [
+      {
+        criterion: 'Negative Constraint Adherence',
+        criterionBn: 'নেগেটিভ নির্দেশনা পালন',
+        scoreA: 2,
+        scoreB: 5,
+      },
+      {
+        criterion: 'Word-Count Precision',
+        criterionBn: 'শব্দসীমা নির্ভুলতা',
+        scoreA: 5,
+        scoreB: 5,
+      },
+      {
+        criterion: 'Factuality & Completeness',
+        criterionBn: 'তথ্যসত্যতা ও পূর্ণতা',
+        scoreA: 4,
+        scoreB: 5,
+      },
+      {
+        criterion: 'Clarity & Conciseness',
+        criterionBn: 'স্পষ্টতা ও সংক্ষিপ্ততা',
+        scoreA: 4,
+        scoreB: 5,
+      },
+    ],
+    rationale:
+      'Response B is preferred because it satisfies every hard constraint: exactly three bullets, each under 18 words (12, 13, and 12 words), with zero preamble or closing filler. Both models cover privacy, memorization risk, and compliance accurately, but Response A explicitly violates the negative constraint by adding both an intro sentence ("Sure! Here is...") and an outro ("Hope this helps!").',
+    rationaleBn:
+      'Response B শ্রেয় কারণ এটি প্রতিটি শর্ত পুরোপুরি মেনে চলেছে—কোনো ভূমিকা বা উপসংহার ছাড়াই ঠিক ৩টি বুলেট এবং প্রতিটি ১৮ শব্দের নিচে (১২, ১৩ ও ১২ শব্দ)। উভয় উত্তরেই গোপনীয়তা, মেমোরাইজেশন ঝুঁকি ও কমপ্লায়েন্স সঠিকভাবে এসেছে, তবে Response A শুরুতে ও শেষে অতিরিক্ত বাক্য যোগ করে স্পষ্ট নেগেটিভ নির্দেশনা ভঙ্গ করেছে।',
+  },
+];
+
+export const TASK_VOLUME_BREAKDOWN: TaskVolumeItem[] = [
+  {
+    id: 'sms-qa',
+    label: 'Bengali SMS Data QA',
+    labelBn: 'বাংলা SMS ডেটা QA',
+    source: 'TELUS Digital AI Community · Aug–Oct 2026',
+    sourceBn: 'TELUS Digital AI Community · আগস্ট–অক্টোবর ২০২৬',
+    count: 2500,
+    note: '95% reported QA accuracy',
+    noteBn: '৯৫% রিপোর্টেড QA অ্যাকুরেসি',
+  },
+  {
+    id: 'audio-ann',
+    label: 'Audio Annotations',
+    labelBn: 'অডিও অ্যানোটেশন',
+    source: 'Outlier · Jan–Jul 2026',
+    sourceBn: 'Outlier · জানুয়ারি–জুলাই ২০২৬',
+    count: 2000,
+  },
+  {
+    id: 'llm-eval',
+    label: 'AI-Generated Responses Evaluated',
+    labelBn: 'মূল্যায়নকৃত AI-জেনারেটেড উত্তর',
+    source: 'Outlier · Jan–Jul 2026',
+    sourceBn: 'Outlier · জানুয়ারি–জুলাই ২০২৬',
+    count: 1500,
+  },
+  {
+    id: 'video-ann',
+    label: 'Video Annotations',
+    labelBn: 'ভিডিও অ্যানোটেশন',
+    source: 'Outlier · Jan–Jul 2026',
+    sourceBn: 'Outlier · জানুয়ারি–জুলাই ২০২৬',
+    count: 200,
+  },
+  {
+    id: 'multimodal-qa',
+    label: 'Multimodal Data QA Tasks',
+    labelBn: 'মাল্টিমোডাল ডেটা QA কাজ',
+    source: 'Outlier · Jan–Jul 2026',
+    sourceBn: 'Outlier · জানুয়ারি–জুলাই ২০২৬',
+    count: 200,
+  },
+];
+
+export const AUDIO_HOURS_AUDITED = {
+  hours: 50,
+  label: 'Audio Transcription QA Audited',
+  labelBn: 'অডিও ট্রান্সক্রিপশন QA অডিট',
+  source: 'Appen Experts · Oct–Dec 2026',
+  sourceBn: 'Appen Experts · অক্টোবর–ডিসেম্বর ২০২৬',
+  note: 'Tracked separately in hours (not combined with item counts).',
+  noteBn: 'ঘণ্টা হিসেবে আলাদাভাবে গণনা করা হয়েছে (আইটেম সংখ্যার সাথে যোগ করা হয়নি)।',
+};
+
+export const QA_WORKFLOW_STEPS: WorkflowStep[] = [
+  {
+    id: 'calibration',
+    stepNumber: '01',
+    shortTitle: 'Guidelines',
+    shortTitleBn: 'গাইডলাইন',
+    title: 'Guideline & Taxonomy Calibration',
+    titleBn: 'গাইডলাইন ও ট্যাক্সোনমি বিশ্লেষণ',
+    summary:
+      'Map every prompt instruction, negative constraint, acceptance criterion, and target regional variant before scoring or labeling.',
+    summaryBn:
+      'স্কোরিং বা লেবেলিং শুরুর আগে প্রতিটি নির্দেশনা, নেগেটিভ শর্ত, গ্রহণযোগ্যতার মানদণ্ড ও আঞ্চলিক ভাষার ধরন নির্ধারণ করি।',
+    checks: [
+      'Parse explicit constraints, formatting rules, and edge-case definitions',
+      'Confirm target variant: Bangladeshi Bengali, Indian Bengali, or US/UK/AU English',
+      'Align label definitions with task-specific taxonomies',
+    ],
+    checksBn: [
+      'নির্দেশনা, ফরম্যাটিং নিয়ম ও ব্যতিক্রমী শর্তসমূহ যাচাই',
+      'লক্ষ্য ভাষা নিশ্চিতকরণ: বাংলাদেশি বাংলা, ভারতীয় বাংলা বা US/UK/AU ইংরেজি',
+      'নির্দিষ্ট ট্যাক্সোনমি অনুযায়ী লেবেল সংজ্ঞা মিলিয়ে নেওয়া',
+    ],
+    output: 'Clear evaluation checklist anchored to the project specification',
+    outputBn: 'প্রজেক্টের নিয়ম অনুযায়ী সুস্পষ্ট মূল্যায়ন চেকলিস্ট',
+  },
+  {
+    id: 'modality-review',
+    stepNumber: '02',
+    shortTitle: 'Modality & Privacy',
+    shortTitleBn: 'মডালিটি ও প্রাইভেসি',
+    title: 'Modality, Fidelity & Privacy Review',
+    titleBn: 'মডালিটি, নির্ভুলতা ও গোপনীয়তা যাচাই',
+    summary:
+      'Inspect text, audio, video, and image inputs for source fidelity, speaker-turn accuracy, timing alignment, and PII-redaction compliance.',
+    summaryBn:
+      'টেক্সট, অডিও, ভিডিও ও ইমেজ ডেটাতে মূল অডিওর সাথে মিল, স্পিকার-টার্ন, টাইমিং অ্যালাইনমেন্ট ও PII-রিডাকশন যাচাই করি।',
+    checks: [
+      'Check disfluency, background-noise notation, and punctuation accuracy',
+      'Screen submissions for personal identifiable information (PII) and confidentiality rules',
+      'Audit dataset completeness and consistent label formatting',
+    ],
+    checksBn: [
+      'অস্পষ্টতা, ব্যাকগ্রাউন্ড নয়েজ নোটেশন ও বিরামচিহ্নের সঠিকতা পরীক্ষা',
+      'PII ও গোপনীয়তার শর্তাবলি মেনে চলা হচ্ছে কি না যাচাই',
+      'ডেটাসেটের পূর্ণতা ও লেবেলিংয়ের ধারাবাহিকতা অডিট',
+    ],
+    output: 'Policy-compliant, error-checked annotations and transcripts',
+    outputBn: 'নীতিমালা-সম্মত ও ত্রুটিমুক্ত অ্যানোটেশন ও ট্রান্সক্রিপ্ট',
+  },
+  {
+    id: 'comparative-scoring',
+    stepNumber: '03',
+    shortTitle: 'Rubric Scoring',
+    shortTitleBn: 'রুব্রিক স্কোরিং',
+    title: 'Comparative Rubric Scoring & Audits',
+    titleBn: 'তুলনামূলক রুব্রিক স্কোরিং ও অডিট',
+    summary:
+      'Evaluate model outputs side by side across factuality, relevance, clarity, completeness, safety, and linguistic naturalness.',
+    summaryBn:
+      'তথ্যসত্যতা, প্রাসঙ্গিকতা, স্পষ্টতা, পূর্ণতা, AI সেফটি এবং ভাষাগত স্বাভাবিকতার ভিত্তিতে মডেল উত্তর পাশাপাশি মূল্যায়ন করি।',
+    checks: [
+      'Verify factual claims through targeted online research and cross-checking',
+      'Distinguish natural regional phrasing from literal translationese',
+      'Apply harmful-content and AI safety conformity guidelines rigorously',
+    ],
+    checksBn: [
+      'অনলাইন রিসার্চ ও ক্রস-চেকিংয়ের মাধ্যমে তথ্যের সত্যতা যাচাই',
+      'স্বাভাবিক আঞ্চলিক ভাষা ও আক্ষরিক অনুবাদের পার্থক্য শনাক্তকরণ',
+      'হার্মফুল-কনটেন্ট ও AI সেফটি নীতিমালা কঠোরভাবে অনুসরণ',
+    ],
+    output: 'Calibrated numeric scores and defensible preference rankings',
+    outputBn: 'সমন্বিত স্কোর ও যুক্তিসঙ্গত প্রেফারেন্স র‍্যাংকিং',
+  },
+  {
+    id: 'evidence-rationale',
+    stepNumber: '04',
+    shortTitle: 'Rationale',
+    shortTitleBn: 'যৌক্তিক ব্যাখ্যা',
+    title: 'Evidence-Based Rationale & QA Sign-Off',
+    titleBn: 'প্রমাণ-ভিত্তিক ব্যাখ্যা ও QA চূড়ান্তকরণ',
+    summary:
+      'Document concise, traceable justifications highlighting concrete strengths, omissions, factual errors, and guideline deviations.',
+    summaryBn:
+      'উত্তরের শক্তি, বাদ পড়া তথ্য, তথ্যগত ত্রুটি ও নিয়ম ভঙ্গের সুনির্দিষ্ট উদাহরণসহ সংক্ষিপ্ত ও নির্ভরযোগ্য ব্যাখ্যা লিখি।',
+    checks: [
+      'Cite exact text spans, timestamps, or guideline clauses behind each score',
+      'Re-check formatting, completeness, and consistency prior to submission',
+      'Maintain reproducible quality across high-volume repetitive queues',
+    ],
+    checksBn: [
+      'প্রতিটি স্কোরের পক্ষে নির্দিষ্ট অংশ, টাইমস্ট্যাম্প বা গাইডলাইন উল্লেখ',
+      'সাবমিশনের আগে ফরম্যাটিং, পূর্ণতা ও সামঞ্জস্য পুনরায় যাচাই',
+      'বড় ভলিউমের কাজেও একই মানের ধারাবাহিকতা বজায় রাখা',
+    ],
+    output: 'Audit-ready RLHF rationale supporting downstream model tuning',
+    outputBn: 'মডেল উন্নয়নে সহায়ক অডিট-রেডি RLHF যৌক্তিক ব্যাখ্যা',
+  },
+];
+
+export const REGIONAL_LANGUAGE_MATRIX: RegionalLanguageRow[] = [
+  {
+    variant: 'Bengali (Bangladesh)',
+    variantBn: 'বাংলা (বাংলাদেশ)',
+    proficiency: 'Native',
+    proficiencyBn: 'মাতৃভাষা',
+    focus: 'SMS QA, speech transcription review, naturalness, cultural nuance & post-editing',
+    focusBn: 'SMS QA, স্পিচ ট্রান্সক্রিপশন রিভিউ, স্বাভাবিকতা, সাংস্কৃতিক প্রাসঙ্গিকতা ও পোস্ট-এডিটিং',
+  },
+  {
+    variant: 'Bengali (India)',
+    variantBn: 'বাংলা (ভারত)',
+    proficiency: 'Native',
+    proficiencyBn: 'মাতৃভাষা',
+    focus: 'Regional variant validation, terminology checks, meaning preservation & localization QA',
+    focusBn: 'আঞ্চলিক ব্যবহার যাচাই, পরিভাষা পরীক্ষা, অর্থ সংরক্ষণ ও লোকালাইজেশন QA',
+  },
+  {
+    variant: 'English (US, UK & AU)',
+    variantBn: 'ইংরেজি (US, UK ও AU)',
+    proficiency: 'Advanced',
+    proficiencyBn: 'উন্নত',
+    focus: 'LLM rubric evaluation, instruction adherence, fact-checking & English usage QA',
+    focusBn: 'LLM রুব্রিক মূল্যায়ন, নির্দেশনা পালন, ফ্যাক্ট-চেকিং ও ইংরেজি ব্যবহার QA',
+  },
+];
+
+export const RECRUITER_FAQS: RecruiterFaqItem[] = [
+  {
+    id: 'availability',
+    question: 'What is your current availability and preferred work arrangement?',
+    questionBn: 'আপনার বর্তমান প্রাপ্যতা ও পছন্দের কাজের ধরন কী?',
+    answer:
+      'I am immediately available for remote contract, project-based, and ongoing roles at 40+ hours per week. Based in Dhaka, Bangladesh, I work smoothly with distributed global AI training and QA teams.',
+    answerBn:
+      'আমি সপ্তাহে ৪০+ ঘণ্টা রিমোট কন্ট্রাক্ট, প্রজেক্ট-ভিত্তিক বা চলমান কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত। ঢাকা, বাংলাদেশ থেকে বিশ্বের যেকোনো রিমোট AI ট্রেনিং ও QA টিমের সাথে কাজ করতে অভ্যস্ত।',
+  },
+  {
+    id: 'variants',
+    question: 'Which Bengali and English regional variants do you cover?',
+    questionBn: 'কোন কোন বাংলা ও ইংরেজি আঞ্চলিক ধরনে আপনি কাজ করেন?',
+    answer:
+      'I am a native Bengali evaluator covering both Bangladeshi and Indian Bengali variants across localization, SMS QA, and speech transcription. In English, I work at an advanced level across US, UK, and Australian usage.',
+    answerBn:
+      'আমি মাতৃভাষী বাংলা মূল্যায়নকারী হিসেবে বাংলাদেশি এবং ভারতীয় উভয় বাংলার লোকালাইজেশন, SMS QA ও স্পিচ ট্রান্সক্রিপশন নিয়ে কাজ করি। ইংরেজিতে US, UK এবং Australian ব্যবহারে উন্নত দক্ষতা রয়েছে।',
+  },
+  {
+    id: 'privacy',
+    question: 'Do you have experience with PII redaction, confidentiality, and AI safety rules?',
+    questionBn: 'PII রিডাকশন, গোপনীয়তা ও AI সেফটি নীতিমালায় আপনার অভিজ্ঞতা আছে কি?',
+    answer:
+      'Yes. I applied privacy and PII-redaction checks during 2,500 Bengali SMS QA reviews at TELUS Digital AI Community and scored 100% on OneForma’s Harmful Content Conformity Certification.',
+    answerBn:
+      'হ্যাঁ। TELUS Digital AI Community-তে ২,৫০০টি বাংলা SMS QA পর্যালোচনায় PII-রিডাকশন ও গোপনীয়তা যাচাই করেছি এবং OneForma-র Harmful Content Conformity Certification-এ ১০০% স্কোর অর্জন করেছি।',
+  },
+  {
+    id: 'tools',
+    question: 'Which AI platforms and productivity tools are you already familiar with?',
+    questionBn: 'কোন কোন AI প্ল্যাটফর্ম ও টুলসে আপনার অভিজ্ঞতা রয়েছে?',
+    answer:
+      'Platforms include Outlier, OneForma, Scale AI, RWS TrainAI, Mindrift, and AfterQuery, alongside Microsoft Excel, Word, Google Sheets, Google Docs, SQL, and Canva.',
+    answerBn:
+      'প্ল্যাটফর্মের মধ্যে রয়েছে Outlier, OneForma, Scale AI, RWS TrainAI, Mindrift ও AfterQuery; এবং টুলসের মধ্যে Microsoft Excel, Word, Google Sheets, Google Docs, SQL ও Canva।',
+  },
+];
+
+export const RETOUCHING_SAMPLES: RetouchingSample[] = [
+  {
+    id: 'portrait-retouching',
+    tabLabel: 'Portrait Retouching',
+    tabLabelBn: 'পোর্ট্রেট রিটাচিং',
+    discipline: 'Illustrative Demonstration · Editorial Beauty & Studio Cleanup',
+    disciplineBn: 'নমুনা প্রদর্শনী · এডিটোরিয়াল বিউটি ও স্টুডিও ক্লিনআপ',
+    title: 'Frequency-Separation Portrait Retouching',
+    titleBn: 'ন্যাচারাল টেক্সচারসহ পোর্ট্রেট রিটাচিং',
+    summary:
+      'Demonstrates commercial studio retouching that removes distracting blemishes, flyaway hairs, garment lint, and backdrop creases while strictly preserving authentic skin pores and natural facial structure.',
+    summaryBn:
+      'প্রাকৃতিক ত্বকের টেক্সচার ও মুখের গড়ন অক্ষুণ্ণ রেখে দাগ, এলোমেলো চুল, পোশাকের লিন্ট এবং ব্যাকড্রপের ভাঁজ পরিষ্কার করে প্রফেশনাল স্টুডিও লুক তৈরি করা হয়েছে।',
+    beforeSrc: './samples/portrait-before.jpg',
+    afterSrc: './samples/portrait-after.jpg',
+    beforeAlt: 'Unretouched studio portrait before frequency-separation cleanup',
+    afterAlt: 'Retouched commercial studio portrait with preserved natural skin texture',
+    isIllustrative: true,
+    techniques: [
+      'Texture-preserving blemish, redness, and under-eye shadow balancing',
+      'Fine flyaway hair cleanup while keeping an authentic silhouette',
+      'Blazer lint removal and seamless studio backdrop smoothing',
+      'Subtle key-light sculpting, eye catchlight clarity, and editorial color grade',
+    ],
+    techniquesBn: [
+      'ত্বকের আসল টেক্সচার ধরে রেখে দাগ, লালচে ভাব ও চোখের নিচের ছায়া সমন্বয়',
+      'স্বাভাবিক আউটলাইন অক্ষুণ্ণ রেখে এলোমেলো চুল পরিষ্কার করা',
+      'ব্লেজারের লিন্ট রিমুভ ও স্টুডিও ব্যাকড্রপ মসৃণ করা',
+      'হালকা লাইট স্কাল্পটিং, চোখের উজ্জ্বলতা ও এডিটোরিয়াল কালার গ্রেডিং',
+    ],
+    qaChecks: [
+      'Zero over-smoothing or plastic skin artifacts at 100% zoom inspection',
+      'Consistent skin-tone harmony between face, neck, and ears',
+      'No haloing along hairline edges or blazer shoulders',
+    ],
+    qaChecksBn: [
+      '১০০% জুমেও অতিরিক্ত ব্লার বা কৃত্রিম প্লাস্টিক ত্বক নেই',
+      'মুখ, গলা ও কানের স্কিন-টোনের নিখুঁত সামঞ্জস্য',
+      'চুলের প্রান্ত ও কাঁধের বর্ডারে কোনো হ্যালো বা মাস্কিং ত্রুটি নেই',
+    ],
+  },
+  {
+    id: 'product-compositing',
+    tabLabel: 'Product Compositing',
+    tabLabelBn: 'প্রোডাক্ট কম্পোজিটিং',
+    discipline: 'Illustrative Demonstration · Luxury Packshot & Relighting',
+    disciplineBn: 'নমুনা প্রদর্শনী · লাক্সারি প্রোডাক্ট ও রিলাইটিং',
+    title: 'Glass Cleanup, Background Composite & Relighting',
+    titleBn: 'গ্লাস ক্লিনআপ, ব্যাকগ্রাউন্ড কম্পোজিট ও রিলাইটিং',
+    summary:
+      'Transforms a flat raw packshot into a moody commercial advertising composite by removing dust and glare, masking clean glass edges, grounding the bottle on wet volcanic slate, and painting realistic amber caustics.',
+    summaryBn:
+      'সাধারণ ফ্ল্যাট প্রোডাক্ট ছবিকে ধুলাবালি ও অতিরিক্ত গ্লেয়ার মুক্ত করে ডার্ক ভলকানিক স্লেটের ওপর স্থাপন, অ্যাম্বার ব্যাকলাইট ও বাস্তবসম্মত রিফ্লেকশনসহ বিজ্ঞাপন-মানের কম্পোজিট তৈরি করা হয়েছে।',
+    beforeSrc: './samples/product-before.jpg',
+    afterSrc: './samples/product-after.jpg',
+    beforeAlt: 'Raw flat-lit glass perfume bottle on plain grey paper sweep before compositing',
+    afterAlt: 'Retouched and composited perfume bottle on wet dark slate with amber caustics',
+    isIllustrative: true,
+    techniques: [
+      'Dust-speck removal across matte black cap and transparent glass edges',
+      'Clean alpha extraction preserving refraction through liquid and glass walls',
+      'Wet volcanic slate surface composite with moody atmospheric backdrop',
+      'Painted amber backlighting, realistic contact shadows, and water caustics',
+    ],
+    techniquesBn: [
+      'ম্যাট ক্যাপ ও স্বচ্ছ কাচের প্রান্ত থেকে সব ধুলাবালি ও দাগ অপসারণ',
+      'তরল ও কাচের স্বচ্ছতা বজায় রেখে নিখুঁত ব্যাকগ্রাউন্ড মাস্কিং',
+      'ভেজা ডার্ক স্লেট সারফেস ও অ্যাটমোস্ফেরিক ব্যাকড্রপ কম্পোজিটিং',
+      'বাস্তবসম্মত অ্যাম্বার ব্যাকলাইটিং, কন্টাক্ট শ্যাডো ও কস্টিক রিফ্লেকশন',
+    ],
+    qaChecks: [
+      'Contact shadow density matches light direction and bottle weight',
+      'Specular rim highlights align consistently with background glow',
+      'Zero fringe pixels or color contamination along glass silhouette',
+    ],
+    qaChecksBn: [
+      'বোতলের ওজন ও আলোর দিকের সাথে কন্টাক্ট শ্যাডোর সঠিক সামঞ্জস্য',
+      'ব্যাকগ্রাউন্ড গ্লোর সাথে কাচের রিম হাইলাইটের স্বাভাবিক মিল',
+      'কাচের প্রান্তে কোনো অপ্রত্যাশিত ফ্রিঞ্জ বা রঙের বিকৃতি নেই',
+    ],
+  },
+  {
+    id: 'arch-day-to-dusk',
+    tabLabel: 'Day-to-Dusk & Cleanup',
+    tabLabelBn: 'ডে-টু-ডাস্ক ও ক্লিনআপ',
+    discipline: 'Illustrative Demonstration · Architectural Retouching',
+    disciplineBn: 'নমুনা প্রদর্শনী · আর্কিটেকচারাল রিটাচিং',
+    title: 'Object Removal, Sky Replacement & Twilight Relighting',
+    titleBn: 'অবজেক্ট রিমুভাল, স্কাই রিপ্লেসমেন্ট ও টোয়াইলাইট লাইটিং',
+    summary:
+      'Converts an overcast architectural shot into a twilight hero image by erasing overhead wires and street clutter, replacing the sky, balancing interior window glow, and keeping foreground wet asphalt physically authentic.',
+    summaryBn:
+      'মেঘলা দিনের আর্কিটেকচারাল ছবি থেকে বৈদ্যুতিক তার ও অপ্রয়োজনীয় অবজেক্ট মুছে, আকাশ পরিবর্তন করে এবং ভেতরের উষ্ণ আলো ও পুলের প্রতিফলন মিলিয়ে বাস্তবসম্মত সন্ধ্যার ছবি তৈরি করা হয়েছে।',
+    beforeSrc: './samples/arch-before.jpg',
+    afterSrc: './samples/arch-after.jpg',
+    beforeAlt: 'Overcast modern concrete villa with power lines and orange traffic cone before retouching',
+    afterAlt: 'Twilight day-to-dusk retouched concrete villa with warm interior lights and clean sky',
+    isIllustrative: true,
+    techniques: [
+      'Clean removal of overhead utility wires, pole, and foreground traffic cone',
+      'Natural twilight blue-hour sky replacement with warm horizon blending',
+      'Balanced interior window illumination and exterior architectural uplighting',
+      'Perspective-accurate reflection blending confined strictly inside the pool',
+    ],
+    techniquesBn: [
+      'উপরের বৈদ্যুতিক তার, খুঁটি ও সামনের ট্রাফিক কোন নিখুঁতভাবে অপসারণ',
+      'উষ্ণ দিগন্তসহ স্বাভাবিক ব্লু-আওয়ার টোয়াইলাইট আকাশ প্রতিস্থাপন',
+      'ভেতরের উষ্ণ আলো ও দেয়ালের আর্কিটেকচারাল আপলাইটিং সমন্বয়',
+      'শুধুমাত্র সুইমিং পুলের ভেতরে সঠিক পার্সপেক্টিভ প্রতিফলন সংযোজন',
+    ],
+    qaChecks: [
+      'Foreground asphalt road preserved realistically with zero false reflections',
+      'Straight architectural verticals and roofline edges free of cloning artifacts',
+      'Cool sky ambient light balanced cleanly against warm interior color temperature',
+    ],
+    qaChecksBn: [
+      'সামনের রাস্তার আসফাল্ট স্বাভাবিক রাখা হয়েছে—কোনো অবাস্তব প্রতিফলন নেই',
+      'বিল্ডিংয়ের সোজা লাইন ও ছাদের কিনারা ক্লোনিং ত্রুটি থেকে মুক্ত',
+      'ঠান্ডা আকাশের আলো ও ঘরের উষ্ণ আলোর কালার টেম্পারেচারের নিখুঁত ভারসাম্য',
+    ],
+  },
+];
+
+export const IMAGE_ANNOTATION_SAMPLES: ImageAnnotationSample[] = [
+  {
+    id: 'street-detection',
+    tabLabel: 'Street Detection',
+    tabLabelBn: 'স্ট্রিট ডিটেকশন',
+    discipline: 'Illustrative Demonstration · 2D Bounding Box & Traffic QA',
+    disciplineBn: 'কাল্পনিক উদাহরণ · ২ডি বাউন্ডিং বক্স ও ট্রাফিক QA',
+    title: 'Urban Intersection Object Detection & Attribute Labeling',
+    titleBn: 'শহুরে রাস্তার অবজেক্ট ডিটেকশন ও অ্যাট্রিবিউট লেবেলিং',
+    summary:
+      'Demonstrates tight 2D bounding-box placement, hierarchical taxonomy classes, occlusion/truncation flags, and guideline-driven QA auditing across dynamic road users.',
+    summaryBn:
+      'চলমান যানবাহন ও পথচারীদের ওপর নিখুঁত ২ডি বাউন্ডিং বক্স, ট্যাক্সোনমি ক্লাস, অক্লুশন/ট্রাঙ্কেশন ফ্ল্যাগ এবং গাইডলাইন-ভিত্তিক QA অডিটের নমুনা প্রদর্শনী।',
+    imageSrc: './samples/anno-street.jpg',
+    imageAlt:
+      'Urban street intersection with silver sedan, pedestrian on crosswalk, white delivery van, red bicycle cyclist, and green traffic signal',
+    width: 1200,
+    height: 896,
+    isIllustrative: true,
+    boxes: [
+      {
+        id: 'car_01',
+        label: 'Car (Sedan)',
+        labelBn: 'গাড়ি (সিডান)',
+        category: 'vehicle',
+        x: 158,
+        y: 492,
+        w: 350,
+        h: 162,
+        attributes: [
+          { key: 'Color', keyBn: 'রঙ', value: 'Silver', valueBn: 'সিলভার' },
+          { key: 'State', keyBn: 'অবস্থা', value: 'Moving', valueBn: 'চলমান' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+          { key: 'Truncated', keyBn: 'ট্রাঙ্কেটেড', value: 'false', valueBn: 'না' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Tight fit across front bumper, roof edge, rear bumper, and contact tires with zero excess asphalt margin.',
+        qaNoteBn:
+          'সামনের বাম্পার, ছাদ, পেছনের বাম্পার ও চাকা পর্যন্ত বাড়তি মার্জিন ছাড়া নিখুঁত বাউন্ডিং বক্স।',
+      },
+      {
+        id: 'ped_01',
+        label: 'Pedestrian',
+        labelBn: 'পথচারী',
+        category: 'person',
+        x: 626,
+        y: 478,
+        w: 88,
+        h: 168,
+        attributes: [
+          { key: 'Zone', keyBn: 'অবস্থান', value: 'Crosswalk', valueBn: 'জেব্রা ক্রসিং' },
+          { key: 'Action', keyBn: 'কাজ', value: 'Walking', valueBn: 'হাঁটছে' },
+          { key: 'Gear', keyBn: 'অ্যাক্সেসরিজ', value: 'Backpack', valueBn: 'ব্যাকপ্যাক' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Backpack correctly included inside the person instance box per standard pedestrian taxonomy rules.',
+        qaNoteBn:
+          'পেডেস্ট্রিয়ান ট্যাক্সোনমি নিয়ম অনুযায়ী ব্যাকপ্যাকসহ সম্পূর্ণ ব্যক্তি একই বক্সে অন্তর্ভুক্ত করা হয়েছে।',
+      },
+      {
+        id: 'van_01',
+        label: 'Delivery Van',
+        labelBn: 'ডেলিভারি ভ্যান',
+        category: 'vehicle',
+        x: 702,
+        y: 420,
+        w: 132,
+        h: 120,
+        attributes: [
+          { key: 'Class', keyBn: 'ক্লাস', value: 'Light Commercial', valueBn: 'হালকা বাণিজ্যিক' },
+          { key: 'Color', keyBn: 'রঙ', value: 'White', valueBn: 'সাদা' },
+          { key: 'State', keyBn: 'অবস্থা', value: 'Moving', valueBn: 'চলমান' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Rear-view silhouette properly separated from background lane markings and distant traffic.',
+        qaNoteBn:
+          'পেছনের লেনের দাগ ও দূরবর্তী গাড়ি থেকে ভ্যানের সীমারেখা নিখুঁতভাবে আলাদা করা হয়েছে।',
+      },
+      {
+        id: 'cyc_01',
+        label: 'Cyclist + Bicycle',
+        labelBn: 'সাইক্লিস্ট ও বাইসাইকেল',
+        badgeLabel: 'Cyclist',
+        category: 'person',
+        x: 1036,
+        y: 452,
+        w: 152,
+        h: 152,
+        attributes: [
+          { key: 'Class', keyBn: 'ক্লাস', value: 'Vulnerable Road User', valueBn: 'সড়ক ব্যবহারকারী' },
+          { key: 'Helmet', keyBn: 'হেলমেট', value: 'true', valueBn: 'হ্যাঁ' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+          { key: 'Truncated', keyBn: 'ট্রাঙ্কেটেড', value: 'true (~4%)', valueBn: 'হ্যাঁ (~৪%)' },
+        ],
+        qaStatus: 'flagged',
+        qaNote:
+          'QA Audit Catch: Rear tire approaches right frame edge — verify Truncated=true flag and check rider+bike grouped taxonomy.',
+        qaNoteBn:
+          'QA অডিট নোট: পেছনের চাকা ফ্রেমের ডান কিনারার কাছে থাকায় Truncated=true ফ্ল্যাগ ও রাইডার+সাইকেল গ্রুপিং যাচাই করতে হবে।',
+      },
+      {
+        id: 'sig_01',
+        label: 'Traffic Signal',
+        labelBn: 'ট্রাফিক সিগন্যাল',
+        category: 'signal',
+        x: 698,
+        y: 127,
+        w: 42,
+        h: 89,
+        attributes: [
+          { key: 'State', keyBn: 'অবস্থা', value: 'Green', valueBn: 'সবুজ' },
+          { key: 'Mount', keyBn: 'অবস্থান', value: 'Overhead Arm', valueBn: 'ওভারহেড পোল' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Tight signal housing crop excluding mounting arm and sky background; state labeled green.',
+        qaNoteBn:
+          'পোল ও আকাশ বাদ দিয়ে শুধু সিগন্যাল হাউজিং বরাবর বক্স আঁকা হয়েছে এবং অবস্থা সবুজ চিহ্নিত করা হয়েছে।',
+      },
+    ],
+    qaSummary: [
+      'Checked bounding-box tightness against ≤ 2 px tolerance across all primary road users',
+      'Verified rider+bicycle grouping rule vs. separate-class schema consistency',
+      'Confirmed truncation flag caught near right border edge',
+    ],
+    qaSummaryBn: [
+      'প্রতিটি প্রধান সড়ক ব্যবহারকারীর বক্সে ≤ ২ পিক্সেল মার্জিন সহনশীলতা যাচাই করা হয়েছে',
+      'রাইডার ও বাইসাইকেল গ্রুপিং নিয়ম এবং ক্লাস স্কিমার সামঞ্জস্য পরীক্ষা করা হয়েছে',
+      'ডান ফ্রেম কিনারার কাছে ট্রাঙ্কেশন ফ্ল্যাগ সঠিকভাবে শনাক্ত করা হয়েছে',
+    ],
+  },
+  {
+    id: 'retail-attributes',
+    tabLabel: 'Product Attributes',
+    tabLabelBn: 'প্রোডাক্ট অ্যাট্রিবিউটস',
+    discipline: 'Illustrative Demonstration · E-Commerce Detection & Taxonomy QA',
+    disciplineBn: 'কাল্পনিক উদাহরণ · ই-কমার্স ডিটেকশন ও ট্যাক্সোনমি QA',
+    title: 'Multi-Object Flat-Lay Classification & Material Tagging',
+    titleBn: 'মাল্টি-অবজেক্ট ফ্ল্যাট-লে শ্রেণিবিন্যাস ও ম্যাটেরিয়াল ট্যাগিং',
+    summary:
+      'Illustrates clean multi-class object localization, fine aspect-ratio QA on thin items, and structured attribute labeling (material, color, orientation) for visual search datasets.',
+    summaryBn:
+      'ভিজ্যুয়াল সার্চ ডেটাসেটের জন্য পরিষ্কার মাল্টি-ক্লাস অবজেক্ট লোকালাইজেশন, সরু বস্তুর সূক্ষ্ম বাউন্ডিং বক্স QA এবং ম্যাটেরিয়াল ও রঙের ট্যাগিংয়ের নমুনা।',
+    imageSrc: './samples/anno-retail.jpg',
+    imageAlt:
+      'Overhead flat-lay on wooden table showing ceramic coffee mug, black wireless headphones, glass water bottle, green notebook, silver pen, and potted succulent',
+    width: 1200,
+    height: 896,
+    isIllustrative: true,
+    boxes: [
+      {
+        id: 'mug_01',
+        label: 'Coffee Mug',
+        labelBn: 'কফি মগ',
+        category: 'object',
+        x: 228,
+        y: 80,
+        w: 214,
+        h: 238,
+        attributes: [
+          { key: 'Material', keyBn: 'উপাদান', value: 'Matte Ceramic', valueBn: 'ম্যাট সিরামিক' },
+          { key: 'Color', keyBn: 'রঙ', value: 'Off-White', valueBn: 'অফ-হোয়াইট' },
+          { key: 'Contents', keyBn: 'ভেতরের বস্তু', value: 'Dark Beverage', valueBn: 'কালো কফি' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Handle fully included inside boundary while soft left cast shadow is cleanly excluded.',
+        qaNoteBn:
+          'হ্যান্ডেলসহ সম্পূর্ণ মগ অন্তর্ভুক্ত এবং বামের হালকা ছায়া বক্স থেকে বাদ রাখা হয়েছে।',
+      },
+      {
+        id: 'hp_01',
+        label: 'Headphones',
+        labelBn: 'হেডফোন',
+        category: 'object',
+        x: 738,
+        y: 88,
+        w: 300,
+        h: 282,
+        attributes: [
+          { key: 'Type', keyBn: 'ধরন', value: 'Over-Ear Wireless', valueBn: 'ওভার-ইয়ার ওয়্যারলেস' },
+          { key: 'Color', keyBn: 'রঙ', value: 'Matte Black', valueBn: 'ম্যাট ব্ল্যাক' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Headband arc and outer ear-cup contours captured accurately with zero shadow bleed.',
+        qaNoteBn:
+          'হেডব্যান্ড ও ইয়ার-কাপের বাইরের প্রান্ত ছায়া ছাড়াই নিখুঁতভাবে চিহ্নিত করা হয়েছে।',
+      },
+      {
+        id: 'bot_01',
+        label: 'Water Bottle',
+        labelBn: 'পানির বোতল',
+        category: 'object',
+        x: 552,
+        y: 294,
+        w: 142,
+        h: 356,
+        attributes: [
+          { key: 'Material', keyBn: 'উপাদান', value: 'Clear Glass + Metal Cap', valueBn: 'স্বচ্ছ কাঁচ ও ধাতব ঢাকনা' },
+          { key: 'Fill State', keyBn: 'অবস্থা', value: 'Filled / Transparent', valueBn: 'পূর্ণ / স্বচ্ছ' },
+          { key: 'Orientation', keyBn: 'বিন্যাস', value: 'Vertical', valueBn: 'উল্লম্ব' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Glass refraction edges checked closely against oak background to keep box centered.',
+        qaNoteBn:
+          'কাঠের টেবিলের বিপরীতে কাঁচের স্বচ্ছ কিনারা যাচাই করে সঠিক বক্স আঁকা হয়েছে।',
+      },
+      {
+        id: 'nb_01',
+        label: 'Notebook',
+        labelBn: 'নোটবুক',
+        category: 'object',
+        x: 160,
+        y: 456,
+        w: 288,
+        h: 360,
+        attributes: [
+          { key: 'Cover', keyBn: 'কভার', value: 'Hardcover Cloth', valueBn: 'হার্ডকভার কাপড়' },
+          { key: 'Color', keyBn: 'রঙ', value: 'Forest Green', valueBn: 'গাঢ় সবুজ' },
+          { key: 'State', keyBn: 'অবস্থা', value: 'Closed', valueBn: 'বন্ধ' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Clean rectangular extent matching spine and page-block bottom edge.',
+        qaNoteBn:
+          'স্পাইন ও নিচের পৃষ্ঠার প্রান্ত বরাবর পরিষ্কার আয়তাকার বাউন্ডিং বক্স।',
+      },
+      {
+        id: 'pen_01',
+        label: 'Ballpoint Pen',
+        labelBn: 'বলপয়েন্ট কলম',
+        category: 'object',
+        x: 468,
+        y: 534,
+        w: 30,
+        h: 244,
+        attributes: [
+          { key: 'Material', keyBn: 'উপাদান', value: 'Brushed Metal', valueBn: 'ব্রাশড মেটাল' },
+          { key: 'Aspect Ratio', keyBn: 'অনুপাত', value: 'Thin (1 : 7.5)', valueBn: 'সরু (১ : ৭.৫)' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'flagged',
+        qaNote:
+          'QA Audit Catch: Elongated thin object — double-check right shadow edge isn’t inflating box width beyond clip/barrel.',
+        qaNoteBn:
+          'QA অডিট নোট: সরু লম্বা বস্তু হওয়ায় ডানপাশের ছায়া যেন কলমের মূল প্রস্থের চেয়ে বক্স বড় না করে তা পুনরায় যাচাই করতে হবে।',
+      },
+      {
+        id: 'plt_01',
+        label: 'Potted Succulent',
+        labelBn: 'টবের সাকুলেন্ট গাছ',
+        category: 'object',
+        x: 794,
+        y: 518,
+        w: 236,
+        h: 288,
+        attributes: [
+          { key: 'Container', keyBn: 'পাত্র', value: 'Terracotta Pot', valueBn: 'টেরাকোটা টব' },
+          { key: 'Category', keyBn: 'ক্যাটাগরি', value: 'Indoor Plant', valueBn: 'ইনডোর প্ল্যান্ট' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Both outer terracotta rim and plant foliage grouped consistently as a single product SKU.',
+        qaNoteBn:
+          'টেরাকোটা টব ও পাতা একত্রে একটি প্রোডাক্ট ইউনিট হিসেবে ধারাবাহিকভাবে চিহ্নিত করা হয়েছে।',
+      },
+    ],
+    qaSummary: [
+      'Excluded directional studio drop shadows from all 6 object boxes',
+      'Flagged high-aspect-ratio ballpoint pen for sub-pixel horizontal tolerance review',
+      'Maintained uniform SKU granularity (notebook separate from pen, plant grouped with pot)',
+    ],
+    qaSummaryBn: [
+      '৬টি অবজেক্টেরই ছায়া বাউন্ডিং বক্সের বাইরে রাখা হয়েছে',
+      'সরু বলপয়েন্ট কলমের প্রস্থ নিখুঁত রাখতে অতিরিক্ত QA ফ্ল্যাগ দেওয়া হয়েছে',
+      'ট্যাক্সোনমি অনুযায়ী প্রতিটি পণ্যের গ্র্যানুলারিটি অভিন্ন রাখা হয়েছে',
+    ],
+  },
+  {
+    id: 'warehouse-ppe',
+    tabLabel: 'Warehouse PPE QA',
+    tabLabelBn: 'ওয়্যারহাউস PPE QA',
+    discipline: 'Illustrative Demonstration · Industrial Safety & Equipment Detection',
+    disciplineBn: 'কাল্পনিক উদাহরণ · ইন্ডাস্ট্রিয়াল সেফটি ও ইকুইপমেন্ট ডিটেকশন',
+    title: 'Workplace Safety Compliance, PPE & Machinery Labeling',
+    titleBn: 'কর্মস্থলের নিরাপত্তা, PPE ও যন্ত্রপাতি লেবেলিং QA',
+    summary:
+      'Shows nested parent–child PPE annotations (worker, hard hat, high-vis vest, tablet scanner) alongside heavy equipment, hazards, and occlusion checks used in safety-critical AI vision.',
+    summaryBn:
+      'নিরাপত্তা-সংবেদনশীল কম্পিউটার ভিশন প্রজেক্টের জন্য কর্মী ও তার PPE সামগ্রী (হার্ড হ্যাট, সেফটি ভেস্ট, স্ক্যানার) এবং ফর্কলিফট ও প্যালেটের নেস্টেড লেবেলিং নমুনা।',
+    imageSrc: './samples/anno-warehouse.jpg',
+    imageAlt:
+      'Modern logistics warehouse aisle showing worker in white hard hat and neon safety vest holding tablet, orange traffic cone, yellow forklift, and wrapped shipping pallet',
+    width: 1200,
+    height: 896,
+    isIllustrative: true,
+    boxes: [
+      {
+        id: 'wrk_01',
+        label: 'Warehouse Worker',
+        labelBn: 'ওয়্যারহাউস কর্মী',
+        category: 'person',
+        x: 168,
+        y: 202,
+        w: 238,
+        h: 604,
+        attributes: [
+          { key: 'PPE Compliant', keyBn: 'PPE মেনে চলা', value: 'true', valueBn: 'হ্যাঁ' },
+          { key: 'Posture', keyBn: 'ভঙ্গি', value: 'Standing / Inspecting', valueBn: 'দাঁড়িয়ে / পর্যবেক্ষণরত' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Full-body parent instance spanning top of hard hat through work boots and handheld device.',
+        qaNoteBn:
+          'হার্ড হ্যাটের শীর্ষ থেকে বুট ও হাতের ডিভাইস পর্যন্ত সম্পূর্ণ প্যারেন্ট বক্স।',
+      },
+      {
+        id: 'ppe_01',
+        label: 'Hard Hat (PPE)',
+        labelBn: 'হার্ড হ্যাট (PPE)',
+        badgeLabel: 'Hard Hat',
+        badgeAnchor: 'right',
+        category: 'ppe',
+        x: 226,
+        y: 202,
+        w: 90,
+        h: 64,
+        attributes: [
+          { key: 'Parent ID', keyBn: 'প্যারেন্ট ID', value: 'wrk_01', valueBn: 'wrk_01' },
+          { key: 'Color', keyBn: 'রঙ', value: 'White', valueBn: 'সাদা' },
+          { key: 'Status', keyBn: 'অবস্থা', value: 'Worn', valueBn: 'পরিহিত' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Nested PPE child label properly linked to parent worker instance ID wrk_01.',
+        qaNoteBn:
+          'নেস্টেড PPE চাইল্ড লেবেলটি সঠিকভাবে প্যারেন্ট কর্মী wrk_01-এর সাথে সংযুক্ত।',
+      },
+      {
+        id: 'ppe_02',
+        label: 'Safety Vest (PPE)',
+        labelBn: 'সেফটি ভেস্ট (PPE)',
+        badgeLabel: 'Safety Vest',
+        category: 'ppe',
+        x: 170,
+        y: 296,
+        w: 152,
+        h: 218,
+        attributes: [
+          { key: 'Parent ID', keyBn: 'প্যারেন্ট ID', value: 'wrk_01', valueBn: 'wrk_01' },
+          { key: 'Visibility', keyBn: 'দৃশ্যমানতা', value: 'High-Vis Neon Yellow', valueBn: 'হাই-ভিস নিয়ন হলুদ' },
+          { key: 'Reflective', keyBn: 'রিফ্লেক্টিভ', value: 'true', valueBn: 'হ্যাঁ' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Covers full vest fabric from shoulder straps down to waist hemline.',
+        qaNoteBn:
+          'কাঁধের স্ট্র্যাপ থেকে নিচের বর্ডার পর্যন্ত সম্পূর্ণ ভেস্টের সীমা চিহ্নিত করা হয়েছে।',
+      },
+      {
+        id: 'tab_01',
+        label: 'Handheld Scanner',
+        labelBn: 'হ্যান্ডহেল্ড স্ক্যানার',
+        badgeLabel: 'Scanner',
+        badgeAnchor: 'right',
+        category: 'object',
+        x: 328,
+        y: 348,
+        w: 76,
+        h: 64,
+        attributes: [
+          { key: 'Device', keyBn: 'ডিভাইস', value: 'Tablet / Scanner', valueBn: 'ট্যাবলেট / স্ক্যানার' },
+          { key: 'In Use', keyBn: 'ব্যবহৃত হচ্ছে', value: 'true', valueBn: 'হ্যাঁ' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Captured cleanly along tilted chassis edges without enclosing excessive arm area.',
+        qaNoteBn:
+          'হাতের অতিরিক্ত অংশ না নিয়ে ডিভাইসের কাত কিনারা বরাবর সঠিক বক্স আঁকা হয়েছে।',
+      },
+      {
+        id: 'cone_01',
+        label: 'Safety Cone',
+        labelBn: 'সেফটি কোন',
+        category: 'safety',
+        x: 470,
+        y: 576,
+        w: 106,
+        h: 204,
+        attributes: [
+          { key: 'Color', keyBn: 'রঙ', value: 'High-Vis Orange', valueBn: 'হাই-ভিস কমলা' },
+          { key: 'Hazard Role', keyBn: 'ভূমিকা', value: 'Floor Marker', valueBn: 'ফ্লোর মার্কার' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Includes square rubber base plate for accurate ground-plane distance estimation.',
+        qaNoteBn:
+          'সঠিক দূরত্ব পরিমাপের জন্য নিচের চারকোনা বেস প্লেটসহ অন্তর্ভুক্ত করা হয়েছে।',
+      },
+      {
+        id: 'fk_01',
+        label: 'Electric Forklift',
+        labelBn: 'ইলেকট্রিক ফর্কলিফট',
+        category: 'vehicle',
+        x: 724,
+        y: 254,
+        w: 266,
+        h: 298,
+        attributes: [
+          { key: 'State', keyBn: 'অবস্থা', value: 'Parked / Unoccupied', valueBn: 'পার্ক করা / চালকবিহীন' },
+          { key: 'Color', keyBn: 'রঙ', value: 'Safety Yellow', valueBn: 'সেফটি হলুদ' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: 'Partial (~12%)', valueBn: 'আংশিক (~১২%)' },
+        ],
+        qaStatus: 'flagged',
+        qaNote:
+          'QA Audit Catch: Rear mast intersects vertical storage racking and right guard rail — verify occluded=partial attribute & fork tip bounds.',
+        qaNoteBn:
+          'QA অডিট নোট: পেছনের ম্যাস্ট ও র‍্যাক আংশিক ওভারল্যাপ করেছে — তাই occluded=partial অ্যাট্রিবিউট ও ফর্ক প্রান্ত যাচাই করতে হবে।',
+      },
+      {
+        id: 'pal_01',
+        label: 'Wrapped Pallet',
+        labelBn: 'র‍্যাপড শিপিং প্যালেট',
+        category: 'object',
+        x: 734,
+        y: 562,
+        w: 404,
+        h: 246,
+        attributes: [
+          { key: 'Base', keyBn: 'ভিত্তি', value: 'Wooden Skid', valueBn: 'কাঠের প্যালেট' },
+          { key: 'Load', keyBn: 'মালামাল', value: 'Shrink-Wrapped Boxes', valueBn: 'র‍্যাপ করা কার্টন বক্স' },
+          { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0%', valueBn: '০%' },
+        ],
+        qaStatus: 'verified',
+        qaNote:
+          'Groups wooden skid base and stacked wrapped cartons accurately as one cargo obstacle.',
+        qaNoteBn:
+          'কাঠের প্যালেট ও র‍্যাপ করা কার্টন একত্রে একটি কার্গো অবস্ট্যাকল হিসেবে চিহ্নিত করা হয়েছে।',
+      },
+    ],
+    qaSummary: [
+      'Validated parent–child PPE relational links (hard hat & vest → worker wrk_01)',
+      'Confirmed safety-hazard equipment separation between forklift and floor cone',
+      'Flagged forklift rear-rack occlusion overlap for partial-visibility tag check',
+    ],
+    qaSummaryBn: [
+      'প্যারেন্ট–চাইল্ড PPE লিংক যাচাই করা হয়েছে (হার্ড হ্যাট ও ভেস্ট → কর্মী wrk_01)',
+      'ফর্কলিফট ও ফ্লোর কোন আলাদা সেফটি ক্লাস হিসেবে চিহ্নিত করা হয়েছে',
+      'ফর্কলিফটের পেছনের র‍্যাক ওভারল্যাপের জন্য partial occlusion ফ্ল্যাগ যুক্ত করা হয়েছে',
+    ],
+  },
+];
+
+export const UI_COPY = {
+  en: {
+    navAbout: 'About',
+    navSkills: 'Skills',
+    navSample: 'Sample QA',
+    navExperience: 'Experience',
+    navCertifications: 'Certifications',
+    navContact: 'Contact',
+    availabilityLine: 'Immediately available (40+ hrs/week)',
+    leadSummary: PORTFOLIO_PROFILE.leadSummary,
+    downloadResume: 'Download Resume (PDF)',
+    previewResume: 'Preview Resume',
+    metrics: PORTFOLIO_PROFILE.metrics,
+    summaryKicker: 'Professional Summary',
+    summaryTitle: 'Precision across language, audio, video, and model evaluation.',
+    summaryParagraphs: PORTFOLIO_PROFILE.summaryParagraphs,
+    platformsLabel: 'Platforms & Tools',
+    snapshotTitle: 'Profile Snapshot',
+    skillsKicker: 'Core Skills',
+    skillsTitle: 'Capabilities across the AI data lifecycle',
+    skillsLead:
+      'Comprehensive technical, linguistic, and quality assurance skills drawn directly from five years of project-based AI evaluation, transcription QA, localization, and multimodal annotation work.',
+    highlightsKicker: 'Verified Project Highlights',
+    highlightsTitle: 'Documented scope and quality standards',
+    highlightsLead:
+      'Select a workstream below to inspect verified deliverables, evaluation criteria, and documented outcomes reported across Appen Experts, TELUS Digital AI Community, and Outlier.',
+    verifiedVolume: 'Verified volume',
+    keyResponsibilities: 'Key Responsibilities',
+    qualityBenchmarks: 'Quality Benchmarks',
+    documentedOutcome: 'Documented Outcome',
+    sampleKicker: 'Sample RLHF Evaluation Showcase',
+    sampleTitle: 'How I score and justify AI model outputs',
+    sampleLead:
+      'Fictional, de-identified examples illustrating my side-by-side comparison workflow, rubric scoring, and evidence-based rationale writing—zero confidential client data.',
+    samplePromptLabel: 'Prompt',
+    sampleCriteriaLabel: 'Evaluation Criteria',
+    sampleScorecardLabel: 'Rubric Scorecard (1–5)',
+    samplePreferredPrefix: 'Preferred Response:',
+    sampleRationaleLabel: 'Evidence-Based Rationale',
+    expKicker: 'Professional Experience',
+    expTitle: 'Career history (2022–2026)',
+    projectMetricsPrefix: 'Project metrics:',
+    certKicker: 'Selected Certifications & Assessments',
+    certTitle: 'Verified credentials and platform assessments',
+    certLead:
+      'Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements. Selected credentials are highlighted below.',
+    verifyCertificate: 'Verify Certificate',
+    viewCertificate: 'View Certificate',
+    closePreview: 'Close Preview',
+    webProjectsKicker: 'Featured Web Project',
+    webProjectsTitle: 'Built & launched on the web',
+    webProjectsLead:
+      'Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.',
+    visitWebsite: 'Visit Website',
+    additionalPrefix: 'Additional:',
+    eduKicker: 'Education',
+    eduTitle: 'Academic background',
+    eduLead:
+      'Formal foundation in computer science, engineering, and analytical problem-solving supporting rigorous AI evaluation and quality assurance.',
+    langKicker: 'Languages & Focus Areas',
+    langTitle: 'Bilingual proficiency and fields of interest',
+    langLead:
+      'Native Bengali and advanced English coverage across regional variants, combined with focused specialization in responsible AI, evaluation, and low-resource language technology.',
+    areaOfInterest: 'Area of Interest',
+    contactKicker: 'Contact & Availability',
+    contactTitle: 'Available immediately for remote AI training and QA engagements.',
+    contactLead:
+      'Open to contract, project-based, and ongoing remote roles in RLHF and LLM evaluation, transcription QA, multimodal data annotation, and Bengali–English localization at 40+ hours per week.',
+    formTitle: 'Send a Direct Message',
+    formSubtitle:
+      'Prepares a structured message for your email app or instant clipboard copy—no server storage.',
+    formName: 'Your Name',
+    formNamePh: 'e.g., Recruiter / Project Manager',
+    formEmail: 'Your Email',
+    formEmailPh: 'name@company.com',
+    formType: 'Engagement Type',
+    formMessage: 'Project Details',
+    formMessagePh: 'Share role scope, timeline, or language pair...',
+    formSubmit: 'Open in Email Client',
+    formCopy: 'Copy Message',
+    formCopied: 'Message Copied',
+    formSuccess: 'Email draft ready. You can also copy the message below.',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyBrief: 'Copy Recruiter Summary',
+    copiedBrief: 'Summary Copied',
+    volumeKicker: 'Documented Task Volume',
+    volumeTitle: 'Verified volume across modalities and QA queues',
+    volumeLead:
+      'Proportional breakdown of documented project task counts drawn directly from my resume. Audio transcription hours are displayed separately to keep units accurate.',
+    totalTasksLabel: 'Total documented item tasks',
+    workflowKicker: 'Evaluation & QA Methodology',
+    workflowTitle: 'How I maintain accuracy from prompt to rationale',
+    workflowLead:
+      'A disciplined four-stage process applied across RLHF evaluation, multilingual localization, audio transcription QA, and multimodal annotation.',
+    workflowChecksLabel: 'Quality Checks',
+    workflowOutputLabel: 'Expected Output',
+    regionalMatrixLabel: 'Regional Variant Coverage',
+    colVariant: 'Variant',
+    colLevel: 'Proficiency',
+    colScope: 'Verified Evaluation Scope',
+    faqKicker: 'Recruiter Quick Answers',
+    faqTitle: 'Key details before we start',
+    faqLead:
+      'Concise answers covering availability, language variants, privacy standards, and platform readiness.',
+    retouchKicker: 'Visual QA, Retouching & Compositing Showcase',
+    retouchTitle: 'Before-and-after retouching and compositing precision',
+    retouchLead:
+      'Illustrative demonstrations showcasing texture-preserving portrait retouching, commercial product compositing, architectural day-to-dusk cleanup, and structured visual QA checks—zero confidential client data.',
+    retouchBefore: 'Before',
+    retouchAfter: 'After',
+    retouchDragHint: 'Drag slider or use arrow keys to compare',
+    retouchTechniquesLabel: 'Techniques Applied',
+    retouchQaLabel: 'Visual QA Verification',
+    retouchNote:
+      'Note: These pairs are illustrative demonstration samples created to highlight retouching, compositing, and visual QA standards rather than confidential client deliveries.',
+    retouchFullscreen: 'Inspect Larger',
+    retouchClose: 'Close Preview',
+    annoKicker: 'Image Annotation & Visual QA Showcase',
+    annoTitle: 'Precision bounding boxes, attributes, and QA audits',
+    annoLead:
+      'Interactive computer-vision demonstrations showing tight 2D bounding-box labeling, structured attribute tagging, nested PPE schemas, and guideline-based QA audit flags—zero confidential client data.',
+    annoShowBoxes: 'Bounding Boxes',
+    annoShowLabels: 'Labels',
+    annoHighlightFlagged: 'Highlight QA Flags',
+    annoInspectorTitle: 'Annotation Inspector',
+    annoSelectPrompt: 'Click any box on the image or object chip below to inspect its taxonomy attributes and QA note.',
+    annoStatsTotal: 'Objects',
+    annoStatsVerified: 'Verified',
+    annoStatsFlagged: 'QA Flagged',
+    annoStatsClasses: 'Classes',
+    annoQaStatusVerified: 'QA Verified',
+    annoQaStatusFlagged: 'QA Audit Flag',
+    annoQaSummaryTitle: 'Scene QA Verification',
+    annoAttributesTitle: 'Labeled Attributes',
+    annoQaNoteTitle: 'Auditor Note',
+    annoNote:
+      'Note: These scenes are illustrative demonstration samples created to highlight bounding-box tightness, taxonomy discipline, and visual QA review standards rather than confidential client datasets.',
+    annoFullscreen: 'Inspect Larger',
+    annoClose: 'Close Preview',
+    backToTop: 'Back to top',
+    switchToLight: 'Light',
+    switchToDark: 'Dark',
+  },
+  bn: {
+    navAbout: 'পরিচিতি',
+    navSkills: 'দক্ষতা',
+    navSample: 'মূল্যায়ন নমুনা',
+    navExperience: 'অভিজ্ঞতা',
+    navCertifications: 'সার্টিফিকেট',
+    navContact: 'যোগাযোগ',
+    availabilityLine: 'তাৎক্ষণিক যোগদানের জন্য প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)',
+    leadSummary:
+      'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট। ১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল কাজ এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA পর্যালোচনা সম্পন্ন করেছি।',
+    downloadResume: 'রেজুমে ডাউনলোড (PDF)',
+    previewResume: 'রেজুমে প্রিভিউ',
+    metrics: [
+      { value: '5 Years', label: 'প্রজেক্ট-ভিত্তিক অভিজ্ঞতা (২০২২–২০২৬)' },
+      { value: '2,500', label: 'বাংলা SMS QA · ৯৫% অ্যাকুরেসি' },
+      { value: '2,400', label: 'অডিও, ভিডিও ও মাল্টিমোডাল QA কাজ' },
+      { value: '1,500', label: 'মূল্যায়নকৃত AI-জেনারেটেড উত্তর' },
+    ],
+    summaryKicker: 'পেশাগত সারসংক্ষেপ',
+    summaryTitle: 'ভাষা, অডিও, ভিডিও এবং মডেল মূল্যায়নে নির্ভুল দক্ষতা।',
+    summaryParagraphs: [
+      'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট।',
+      '১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল অ্যানোটেশন/QA কাজ সম্পন্ন এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA সাবমিশন পর্যালোচনা করেছি। স্ট্রাকচার্ড রুব্রিক স্কোরিং, প্রমাণ-ভিত্তিক যৌক্তিক ব্যাখ্যা, ট্যাক্সোনমি-ভিত্তিক লেবেলিং এবং ভাষাগত মান নিশ্চয়তায় দক্ষ।',
+      'নিখুঁত গাইডলাইন অনুসরণ, পদ্ধতিগত ত্রুটি শনাক্তকরণ এবং গোপনীয়তা-সচেতন ডেটা ব্যবস্থাপনার জন্য পরিচিত। BRAC University থেকে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে B.Sc. ডিগ্রিধারী এবং সপ্তাহে ৪০+ ঘণ্টা রিমোট কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত।',
+    ],
+    platformsLabel: 'প্ল্যাটফর্ম ও টুলস',
+    snapshotTitle: 'সংক্ষিপ্ত তথ্য',
+    skillsKicker: 'মূল দক্ষতা',
+    skillsTitle: 'AI ডেটা লাইফসাইকেলের প্রতিটি ধাপে দক্ষতা',
+    skillsLead:
+      'পাঁচ বছরের বাস্তব AI মূল্যায়ন, ট্রান্সক্রিপশন QA, লোকালাইজেশন এবং মাল্টিমোডাল অ্যানোটেশন অভিজ্ঞতা থেকে অর্জিত প্রযুক্তিগত, ভাষাগত ও মান নিয়ন্ত্রণ দক্ষতা।',
+    highlightsKicker: 'যাচাইকৃত প্রজেক্ট হাইলাইট',
+    highlightsTitle: 'প্রমাণিত কাজের পরিধি ও মানদণ্ড',
+    highlightsLead:
+      'Appen Experts, TELUS Digital AI Community এবং Outlier-এর প্রতিটি প্রজেক্টে সম্পন্ন কাজ, মানদণ্ড ও ফলাফল দেখতে নিচের ট্যাব নির্বাচন করুন।',
+    verifiedVolume: 'যাচাইকৃত পরিমাণ',
+    keyResponsibilities: 'মূল দায়িত্বসমূহ',
+    qualityBenchmarks: 'মানদণ্ড',
+    documentedOutcome: 'ফলাফল',
+    sampleKicker: 'নমুনা RLHF মূল্যায়ন প্রদর্শনী',
+    sampleTitle: 'কীভাবে AI উত্তর স্কোর ও যৌক্তিকভাবে ব্যাখ্যা করি',
+    sampleLead:
+      'গোপন কোনো ক্লায়েন্ট ডেটা ছাড়া, কাল্পনিক উদাহরণের মাধ্যমে দেখানো হয়েছে কীভাবে পাশাপাশি তুলনা (side-by-side comparison), রুব্রিক স্কোরিং ও প্রমাণ-ভিত্তিক ব্যাখ্যা লেখা হয়।',
+    samplePromptLabel: 'প্রম্পট',
+    sampleCriteriaLabel: 'মূল্যায়নের মানদণ্ড',
+    sampleScorecardLabel: 'রুব্রিক স্কোরকার্ড (১–৫)',
+    samplePreferredPrefix: 'শ্রেয় উত্তর:',
+    sampleRationaleLabel: 'প্রমাণ-ভিত্তিক যৌক্তিক ব্যাখ্যা',
+    expKicker: 'পেশাগত অভিজ্ঞতা',
+    expTitle: 'ক্যারিয়ার ইতিহাস (২০২২–২০২৬)',
+    projectMetricsPrefix: 'প্রজেক্ট মেট্রিক্স:',
+    certKicker: 'নির্বাচিত সার্টিফিকেট ও মূল্যায়ন',
+    certTitle: 'যাচাইকৃত সনদ ও প্ল্যাটফর্ম অ্যাসেসমেন্ট',
+    certLead:
+      'AI ট্রেনিং, ডেটা অ্যানোটেশন, ভাষা মূল্যায়ন এবং প্ল্যাটফর্মের শর্তানুযায়ী মোট ৬০টির বেশি সার্টিফিকেট ও মূল্যায়ন সম্পন্ন। নির্বাচিত ৬টি নিচে দেওয়া হলো।',
+    verifyCertificate: 'সার্টিফিকেট দেখুন',
+    viewCertificate: 'বড় করে দেখুন',
+    closePreview: 'বন্ধ করুন',
+    webProjectsKicker: 'নির্বাচিত ওয়েব প্রজেক্ট',
+    webProjectsTitle: 'নির্মিত ও প্রকাশিত ওয়েব প্রজেক্ট',
+    webProjectsLead:
+      'শিশুদের উপযোগী গল্প, মৌলিক শিল্পকর্ম ও সহজ অডিও অভিজ্ঞতার জন্য তৈরি স্বাধীন ওয়েব প্রজেক্ট।',
+    visitWebsite: 'ওয়েবসাইট দেখুন',
+    additionalPrefix: 'অতিরিক্ত:',
+    eduKicker: 'শিক্ষাগত যোগ্যতা',
+    eduTitle: 'একাডেমিক পটভূমি',
+    eduLead:
+      'কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং বিষয়ে প্রাতিষ্ঠানিক ভিত্তি, যা বিশ্লেষণাত্মক AI মূল্যায়ন ও মান নিয়ন্ত্রণে সহায়তা করে।',
+    langKicker: 'ভাষা ও আগ্রহের ক্ষেত্র',
+    langTitle: 'দ্বিভাষিক দক্ষতা ও গবেষণার ক্ষেত্রসমূহ',
+    langLead:
+      'বাংলাদেশি ও ভারতীয় বাংলা এবং আন্তর্জাতিক ইংরেজি (US, UK ও Australian) ভাষায় দক্ষতা, সাথে রেসপন্সিবল AI ও লো-রিসোর্স ল্যাঙ্গুয়েজ টেকনোলজিতে বিশেষ আগ্রহ।',
+    areaOfInterest: 'আগ্রহের ক্ষেত্রসমূহ',
+    contactKicker: 'যোগাযোগ ও প্রাপ্যতা',
+    contactTitle: 'রিমোট AI ট্রেনিং ও QA কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত।',
+    contactLead:
+      'RLHF ও LLM মূল্যায়ন, ট্রান্সক্রিপশন QA, মাল্টিমোডাল অ্যানোটেশন এবং বাংলা–ইংরেজি লোকালাইজেশনে সপ্তাহে ৪০+ ঘণ্টা রিমোট ও প্রজেক্ট-ভিত্তিক কাজের জন্য উন্মুক্ত।',
+    formTitle: 'সরাসরি মেসেজ পাঠান',
+    formSubtitle:
+      'আপনার ইমেইল অ্যাপের জন্য সাজানো ড্রাফট তৈরি হবে অথবা এক ক্লিকে কপি করতে পারবেন—কোনো সার্ভারে তথ্য সংরক্ষণ করা হয় না।',
+    formName: 'আপনার নাম',
+    formNamePh: 'যেমন: রিক্রুটার / প্রজেক্ট ম্যানেজার',
+    formEmail: 'আপনার ইমেইল',
+    formEmailPh: 'name@company.com',
+    formType: 'কাজের ধরন',
+    formMessage: 'প্রজেক্টের বিবরণ',
+    formMessagePh: 'কাজের পরিধি, সময়সীমা বা ভাষার তথ্য লিখুন...',
+    formSubmit: 'ইমেইল অ্যাপে খুলুন',
+    formCopy: 'মেসেজ কপি করুন',
+    formCopied: 'কপি হয়েছে',
+    formSuccess: 'ইমেইল ড্রাফট প্রস্তুত হয়েছে। চাইলে নিচের বাটন থেকে মেসেজ কপি করেও পাঠাতে পারেন।',
+    copy: 'কপি',
+    copied: 'কপি হয়েছে',
+    copyBrief: 'সংক্ষিপ্ত বায়ো কপি করুন',
+    copiedBrief: 'বায়ো কপি হয়েছে',
+    volumeKicker: 'প্রমাণিত কাজের পরিমাণ',
+    volumeTitle: 'মডালিটি ও QA কিউ অনুযায়ী কাজের বিভাজন',
+    volumeLead:
+      'আমার রেজুমেতে উল্লিখিত প্রতিটি প্রজেক্টের আনুমানিক কাজের সংখ্যার অনুপাতিক চিত্র। ইউনিটের নির্ভুলতা বজায় রাখতে অডিও ট্রান্সক্রিপশনের ঘণ্টা আলাদাভাবে দেখানো হয়েছে।',
+    totalTasksLabel: 'মোট প্রমাণিত আইটেম কাজ',
+    workflowKicker: 'মূল্যায়ন ও QA কর্মপদ্ধতি',
+    workflowTitle: 'প্রম্পট থেকে যৌক্তিক ব্যাখ্যা পর্যন্ত মান নিয়ন্ত্রণের ধাপ',
+    workflowLead:
+      'RLHF মূল্যায়ন, বহুভাষিক লোকালাইজেশন, অডিও ট্রান্সক্রিপশন QA এবং মাল্টিমোডাল অ্যানোটেশনে ব্যবহৃত চার ধাপের শৃঙ্খলাবদ্ধ প্রক্রিয়া।',
+    workflowChecksLabel: 'মান যাচাই',
+    workflowOutputLabel: 'প্রত্যাশিত ফলাফল',
+    regionalMatrixLabel: 'আঞ্চলিক ভাষার পরিধি',
+    colVariant: 'ভাষার ধরন',
+    colLevel: 'দক্ষতার স্তর',
+    colScope: 'যাচাইকৃত মূল্যায়ন ক্ষেত্র',
+    faqKicker: 'রিক্রুটারদের জন্য সংক্ষিপ্ত উত্তর',
+    faqTitle: 'কাজ শুরুর আগে প্রয়োজনীয় তথ্য',
+    faqLead:
+      'প্রাপ্যতা, আঞ্চলিক ভাষা, ডেটা গোপনীয়তা এবং প্ল্যাটফর্ম অভিজ্ঞতা সম্পর্কিত সাধারণ প্রশ্নের সংক্ষিপ্ত উত্তর।',
+    retouchKicker: 'ভিজ্যুয়াল QA, রিটাচিং ও কম্পোজিটিং নমুনা',
+    retouchTitle: 'উন্নত রিটাচিং ও কম্পোজিটিংয়ের Before / After প্রদর্শনী',
+    retouchLead:
+      'প্রাকৃতিক টেক্সচার বজায় রেখে পোর্ট্রেট রিটাচিং, প্রোডাক্ট কম্পোজিটিং, আর্কিটেকচারাল ডে-টু-ডাস্ক ক্লিনআপ এবং ভিজ্যুয়াল QA দক্ষতার নমুনা প্রদর্শনী—কোনো গোপন ক্লায়েন্ট ডেটা ছাড়াই।',
+    retouchBefore: 'আগে (Before)',
+    retouchAfter: 'পরে (After)',
+    retouchDragHint: 'তুলনা করতে স্লাইডারটি ডানে-বামে টানুন বা অ্যারো কী ব্যবহার করুন',
+    retouchTechniquesLabel: 'ব্যবহৃত টেকনিক',
+    retouchQaLabel: 'ভিজ্যুয়াল QA যাচাইকরণ',
+    retouchNote:
+      'দ্রষ্টব্য: এই ছবিগুলো গোপন ক্লায়েন্ট কাজের বদলে রিটাচিং, কম্পোজিটিং ও ভিজ্যুয়াল QA মানদণ্ড প্রদর্শনের জন্য তৈরি নমুনা।',
+    retouchFullscreen: 'বড় করে দেখুন',
+    retouchClose: 'বন্ধ করুন',
+    annoKicker: 'ইমেজ অ্যানোটেশন ও ভিজ্যুয়াল QA নমুনা',
+    annoTitle: 'নিখুঁত বাউন্ডিং বক্স, অ্যাট্রিবিউট ও QA অডিট প্রদর্শনী',
+    annoLead:
+      'কম্পিউটার ভিশন ও মাল্টিমোডাল ডেটাসেটের জন্য নিখুঁত ২ডি বাউন্ডিং বক্স, স্ট্রাকচার্ড অ্যাট্রিবিউট ট্যাগিং, নেস্টেড PPE স্কিমা এবং গাইডলাইন-ভিত্তিক QA অডিটের ইন্টারেক্টিভ নমুনা—কোনো গোপন ক্লায়েন্ট ডেটা ছাড়াই।',
+    annoShowBoxes: 'বাউন্ডিং বক্স',
+    annoShowLabels: 'লেবেল',
+    annoHighlightFlagged: 'QA ফ্ল্যাগ হাইলাইট',
+    annoInspectorTitle: 'অ্যানোটেশন ইন্সপেক্টর',
+    annoSelectPrompt: 'অ্যাট্রিবিউট ও QA নোট দেখতে ছবির যেকোনো বক্স অথবা নিচের অবজেক্ট ট্যাগে ক্লিক করুন।',
+    annoStatsTotal: 'অবজেক্ট',
+    annoStatsVerified: 'যাচাইকৃত',
+    annoStatsFlagged: 'QA ফ্ল্যাগ',
+    annoStatsClasses: 'ক্লাস',
+    annoQaStatusVerified: 'QA যাচাইকৃত',
+    annoQaStatusFlagged: 'QA অডিট ফ্ল্যাগ',
+    annoQaSummaryTitle: 'ভিজ্যুয়াল QA যাচাইকরণ',
+    annoAttributesTitle: 'লেবেলকৃত অ্যাট্রিবিউট',
+    annoQaNoteTitle: 'অডিটর নোট',
+    annoNote:
+      'দ্রষ্টব্য: এই নমুনাগুলো গোপন ক্লায়েন্ট ডেটাসেটের বদলে বাউন্ডিং-বক্স নির্ভুলতা, ট্যাক্সোনমি নিয়ম এবং ভিজ্যুয়াল QA মানদণ্ড প্রদর্শনের জন্য তৈরি কাল্পনিক উদাহরণ।',
+    annoFullscreen: 'বড় করে দেখুন',
+    annoClose: 'বন্ধ করুন',
+    backToTop: 'উপরে ফিরে যান',
+    switchToLight: 'লাইট',
+    switchToDark: 'ডার্ক',
+  },
+} as const;
+
+export type ExperienceFilter = 'All' | EngagementType;
+
+export function filterExperiences(
+  items: ExperienceItem[],
+  filter: ExperienceFilter
+): ExperienceItem[] {
+  if (filter === 'All') {
+    return items;
+  }
+  return items.filter((item) => item.engagementType === filter);
+}
+
+export function getProjectHighlightById(
+  items: ProjectHighlight[],
+  id: string
+): ProjectHighlight {
+  return items.find((item) => item.id === id) ?? items[0];
+}
+
+export function getRlhfSampleById(
+  items: RlhfSample[],
+  id: string
+): RlhfSample {
+  return items.find((item) => item.id === id) ?? items[0];
+}
+
+export function getRlhfTotals(sample: RlhfSample): {
+  totalA: number;
+  totalB: number;
+  maxTotal: number;
+} {
+  return sample.scores.reduce(
+    (acc, row) => ({
+      totalA: acc.totalA + row.scoreA,
+      totalB: acc.totalB + row.scoreB,
+      maxTotal: acc.maxTotal + 5,
+    }),
+    { totalA: 0, totalB: 0, maxTotal: 0 }
+  );
+}
+
+export function getTaskVolumeTotal(items: TaskVolumeItem[]): number {
+  return items.reduce((sum, item) => sum + item.count, 0);
+}
+
+export function getBarPercentage(count: number, maxCount: number): number {
+  if (maxCount <= 0 || count <= 0) return 0;
+  return Math.min(100, Math.round((count / maxCount) * 100));
+}
+
+export function getWorkflowStepById(
+  items: WorkflowStep[],
+  id: string
+): WorkflowStep {
+  return items.find((item) => item.id === id) ?? items[0];
+}
+
+export function getRetouchingSampleById(
+  items: RetouchingSample[],
+  id: string
+): RetouchingSample {
+  return items.find((item) => item.id === id) ?? items[0];
+}
+
+export function getAnnotationSampleById(
+  items: ImageAnnotationSample[],
+  id: string
+): ImageAnnotationSample {
+  return items.find((item) => item.id === id) ?? items[0];
+}
+
+export function getAnnotationStats(sample: ImageAnnotationSample): {
+  totalBoxes: number;
+  verifiedCount: number;
+  flaggedCount: number;
+  uniqueClasses: number;
+} {
+  const verifiedCount = sample.boxes.filter(
+    (box) => box.qaStatus === 'verified'
+  ).length;
+  const flaggedCount = sample.boxes.filter(
+    (box) => box.qaStatus === 'flagged'
+  ).length;
+  const uniqueClasses = new Set(sample.boxes.map((box) => box.label)).size;
+  return {
+    totalBoxes: sample.boxes.length,
+    verifiedCount,
+    flaggedCount,
+    uniqueClasses,
+  };
+}
+
+export function buildRecruiterBriefText(lang: Locale = 'en'): string {
+  if (lang === 'bn') {
+    return `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.headlineRoles.join(' | ')}
+অবস্থান: ${PORTFOLIO_PROFILE.contact.location} (${PORTFOLIO_PROFILE.contact.arrangement})
+প্রাপ্যতা: তাৎক্ষণিকভাবে প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)
+প্রমাণিত অভিজ্ঞতা: ৫ বছর (২০২২–২০২৬) · ২,৫০০ বাংলা SMS QA (৯৫% অ্যাকুরেসি) · ২,৪০০ অডিও/ভিডিও/মাল্টিমোডাল কাজ · ১,৫০০ AI উত্তর মূল্যায়ন · ৫০ ঘণ্টা অডিও ট্রান্সক্রিপশন অডিট
+শিক্ষা: B.Sc. in CSE, BRAC University (2016–2020)
+ইমেইল: ${PORTFOLIO_PROFILE.contact.email} | WhatsApp: ${PORTFOLIO_PROFILE.contact.whatsappDisplay}
+পোর্টফোলিও: ${PORTFOLIO_PROFILE.contact.portfolioUrl}`;
+  }
+  return `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.headlineRoles.join(' | ')}
+Location: ${PORTFOLIO_PROFILE.contact.location} (${PORTFOLIO_PROFILE.contact.arrangement})
+Availability: Immediately available (40+ hrs/week)
+Key Metrics: 5 years (2022–2026) · 2,500 Bengali SMS QA (95% accuracy) · 2,400 audio/video/multimodal tasks · 1,500 AI responses evaluated · 50 hrs audio transcription QA audited
+Education: B.Sc. in CSE, BRAC University (2016–2020)
+Email: ${PORTFOLIO_PROFILE.contact.email} | WhatsApp: ${PORTFOLIO_PROFILE.contact.whatsappDisplay}
+Portfolio: ${PORTFOLIO_PROFILE.contact.portfolioUrl}`;
+}
+
+export function validateContactForm(
+  values: ContactFormValues,
+  lang: Locale = 'en'
+): ContactFormErrors {
+  const errors: ContactFormErrors = {};
+  const isBn = lang === 'bn';
+  if (!values.name.trim() || values.name.trim().length < 2) {
+    errors.name = isBn ? 'অনুগ্রহ করে আপনার নাম লিখুন।' : 'Please enter your name.';
+  }
+  const emailTrimmed = values.email.trim();
+  if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+    errors.email = isBn
+      ? 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন।'
+      : 'Please enter a valid email address.';
+  }
+  if (!values.message.trim() || values.message.trim().length < 10) {
+    errors.message = isBn
+      ? 'অনুগ্রহ করে সংক্ষিপ্ত একটি মেসেজ লিখুন (কমপক্ষে ১০ অক্ষর)।'
+      : 'Please include a short message (at least 10 characters).';
+  }
+  return errors;
+}
+
+export function formatContactMessage(values: ContactFormValues): string {
+  return [
+    `Name: ${values.name.trim()}`,
+    `Email: ${values.email.trim()}`,
+    `Engagement Type: ${values.engagement}`,
+    '',
+    values.message.trim(),
+  ].join('\n');
+}
+
+export function buildContactMailtoUrl(
+  values: ContactFormValues,
+  recipientEmail: string = PORTFOLIO_PROFILE.contact.email
+): string {
+  const subject = `[Portfolio Inquiry] ${values.engagement} — ${values.name.trim()}`;
+  const body = formatContactMessage(values);
+  return `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function buildStandaloneResumeHtml(
+  profile: typeof PORTFOLIO_PROFILE = PORTFOLIO_PROFILE
+): string {
+  const esc = (str: string) =>
+    str
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  const skillsHtml = profile.skillGroups
+    .map(
+      (group) =>
+        `<p class="skill-row"><strong>${esc(group.title)}:</strong> ${group.items.map(esc).join('; ')}.</p>`
+    )
+    .join('');
+
+  const expHtml = profile.experiences
+    .map(
+      (job) => `
+      <div class="job">
+        <div class="job-head">
+          <div><strong>${esc(job.role)}</strong> | ${esc(job.organization)} (${esc(job.engagementType)})</div>
+          <span class="meta">${esc(job.period)}</span>
+        </div>
+        <ul>${job.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      </div>`
+    )
+    .join('');
+
+  const certHtml = profile.certifications
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.issuer)}</strong> — ${esc(c.title)}${c.detail ? ` (${esc(c.detail)})` : ''}</li>`
+    )
+    .join('');
+
+  const interestHtml = profile.interestGroups
+    .map(
+      (group) =>
+        `<p class="skill-row"><strong>${esc(group.title)}:</strong> ${group.items.map(esc).join('; ')}.</p>`
+    )
+    .join('');
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(profile.name)} — Resume</title>
+<style>
+  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1e293b; max-width: 820px; margin: 36px auto; padding: 0 24px; line-height: 1.55; }
+  h1 { color: #0b1f3a; margin: 0 0 4px; font-size: 26px; letter-spacing: 0.02em; text-align: center; }
+  .roles { color: #1d4ed8; font-weight: 700; margin-bottom: 6px; font-size: 13.5px; text-align: center; }
+  .contact { font-size: 12.5px; color: #475569; margin-bottom: 20px; border-bottom: 2px solid #0b1f3a; padding-bottom: 12px; text-align: center; }
+  h2 { color: #0b1f3a; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 20px 0 8px; }
+  p, li { text-align: justify; text-justify: inter-word; hyphens: none; }
+  .skill-row { font-size: 12.5px; margin: 0 0 5px; }
+  .job { margin-bottom: 12px; }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; }
+  .meta { color: #475569; font-size: 12.5px; font-weight: 600; }
+  ul { margin: 5px 0 0 18px; padding: 0; font-size: 12.5px; }
+  li { margin-bottom: 3px; }
+  .edu-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1>${esc(profile.name.toUpperCase())}</h1>
+  <div class="roles">${profile.headlineRoles.map(esc).join(' | ')}</div>
+  <div class="contact">${esc(profile.contact.location)} | ${esc(profile.contact.whatsappDisplay)} (WhatsApp) | ${esc(profile.contact.email)} | ${esc(profile.contact.linkedinDisplay)}<br>Portfolio: ${esc(profile.contact.portfolioUrl)}</div>
+  <h2>Professional Summary</h2>
+  ${profile.summaryParagraphs.map((p) => `<p style="font-size:12.5px;margin:0 0 6px;">${esc(p)}</p>`).join('')}
+  <h2>Core Skills</h2>
+  ${skillsHtml}
+  <h2>Professional Experience</h2>
+  ${expHtml}
+  <p style="font-size:12px;font-style:italic;margin-top:8px;"><strong>Project metrics:</strong> ${esc(profile.projectMetricsNote)}</p>
+  <h2>Selected Certifications &amp; Assessments</h2>
+  <ul>${certHtml}</ul>
+  <p style="font-size:12px;font-style:italic;margin-top:6px;"><strong>Additional:</strong> ${esc(profile.certificationsNote)}</p>
+  <h2>Education</h2>
+  ${profile.education.map((e) => `<div class="edu-row"><span><strong>${esc(e.degree)}</strong> | ${esc(e.institution)}</span><span>${esc(e.period)}</span></div>`).join('')}
+  <h2>Languages</h2>
+  <ul>${profile.languages.map((l) => `<li><strong>${esc(l.language)}:</strong> ${esc(l.level)}; ${esc(l.scope.charAt(0).toLowerCase() + l.scope.slice(1))}.</li>`).join('')}</ul>
+  <h2>Area of Interest</h2>
+  ${interestHtml}
+  <h2>Work Availability</h2>
+  <p style="font-size:12.5px;">${esc(profile.contact.availability)} | ${esc(profile.contact.arrangement)}</p>
+</body>
+</html>`;
+}
