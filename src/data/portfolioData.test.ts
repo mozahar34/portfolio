@@ -321,3 +321,60 @@ test('Image Editing QA is listed in interests and annotation samples are valid',
     IMAGE_ANNOTATION_SAMPLES[0].id
   );
 });
+
+test('Published Guides, Audio Transcription QA, new platform chips, and Sample QA Rubric are valid', async () => {
+  const {
+    PUBLISHED_GUIDES,
+    AUDIO_TRANSCRIPTION_QA_SAMPLE,
+    buildSampleQaRubricText,
+  } = await import('./portfolioData');
+
+  assert.equal(PUBLISHED_GUIDES.length, 3);
+  assert.deepEqual(
+    PUBLISHED_GUIDES.map((g) => g.url),
+    [
+      'https://a.co/d/03T7Ws9y',
+      'https://a.co/d/04ubUTlP',
+      'https://a.co/d/0eFtPWbT',
+    ]
+  );
+  for (const guide of PUBLISHED_GUIDES) {
+    assert.equal(guide.penName, 'Xdrian T. Vale');
+    assert.equal(guide.primaryAuthor, 'Md Mozaharul Islam');
+    assert.ok(guide.coverSrc.startsWith('./books/'));
+    assert.equal(guide.coverSrc.includes('aistudio'), false);
+    assert.ok(guide.coverAlt.length > 10);
+    assert.ok(guide.coverAltBn.length > 10);
+    assert.ok(guide.title.length > 10);
+    assert.ok(guide.titleBn.length > 10);
+    assert.ok(guide.summary.length > 20);
+    assert.ok(guide.summaryBn.length > 20);
+  }
+
+  assert.equal(AUDIO_TRANSCRIPTION_QA_SAMPLE.isIllustrative, true);
+  assert.ok(AUDIO_TRANSCRIPTION_QA_SAMPLE.turns.length >= 4);
+  const allAuditedText = AUDIO_TRANSCRIPTION_QA_SAMPLE.turns
+    .map((t) => t.textAudited)
+    .join(' ');
+  assert.ok(allAuditedText.includes('[pause]'));
+  assert.ok(allAuditedText.includes('[laughter]'));
+  assert.ok(allAuditedText.includes('[noise]'));
+  assert.equal(
+    AUDIO_TRANSCRIPTION_QA_SAMPLE.auditChecklist.length,
+    AUDIO_TRANSCRIPTION_QA_SAMPLE.auditChecklistBn.length
+  );
+  for (const turn of AUDIO_TRANSCRIPTION_QA_SAMPLE.turns) {
+    assert.equal(turn.qaIssues.length, turn.qaIssuesBn.length);
+  }
+
+  assert.ok(PORTFOLIO_PROFILE.platforms.includes('Appen Experts'));
+  assert.ok(PORTFOLIO_PROFILE.platforms.includes('TELUS Digital'));
+
+  const rubricEn = buildSampleQaRubricText('en');
+  const rubricBn = buildSampleQaRubricText('bn');
+  assert.ok(rubricEn.includes('Md Mozaharul Islam'));
+  assert.ok(rubricEn.includes('AUDIO TRANSCRIPTION QA CHECKLIST'));
+  assert.ok(rubricBn.includes('নমুনা AI ডেটা ও RLHF মূল্যায়ন QA রুব্রিক'));
+  assert.ok(rubricBn.includes('অডিও ট্রান্সক্রিপশন QA চেকলিস্ট'));
+});
+

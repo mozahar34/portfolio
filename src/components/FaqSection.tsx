@@ -14,7 +14,7 @@ export function FaqSection({ lang }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="border-t border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
+      className="border-t border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-12 xl:px-14">
         <div className="max-w-[52ch]">

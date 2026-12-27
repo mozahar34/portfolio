@@ -629,6 +629,101 @@
     .an-qa ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
     .an-qa li { display: flex; gap: 8px; align-items: flex-start; }
     .an-qa li .qa { color: var(--green); font-weight: 700; }
+
+    /* Audio Transcription QA Before/After Showcase */
+    .tx-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+    .tx-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 28px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+    .tx-head h3 { margin: 0 0 4px; font-size: 18px; color: var(--heading); }
+    .tx-head p { margin: 0; font-size: 13.5px; color: var(--text-soft); }
+    .tx-dur { font-size: 12px; font-weight: 600; color: var(--text-soft); border: 1px solid var(--line-soft); background: var(--card); padding: 6px 12px; border-radius: 5px; white-space: nowrap; }
+    .tx-cols { display: grid; grid-template-columns: 1fr 1fr; }
+    .tx-cols.single { grid-template-columns: 1fr; }
+    .tx-col { padding: 26px 28px; }
+    .tx-col.raw { border-right: 1px solid var(--line); }
+    .tx-cols.single .tx-col.raw { border-right: none; }
+    .tx-col.aud { background: rgba(29, 78, 216, 0.04); }
+    html.dark .tx-col.aud { background: rgba(29, 78, 216, 0.09); }
+    .tx-col-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    .tx-col-head h4 { margin: 0; font-size: 15.5px; color: var(--heading); }
+    .tx-badge { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+    .tx-badge.raw { background: #fef3c7; color: #92400e; }
+    html.dark .tx-badge.raw { background: #451a03; color: #fcd34d; }
+    .tx-badge.ok { background: #dcfce7; color: #166534; }
+    html.dark .tx-badge.ok { background: #052e16; color: #86efac; }
+    .tx-list { display: flex; flex-direction: column; gap: 12px; }
+    .tx-turn { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; background: var(--bg-soft); }
+    .tx-col.aud .tx-turn { background: var(--card); border-color: rgba(29, 78, 216, 0.25); }
+    html.dark .tx-col.aud .tx-turn { border-color: rgba(96, 165, 250, 0.3); }
+    .tx-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-bottom: 6px; align-items: center; }
+    .tx-ts { font-weight: 600; color: var(--muted); }
+    .tx-col.aud .tx-ts { color: var(--blue); }
+    .tx-spk { font-weight: 700; color: var(--heading); }
+    .tx-txt { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--text); }
+    .tx-tag { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #dbeafe; color: #1d4ed8; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; margin: 0 2px; }
+    html.dark .tx-tag { background: rgba(29, 78, 216, 0.35); color: #93c5fd; }
+    .tx-pii { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; margin: 0 2px; }
+    html.dark .tx-pii { background: #451a03; color: #fcd34d; }
+    .tx-fix { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .tx-fix strong { color: var(--blue); }
+    .tx-foot { border-top: 1px solid var(--line); background: var(--bg-soft); padding: 20px 28px; }
+    .tx-foot h4 { margin: 0 0 12px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .tx-checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; font-size: 14px; color: var(--text); }
+    .tx-checks li::before { content: "✓"; color: var(--blue); font-weight: 700; margin-right: 8px; }
+
+    /* Published Guides */
+    .guides-credit { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 18px 0 0; padding: 9px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-soft); font-size: 13.5px; color: var(--text); }
+    .guides-credit strong { color: var(--heading); }
+    .guides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
+    .guide-card { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; background: var(--card-alt); padding: 28px; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+    .guide-card:hover { border-color: var(--blue); background: var(--card); box-shadow: 0 18px 42px -26px rgba(11,31,58,.25); }
+    .guide-cover-wrap { display: block; margin-bottom: 18px; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: #f1f5f9; text-decoration: none; }
+    html.dark .guide-cover-wrap { background: #07111f; }
+    .guide-cover { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; transition: transform .3s ease; }
+    .guide-cover-wrap:hover .guide-cover { transform: scale(1.02); }
+    .guide-cover-fallback { display: none; aspect-ratio: 2 / 3; width: 100%; padding: 24px; text-align: center; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #0b1f3a, #1d4ed8); color: #fff; font-weight: 700; font-size: 14px; line-height: 1.4; }
+    .guide-cover-fallback small { font-weight: 500; font-size: 12px; color: #bfdbfe; }
+    .guide-cover-wrap.is-fallback .guide-cover { display: none; }
+    .guide-cover-wrap.is-fallback .guide-cover-fallback { display: flex; }
+    .guide-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .guide-cat { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+    .guide-num { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .guide-card h3 { margin: 0; font-size: 18.5px; line-height: 1.36; color: var(--heading); }
+    .guide-card h3 a { text-decoration: none; }
+    .guide-card h3 a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+    .guide-sum { margin: 14px 0 0; font-size: 15px; line-height: 1.68; color: var(--text-soft); }
+    .guide-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+    .guide-foot strong { color: var(--heading); }
+    .guide-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px; background: #0b1f3a; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    html.dark .guide-btn { background: #2563eb; }
+    .guide-btn:hover { background: #1d4ed8; }
+
+    @media (max-width: 960px) {
+      .tx-cols, .tx-checks, .guides-grid { grid-template-columns: 1fr; }
+      .tx-col.raw { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 480px) {
+      .justify,
+      .hp-col ul.bullets li,
+      .hp-col ul.checks li,
+      .interest-col li,
+      .wf-out p,
+      .wf-right li,
+      .rlhf-text,
+      .rt-list li,
+      .rt-list li > span:last-child,
+      .an-qa li,
+      .an-qa li > span:last-child,
+      .an-chips-hint,
+      .an-sum,
+      .an-note,
+      .vol-src,
+      .c-form .sub,
+      .f-status,
+      .reg-tbl td.scp,
+      .guide-sum {
+        text-align: left;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -639,6 +734,7 @@
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#skills" data-i18n="navSkills">Skills</a>
         <a href="#evaluation" data-i18n="navSample">Sample QA</a>
+        <a href="#guides" data-i18n="navGuides">Guides</a>
         <a href="#experience" data-i18n="navExperience">Experience</a>
         <a href="#certifications" data-i18n="navCertifications">Certifications</a>
       </nav>
@@ -669,8 +765,9 @@
             AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy.
           </p>
           <div class="cta-row">
-            <a class="btn-primary" href="./Md_Mozaharul_Islam_Resume.pdf" download="Md_Mozaharul_Islam_Resume.pdf" data-i18n="download">Download Resume (PDF)</a>
+            <a class="btn-primary" id="download-resume-btn" href="./Md_Mozaharul_Islam_Resume.pdf" download="Md_Mozaharul_Islam_Resume.pdf" data-i18n="download">Download Resume (PDF)</a>
             <a class="btn-secondary" href="./Md_Mozaharul_Islam_Resume.pdf" target="_blank" rel="noopener" data-i18n="preview">Preview Resume PDF</a>
+            <button type="button" class="btn-secondary" id="download-rubric-btn" data-i18n="rubricBtn">Sample QA Rubric</button>
           </div>
           <div class="contact-line">
             <a href="mailto:mozahar34@gmail.com">mozahar34@gmail.com</a>
@@ -680,7 +777,7 @@
         </div>
         <div class="portrait-wrap">
           <figure class="portrait-frame">
-            <img src="./profile.png" alt="Md Mozaharul Islam — Portrait" width="1200" height="1200">
+            <img src="./profile.png?v=2" alt="Md Mozaharul Islam — Portrait" width="1200" height="1200">
           </figure>
         </div>
       </div>
@@ -705,7 +802,7 @@
           <p class="justify" data-i18n="sumP3">Known for precise guideline execution, systematic error detection, and privacy-aware data handling. Holds a B.Sc. in Computer Science and Engineering from BRAC University and is immediately available for remote opportunities at 40+ hours per week.</p>
           <div class="platforms">
             <p class="lbl" data-i18n="platL">Platforms &amp; Tools</p>
-            <ul class="plat-chips" aria-label="Platforms and Tools"><li class="plat-chip">Outlier</li><li class="plat-chip">OneForma</li><li class="plat-chip">Scale AI</li><li class="plat-chip">RWS TrainAI</li><li class="plat-chip">Mindrift</li><li class="plat-chip">AfterQuery</li><li class="plat-chip">Microsoft Excel</li><li class="plat-chip">Word</li><li class="plat-chip">Google Sheets</li><li class="plat-chip">Google Docs</li><li class="plat-chip">SQL</li><li class="plat-chip">Canva</li></ul>
+            <ul class="plat-chips" aria-label="Platforms and Tools"><li class="plat-chip">Outlier</li><li class="plat-chip">OneForma</li><li class="plat-chip">Scale AI</li><li class="plat-chip">RWS TrainAI</li><li class="plat-chip">Appen Experts</li><li class="plat-chip">TELUS Digital</li><li class="plat-chip">Mindrift</li><li class="plat-chip">AfterQuery</li><li class="plat-chip">Microsoft Excel</li><li class="plat-chip">Word</li><li class="plat-chip">Google Sheets</li><li class="plat-chip">Google Docs</li><li class="plat-chip">SQL</li><li class="plat-chip">Canva</li></ul>
           </div>
         </div>
         <aside class="snapshot">
@@ -1018,6 +1115,53 @@ Hope this helps!</p>
       </div>
     </section>
 
+    <section id="transcription-qa" class="band bordered">
+      <div class="wrap">
+        <div class="head-flex">
+          <div>
+            <p class="kicker" data-i18n="txK">Audio Transcription QA Showcase</p>
+            <h2 class="sec-title" data-i18n="txT">Before-and-after transcript auditing sample</h2>
+            <p class="sec-lead justify" data-i18n="txL">De-identified illustrative dialogue showing speaker-turn fixes, timestamp realignment, non-speech tags ([pause], [laughter], [noise]), punctuation polish, and PII redaction.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Audio Transcription QA">
+            <button class="tab-btn tx-tab" type="button" role="tab" aria-selected="true" data-mode="split" data-i18n="txSplit">Side-by-Side</button>
+            <button class="tab-btn tx-tab" type="button" role="tab" aria-selected="false" data-mode="raw" data-i18n="txRaw">Raw Draft</button>
+            <button class="tab-btn tx-tab" type="button" role="tab" aria-selected="false" data-mode="audited" data-i18n="txAud">Audited Final</button>
+          </div>
+        </div>
+        <article class="tx-card">
+          <div class="tx-head">
+            <div>
+              <h3 id="tx-title">Customer Support Callback — Speaker Turns, Tags &amp; PII QA</h3>
+              <p class="justify" id="tx-ctx">De-identified illustrative audio snippet (42 sec) demonstrating raw ASR draft vs. guideline-audited transcript.</p>
+            </div>
+            <span class="tx-dur mono" id="tx-dur">00:42 · 2 Speakers</span>
+          </div>
+          <div class="tx-cols" id="tx-cols">
+            <div class="tx-col raw" id="tx-col-raw">
+              <div class="tx-col-head">
+                <h4 data-i18n="txRaw">Raw Draft</h4>
+                <span class="tx-badge raw" data-i18n="txRawBadge">Raw ASR Draft · 11 Issues</span>
+              </div>
+              <div class="tx-list" id="tx-raw-list"></div>
+            </div>
+            <div class="tx-col aud" id="tx-col-aud">
+              <div class="tx-col-head">
+                <h4 data-i18n="txAud">Audited Final</h4>
+                <span class="tx-badge ok" data-i18n="txAudBadge">QA Audited · Verified</span>
+              </div>
+              <div class="tx-list" id="tx-aud-list"></div>
+            </div>
+          </div>
+          <div class="tx-foot">
+            <h4 data-i18n="txChkT">Key Audit Standards Checked</h4>
+            <ul class="tx-checks" id="tx-checks"></ul>
+          </div>
+        </article>
+        <p class="note-line justify" id="tx-note">Illustrative de-identified transcript modeled on real guideline checks (speaker diarization, timestamps, disfluencies, non-speech tags, and PII redaction)—zero confidential client audio.</p>
+      </div>
+    </section>
+
     <section id="retouching" class="band bordered">
       <div class="wrap">
         <div class="sec-row">
@@ -1278,7 +1422,63 @@ Hope this helps!</p>
       </div>
     </section>
 
-    <section id="experience" class="band bordered">
+    <section id="guides" class="band bordered">
+      <div class="wrap">
+        <p class="kicker" data-i18n="guidesK">Published Guides</p>
+        <h2 class="sec-title" data-i18n="guidesT">Practical guides on AI training, freelancing &amp; everyday AI</h2>
+        <p class="sec-lead justify" data-i18n="guidesL">Self-published beginner playbooks written under the pen name Xdrian T. Vale (primary legal author: Md Mozaharul Islam), translating hands-on remote evaluation and freelance lessons into step-by-step templates.</p>
+        <p class="guides-credit"><span><strong data-i18n="gPenLbl">Pen name:</strong> Xdrian T. Vale</span><span aria-hidden="true">·</span><span><strong data-i18n="gLegalLbl">Legal author:</strong> Md Mozaharul Islam</span></p>
+        <div class="guides-grid">
+          <article class="guide-card">
+            <div>
+              <a class="guide-cover-wrap" href="https://a.co/d/03T7Ws9y" target="_blank" rel="noopener noreferrer" aria-label="The No-Code AI Trainer’s Playbook">
+                <img class="guide-cover" src="./books/no-code-ai-trainer.jpg" alt="Book cover for The No-Code AI Trainer’s Playbook by Xdrian T. Vale" data-alt-en="Book cover for The No-Code AI Trainer’s Playbook by Xdrian T. Vale" data-alt-bn="Xdrian T. Vale রচিত The No-Code AI Trainer’s Playbook বইয়ের প্রচ্ছদ" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="guide-cover-fallback">The No-Code AI Trainer’s Playbook<small>Xdrian T. Vale</small></span>
+              </a>
+              <div class="guide-top"><span class="guide-cat" data-i18n="g1Cat">AI Evaluation &amp; Career Guide</span><span class="guide-num mono">01</span></div>
+              <h3><a href="https://a.co/d/03T7Ws9y" target="_blank" rel="noopener noreferrer" data-i18n="g1Title">The No-Code AI Trainer’s Playbook: How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career</a></h3>
+              <p class="guide-sum justify" data-i18n="g1Sum">Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.</p>
+            </div>
+            <div class="guide-foot">
+              <span><span data-i18n="gPenLbl">Pen name:</span> <strong>Xdrian T. Vale</strong></span>
+              <a class="guide-btn" href="https://a.co/d/03T7Ws9y" target="_blank" rel="noopener noreferrer" data-i18n="gAmazon">View on Amazon ↗</a>
+            </div>
+          </article>
+          <article class="guide-card">
+            <div>
+              <a class="guide-cover-wrap" href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" aria-label="YOUR FIRST FREELANCE CLIENT IN 30 DAYS">
+                <img class="guide-cover" src="./books/first-freelance-client.jpg" alt="Book cover for YOUR FIRST FREELANCE CLIENT IN 30 DAYS by Xdrian T. Vale" data-alt-en="Book cover for YOUR FIRST FREELANCE CLIENT IN 30 DAYS by Xdrian T. Vale" data-alt-bn="Xdrian T. Vale রচিত YOUR FIRST FREELANCE CLIENT IN 30 DAYS বইয়ের প্রচ্ছদ" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="guide-cover-fallback">YOUR FIRST FREELANCE CLIENT IN 30 DAYS<small>Xdrian T. Vale</small></span>
+              </a>
+              <div class="guide-top"><span class="guide-cat" data-i18n="g2Cat">Freelancing Playbook · Templates</span><span class="guide-num mono">02</span></div>
+              <h3><a href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" data-i18n="g2Title">YOUR FIRST FREELANCE CLIENT IN 30 DAYS: A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates and Worksheets)</a></h3>
+              <p class="guide-sum justify" data-i18n="g2Sum">Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.</p>
+            </div>
+            <div class="guide-foot">
+              <span><span data-i18n="gPenLbl">Pen name:</span> <strong>Xdrian T. Vale</strong></span>
+              <a class="guide-btn" href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" data-i18n="gAmazon">View on Amazon ↗</a>
+            </div>
+          </article>
+          <article class="guide-card">
+            <div>
+              <a class="guide-cover-wrap" href="https://a.co/d/0eFtPWbT" target="_blank" rel="noopener noreferrer" aria-label="AI Made Simple">
+                <img class="guide-cover" src="./books/ai-made-simple.jpg" alt="Book cover for AI Made Simple by Xdrian T. Vale" data-alt-en="Book cover for AI Made Simple by Xdrian T. Vale" data-alt-bn="Xdrian T. Vale রচিত AI Made Simple বইয়ের প্রচ্ছদ" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="guide-cover-fallback">AI Made Simple<small>Xdrian T. Vale</small></span>
+              </a>
+              <div class="guide-top"><span class="guide-cat" data-i18n="g3Cat">Beginner AI Primer</span><span class="guide-num mono">03</span></div>
+              <h3><a href="https://a.co/d/0eFtPWbT" target="_blank" rel="noopener noreferrer" data-i18n="g3Title">AI Made Simple: A Beginner's Guide to Understanding and Using Artificial Intelligence in Everyday Life</a></h3>
+              <p class="guide-sum justify" data-i18n="g3Sum">Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.</p>
+            </div>
+            <div class="guide-foot">
+              <span><span data-i18n="gPenLbl">Pen name:</span> <strong>Xdrian T. Vale</strong></span>
+              <a class="guide-btn" href="https://a.co/d/0eFtPWbT" target="_blank" rel="noopener noreferrer" data-i18n="gAmazon">View on Amazon ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="band soft">
       <div class="wrap">
         <div class="head-flex">
           <div>
@@ -1304,7 +1504,7 @@ Hope this helps!</p>
       </div>
     </section>
 
-    <section id="certifications" class="band soft">
+    <section id="certifications" class="band bordered">
       <div class="wrap">
         <p class="kicker" data-i18n="certK">Selected Certifications &amp; Assessments</p>
         <h2 class="sec-title" data-i18n="certT">Verified credentials and platform assessments</h2>
@@ -1366,7 +1566,7 @@ Hope this helps!</p>
       </div>
     </section>
 
-    <section id="education" class="band bordered">
+    <section id="education" class="band soft">
       <div class="wrap">
         <p class="kicker" data-i18n="eduK">Education</p>
         <h2 class="sec-title" data-i18n="eduT">Academic background</h2>
@@ -1379,7 +1579,7 @@ Hope this helps!</p>
       </div>
     </section>
 
-    <section id="languages" class="band soft">
+    <section id="languages" class="band bordered">
       <div class="wrap">
         <p class="kicker" data-i18n="langK">Languages &amp; Focus Areas</p>
         <h2 class="sec-title" data-i18n="langT">Bilingual proficiency and fields of interest</h2>
@@ -1412,7 +1612,7 @@ Hope this helps!</p>
       </div>
     </section>
 
-    <section id="faq" class="band bordered">
+    <section id="faq" class="band soft">
       <div class="wrap faq-grid">
         <div>
           <p class="kicker" data-i18n="faqK">Recruiter Quick Answers</p>
@@ -1434,7 +1634,7 @@ Hope this helps!</p>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-p4"><span>Which AI platforms and productivity tools are you already familiar with?</span><span class="faq-chev" aria-hidden="true">▾</span></button>
-            <div class="faq-panel" id="faq-p4" hidden><p class="justify" style="margin:0;">Platforms include Outlier, OneForma, Scale AI, RWS TrainAI, Mindrift, and AfterQuery, alongside Microsoft Excel, Word, Google Sheets, Google Docs, SQL, and Canva.</p></div>
+            <div class="faq-panel" id="faq-p4" hidden><p class="justify" style="margin:0;">Platforms include Outlier, OneForma, Scale AI, RWS TrainAI, Appen Experts, TELUS Digital, Mindrift, and AfterQuery, alongside Microsoft Excel, Word, Google Sheets, Google Docs, SQL, and Canva.</p></div>
           </div>
         </div>
       </div>
@@ -1512,10 +1712,10 @@ Hope this helps!</p>
   <script>
     var I18N = {
       en: {
-        navAbout: 'About', navSkills: 'Skills', navSample: 'Sample QA', navExperience: 'Experience', navCertifications: 'Certifications', navContact: 'Contact',
+        navAbout: 'About', navSkills: 'Skills', navSample: 'Sample QA', navGuides: 'Guides', navExperience: 'Experience', navCertifications: 'Certifications', navContact: 'Contact',
         avail: 'Immediately available (40+ hrs/week)',
         lead: 'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy.',
-        download: 'Download Resume (PDF)', preview: 'Preview Resume PDF',
+        download: 'Download Resume (PDF)', preview: 'Preview Resume PDF', rubricBtn: 'Sample QA Rubric',
         m1: 'Project-based experience (2022–2026)', m2: 'Bengali SMS QA · 95% accuracy', m3: 'Audio, video & multimodal QA tasks', m4: 'AI-generated responses evaluated',
         sumK: 'Professional Summary', sumT: 'Precision across language, audio, video, and model evaluation.',
         sumP1: 'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization.',
@@ -1529,6 +1729,11 @@ Hope this helps!</p>
         certK: 'Selected Certifications & Assessments', certT: 'Verified credentials and platform assessments', certL: 'Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements. Selected credentials are highlighted below.',
         verifyCert: 'Verify Certificate ↗', addPrefix: 'Additional:',
         projK: 'Featured Web Project', projT: 'Built & launched on the web', projL: 'Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.', projCat: 'Live Web Project', projSub: 'Original watercolor storybook art & expressive voice narration for kids.', projTags: 'Storybook Web App · Watercolor Art · Voice Narration', visitSite: 'Visit Website ↗',
+        guidesK: 'Published Guides', guidesT: 'Practical guides on AI training, freelancing & everyday AI', guidesL: 'Self-published beginner playbooks written under the pen name Xdrian T. Vale (primary legal author: Md Mozaharul Islam), translating hands-on remote evaluation and freelance lessons into step-by-step templates.', gPenLbl: 'Pen name:', gLegalLbl: 'Legal author:', gAmazon: 'View on Amazon ↗',
+        g1Cat: 'AI Evaluation & Career Guide', g1Title: 'The No-Code AI Trainer’s Playbook: How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career', g1Sum: 'Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.',
+        g2Cat: 'Freelancing Playbook · Templates', g2Title: 'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates and Worksheets)', g2Sum: 'Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.',
+        g3Cat: 'Beginner AI Primer', g3Title: "AI Made Simple: A Beginner's Guide to Understanding and Using Artificial Intelligence in Everyday Life", g3Sum: 'Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.',
+        txK: 'Audio Transcription QA Showcase', txT: 'Before-and-after transcript auditing sample', txL: 'De-identified illustrative dialogue showing speaker-turn fixes, timestamp realignment, non-speech tags ([pause], [laughter], [noise]), punctuation polish, and PII redaction.', txSplit: 'Side-by-Side', txRaw: 'Raw Draft', txAud: 'Audited Final', txRawBadge: 'Raw ASR Draft · 11 Issues', txAudBadge: 'QA Audited · Verified', txChkT: 'Key Audit Standards Checked',
         eduK: 'Education', eduT: 'Academic background', eduL: 'Formal foundation in computer science, engineering, and analytical problem-solving supporting rigorous AI evaluation and quality assurance.',
         langK: 'Languages & Focus Areas', langT: 'Bilingual proficiency and fields of interest', langL: 'Native Bengali and advanced English coverage across regional variants, combined with focused specialization in responsible AI, evaluation, and low-resource language technology.',
         areaT: 'Area of Interest',
@@ -1547,10 +1752,10 @@ Hope this helps!</p>
         sent: 'Email draft ready. You can also copy the message below.', copiedMsg: 'Message Copied'
       },
       bn: {
-        navAbout: 'পরিচিতি', navSkills: 'দক্ষতা', navSample: 'মূল্যায়ন নমুনা', navExperience: 'অভিজ্ঞতা', navCertifications: 'সার্টিফিকেট', navContact: 'যোগাযোগ',
+        navAbout: 'পরিচিতি', navSkills: 'দক্ষতা', navSample: 'মূল্যায়ন নমুনা', navGuides: 'গাইড', navExperience: 'অভিজ্ঞতা', navCertifications: 'সার্টিফিকেট', navContact: 'যোগাযোগ',
         avail: 'তাৎক্ষণিক যোগদানের জন্য প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)',
         lead: 'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট। ১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল কাজ এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA পর্যালোচনা সম্পন্ন করেছি।',
-        download: 'রেজুমে ডাউনলোড (PDF)', preview: 'রেজুমে প্রিভিউ',
+        download: 'রেজুমে ডাউনলোড (PDF)', preview: 'রেজুমে প্রিভিউ', rubricBtn: 'নমুনা QA রুব্রিক',
         m1: 'প্রজেক্ট-ভিত্তিক অভিজ্ঞতা (২০২২–২০২৬)', m2: 'বাংলা SMS QA · ৯৫% অ্যাকুরেসি', m3: 'অডিও, ভিডিও ও মাল্টিমোডাল QA কাজ', m4: 'মূল্যায়নকৃত AI-জেনারেটেড উত্তর',
         sumK: 'পেশাগত সারসংক্ষেপ', sumT: 'ভাষা, অডিও, ভিডিও এবং মডেল মূল্যায়নে নির্ভুল দক্ষতা।',
         sumP1: 'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট।',
@@ -1564,6 +1769,11 @@ Hope this helps!</p>
         certK: 'নির্বাচিত সার্টিফিকেট ও মূল্যায়ন', certT: 'যাচাইকৃত সনদ ও প্ল্যাটফর্ম অ্যাসেসমেন্ট', certL: 'AI ট্রেনিং, ডেটা অ্যানোটেশন, ভাষা মূল্যায়ন এবং প্ল্যাটফর্মের শর্তানুযায়ী মোট ৬০টির বেশি সার্টিফিকেট ও মূল্যায়ন সম্পন্ন। নির্বাচিত ৬টি নিচে দেওয়া হলো।',
         verifyCert: 'সার্টিফিকেট দেখুন ↗', addPrefix: 'অতিরিক্ত:',
         projK: 'নির্বাচিত ওয়েব প্রজেক্ট', projT: 'নির্মিত ও প্রকাশিত ওয়েব প্রজেক্ট', projL: 'শিশুদের উপযোগী গল্প, মৌলিক শিল্পকর্ম ও সহজ অডিও অভিজ্ঞতার জন্য তৈরি স্বাধীন ওয়েব প্রজেক্ট।', projCat: 'লাইভ ওয়েব প্রজেক্ট', projSub: 'শিশুদের জন্য মৌলিক জলরঙের গল্পের বইয়ের শিল্পকর্ম ও অভিব্যক্তিপূর্ণ কণ্ঠে গল্প পাঠ।', projTags: 'গল্পের ওয়েব অ্যাপ · জলরঙ শিল্পকর্ম · ভয়েস ন্যারেশন', visitSite: 'ওয়েবসাইট দেখুন ↗',
+        guidesK: 'প্রকাশিত গাইডসমূহ', guidesT: 'AI ট্রেনিং, ফ্রিল্যান্সিং ও দৈনন্দিন AI নিয়ে ব্যবহারিক গাইড', guidesL: 'কলমি নাম Xdrian T. Vale হিসেবে প্রকাশিত (মূল লেখক: Md Mozaharul Islam) ব্যবহারিক নির্দেশিকা, যেখানে রিমোট AI মূল্যায়ন ও ফ্রিল্যান্সিংয়ের ধাপে ধাপে টেমপ্লেট ও অভিজ্ঞতা সংকলিত হয়েছে।', gPenLbl: 'কলমি নাম:', gLegalLbl: 'মূল লেখক:', gAmazon: 'Amazon-এ দেখুন ↗',
+        g1Cat: 'AI মূল্যায়ন ও ক্যারিয়ার গাইড', g1Title: 'The No-Code AI Trainer’s Playbook: রিমোট AI মূল্যায়নের কাজ পাওয়া, প্ল্যাটফর্ম অ্যাসেসমেন্টে উত্তীর্ণ হওয়া এবং নমনীয় ফ্রিল্যান্স ক্যারিয়ার গড়ার গাইড', g1Sum: 'রিমোট AI ট্রেনিং প্ল্যাটফর্ম, অ্যাসেসমেন্ট প্রস্তুতি, রুব্রিক-ভিত্তিক মূল্যায়ন কৌশল এবং টেকসই ফ্রিল্যান্স কাজের ব্যবহারিক নির্দেশিকা।',
+        g2Cat: 'ফ্রিল্যান্সিং গাইড · টেমপ্লেটসহ', g2Title: 'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: ক্লায়েন্ট খোঁজা, প্রপোজাল লেখা ও পেমেন্ট পাওয়ার ধাপে ধাপে গাইড (টেমপ্লেট ও ওয়ার্কশিটসহ)', g2Sum: 'প্রথম ফ্রিল্যান্স ক্লায়েন্ট পাওয়া, প্রপোজাল তৈরি ও পেমেন্ট ব্যবস্থাপনার জন্য টেমপ্লেট ও ওয়ার্কশিটসহ ৩০ দিনের বাস্তবসম্মত নির্দেশিকা।',
+        g3Cat: 'প্রাথমিক AI নির্দেশিকা', g3Title: 'AI Made Simple: দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা বোঝা ও ব্যবহারের সহজ প্রাথমিক গাইড', g3Sum: 'সহজ ভাষায় আধুনিক AI টুলসের কার্যপদ্ধতি এবং দৈনন্দিন জীবনে দায়িত্বশীল ও কার্যকর ব্যবহারের পরিচিতিমূলক বই।',
+        txK: 'অডিও ট্রান্সক্রিপশন QA প্রদর্শনী', txT: 'ট্রান্সক্রিপ্ট অডিটের আগে ও পরের তুলনামূলক নমুনা', txL: 'ব্যক্তিগত তথ্যমুক্ত কাল্পনিক সংলাপের মাধ্যমে দেখানো হয়েছে কীভাবে স্পিকার-টার্ন সংশোধন, টাইমস্ট্যাম্প সমন্বয়, নন-স্পিচ ট্যাগ ([pause], [laughter], [noise]), বিরামচিহ্ন ও PII রিডাকশন সম্পন্ন করা হয়।', txSplit: 'পাশাপাশি তুলনা', txRaw: 'কাঁচা খসড়া', txAud: 'অডিটকৃত চূড়ান্ত', txRawBadge: 'কাঁচা ASR খসড়া · ১১টি ত্রুটি', txAudBadge: 'QA অডিটকৃত · যাচাইকৃত', txChkT: 'যাচাইকৃত মূল অডিট মানদণ্ড',
         eduK: 'শিক্ষাগত যোগ্যতা', eduT: 'একাডেমিক পটভূমি', eduL: 'কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং বিষয়ে প্রাতিষ্ঠানিক ভিত্তি, যা বিশ্লেষণাত্মক AI মূল্যায়ন ও মান নিয়ন্ত্রণে সহায়তা করে।',
         langK: 'ভাষা ও আগ্রহের ক্ষেত্র', langT: 'দ্বিভাষিক দক্ষতা ও গবেষণার ক্ষেত্রসমূহ', langL: 'বাংলাদেশি ও ভারতীয় বাংলা এবং আন্তর্জাতিক ইংরেজি (US, UK ও Australian) ভাষায় দক্ষতা, সাথে রেসপন্সিবল AI ও লো-রিসোর্স ল্যাঙ্গুয়েজ টেকনোলজিতে বিশেষ আগ্রহ।',
         areaT: 'আগ্রহের ক্ষেত্রসমূহ',
@@ -1595,6 +1805,7 @@ Hope this helps!</p>
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
       syncThemeLabel();
+      if (typeof window.__renderTxQa === 'function') window.__renderTxQa();
     }
     function syncThemeLabel() {
       var isDark = document.documentElement.classList.contains('dark');
@@ -1945,6 +2156,155 @@ Hope this helps!</p>
       btnL.addEventListener('click', function(){ state.labels = !state.labels; renderAnno(); });
       btnF.addEventListener('click', function(){ state.flags = !state.flags; renderAnno(); });
       renderAnno();
+    })();
+
+    // Sample QA Rubric plain-text download (EN/BN)
+    (function(){
+      var btn = document.getElementById('download-rubric-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function() {
+        var isBn = currentLang === 'bn';
+        var txt = isBn
+          ? '====================================================================\nনমুনা AI ডেটা ও RLHF মূল্যায়ন QA রুব্রিক — Md Mozaharul Islam\n====================================================================\nসংস্করণ: পোর্টফোলিও নমুনা (কোনো গোপন ক্লায়েন্ট তথ্য নেই)\nযোগাযোগ: mozahar34@gmail.com | https://mozahar34.github.io/Portfolio/\n\n১. RLHF ও LLM উত্তর মূল্যায়ন (স্কেল: ১–৫)\n- নির্দেশনা পালন: সব শর্ত, ফরম্যাট ও নেগেটিভ সীমা পালন\n- তথ্যসত্যতা: প্রতিটি তথ্য যাচাইকৃত ও নির্ভুল\n- স্পষ্টতা ও পূর্ণতা: সংক্ষিপ্ত, গুছানো ও সম্পূর্ণ উত্তর\n\n২. অডিও ট্রান্সক্রিপশন QA চেকলিস্ট\n[ ] স্পিকার-টার্ন লেবেল কণ্ঠস্বরের সাথে সঠিকভাবে মেলানো আছে\n[ ] টাইমস্ট্যাম্প বক্তব্য শুরুর ±০.২ সেকেন্ডের মধ্যে অ্যালাইন করা আছে\n[ ] নন-স্পিচ ট্যাগ যথাযথ: [pause], [laughter], [noise]\n[ ] নাম, ফোন নম্বর বা সংখ্যাত্মক আইডি [REDACTED] হিসেবে গোপন রাখা হয়েছে\n\n৩. বাংলা লোকালাইজেশন QA (বাংলাদেশ ও ভারত)\n[ ] লক্ষ্য আঞ্চলিক রূপ (BD বা IN বাংলা) স্বাভাবিক ও প্রাঞ্জল\n[ ] আক্ষরিক অনুবাদ নয়; অর্থ ও সাংস্কৃতিক প্রাসঙ্গিকতা অক্ষুণ্ণ\n\n৪. ইমেজ অ্যানোটেশন ও ভিজ্যুয়াল QA\n[ ] বাউন্ডিং বক্স কিনারার সাথে ≤ ২ পিক্সেল ব্যবধানে আঁকা\n[ ] অক্লুশন ও ট্রাঙ্কেশন ফ্ল্যাগ সঠিকভাবে চিহ্নিত\n\n৫. AI সেফটি ও PII কমপ্লায়েন্স\n[ ] হার্মফুল কনটেন্ট নীতিমালা যাচাই (OneForma: ১০০% স্কোর)\n[ ] প্রতিটি স্কোরের সাথে প্রমাণ-ভিত্তিক যৌক্তিক ব্যাখ্যা যুক্ত আছে'
+          : '====================================================================\nSAMPLE AI DATA & RLHF EVALUATION QA RUBRIC — Md Mozaharul Islam\n====================================================================\nVersion: Illustrative Portfolio Rubric (Zero Confidential Client Data)\nContact: mozahar34@gmail.com | https://mozahar34.github.io/Portfolio/\n\n1. RLHF & LLM RESPONSE EVALUATION (Scale: 1–5)\n- Instruction Adherence: All explicit instructions & negative constraints met\n- Factuality & Grounding: Every claim verified with zero hallucinations\n- Clarity & Completeness: Concise, well-structured, fully addresses prompt\n\n2. AUDIO TRANSCRIPTION QA CHECKLIST\n[ ] Speaker-turn labels verified across overlaps and rapid hand-offs\n[ ] Timestamps aligned within +/- 0.2 s of actual speech onset\n[ ] Non-speech tags standardized: [pause], [laughter], [noise]\n[ ] Disfluencies, punctuation, and capitalization follow guidelines\n[ ] PII (names, phones, account IDs) properly replaced with [REDACTED]\n\n3. BENGALI LOCALIZATION QA (BD & IN Variants)\n[ ] Phrasing sounds native to target variant (Bangladeshi vs. Indian)\n[ ] Preserves meaning, cultural nuance, and courtesy register\n\n4. IMAGE ANNOTATION & VISUAL QA\n[ ] Tight 2D bounding boxes within <= 2 px tolerance (shadows excluded)\n[ ] Occlusion and truncation flags marked accurately at frame borders\n\n5. AI SAFETY, PRIVACY & RATIONALE SIGN-OFF\n[ ] Harmful-content conformity verified (OneForma: 100% score)\n[ ] Concise, evidence-based rationale cites exact spans or timestamps';
+        var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = isBn ? 'Md_Mozaharul_Islam_Sample_QA_Rubric_BN.txt' : 'Md_Mozaharul_Islam_Sample_QA_Rubric.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      });
+    })();
+
+    // Interactive Audio Transcription QA Before/After showcase
+    (function(){
+      var txMode = 'split';
+      var TURNS = [
+        { tsR: '[00:00:00.0]', tsA: '[00:00:00.4]', spkR: 'Speaker 1', spkA: 'Speaker 1 (Agent)',
+          raw: 'Hello thanks for calling support my name is Tariq how can I help you today',
+          aud: 'Hello, thanks for calling support. [pause] My name is [REDACTED_NAME]—how can I help you today?',
+          fix: 'Shifted start timestamp +0.4 s to speech onset · Inserted [pause] marker and redacted agent PII · Fixed punctuation',
+          fixBn: 'টাইমস্ট্যাম্প +০.৪ সেকেন্ড সমন্বয় · [pause] ট্যাগ যোগ ও এজেন্টের নাম PII রিডাক্ট · বিরামচিহ্ন সংশোধন' },
+        { tsR: '[00:00:07.8]', tsA: '[00:00:06.9]', spkR: 'Speaker 1', spkA: 'Speaker 2 (Customer)',
+          raw: 'hi I ordered a package on tuesday and um it still says delayed at the hub',
+          aud: 'Hi, I ordered a package on Tuesday, and, um, [noise] it still says “delayed” at the hub.',
+          fix: 'Corrected speaker label (Speaker 1 → Speaker 2) · Pulled timestamp −0.9 s · Added [noise] tag & retained disfluency',
+          fixBn: 'ভুল স্পিকার লেবেল সংশোধন (Speaker 1 → Speaker 2) · টাইমস্ট্যাম্প −০.৯ সেকেন্ড সমন্বয় · [noise] ট্যাগ যোগ' },
+        { tsR: '[00:00:16.5]', tsA: '[00:00:16.2]', spkR: 'Speaker 2', spkA: 'Speaker 1 (Agent)',
+          raw: 'sure sorry about that rain slowed things down can you confirm the last four digits',
+          aud: 'Sure, sorry about that—[laughter] the rain really slowed things down. [pause] Could you confirm the last four digits?',
+          fix: 'Reassigned turn back to Agent · Tagged [laughter] and [pause] · Restored omitted word (“really”)',
+          fixBn: 'স্পিকার-টার্ন পুনরায় এজেন্টে পরিবর্তন · [laughter] ও [pause] ট্যাগ যোগ · বাদ পড়া শব্দ পুনরুদ্ধার' },
+        { tsR: '[00:00:26.0]', tsA: '[00:00:25.8]', spkR: 'Speaker 2', spkA: 'Speaker 2 (Customer)',
+          raw: 'yeah it is 4821 wait no my brother got it yesterday never mind haha',
+          aud: 'Yeah, it is [REDACTED_ID]. [pause] Wait—no, my brother actually got it yesterday. [laughter] Never mind!',
+          fix: 'Redacted numeric digits per PII rule · Standardized “haha” → [laughter] · Captured self-correction dash',
+          fixBn: 'PII নিয়ম অনুযায়ী ডিজিট রিডাকশন · “haha”-র বদলে [laughter] ট্যাগ · আত্ম-সংশোধন ড্যাশ সংযোজন' }
+      ];
+      var CHECKS_EN = [
+        'Speaker-turn labels corrected against voiceprint overlap cues',
+        'Timestamps aligned within ±0.2 s of actual speech onset',
+        'Standardized non-speech tags applied: [pause], [laughter], [noise]',
+        'Personal names and numeric IDs redacted per PII compliance rules'
+      ];
+      var CHECKS_BN = [
+        'কণ্ঠস্বরের ওভারল্যাপ মিলিয়ে স্পিকার-টার্ন লেবেল সংশোধন করা হয়েছে',
+        'বক্তব্য শুরুর ±০.২ সেকেন্ডের মধ্যে টাইমস্ট্যাম্প অ্যালাইন করা হয়েছে',
+        'নির্ধারিত নন-স্পিচ ট্যাগ ব্যবহৃত হয়েছে: [pause], [laughter], [noise]',
+        'PII নিয়ম অনুযায়ী ব্যক্তির নাম ও সংখ্যাত্মক আইডি রিডাক্ট করা হয়েছে'
+      ];
+      function formatTags(s) {
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/\[(pause|laughter|noise)\]/g, '<span class="tx-tag">[$1]</span>')
+          .replace(/\[(REDACTED_[A-Z]+)\]/g, '<span class="tx-pii">[$1]</span>');
+      }
+      function renderTxQa() {
+        var rawList = document.getElementById('tx-raw-list');
+        var audList = document.getElementById('tx-aud-list');
+        var checksEl = document.getElementById('tx-checks');
+        if (!rawList || !audList || !checksEl) return;
+        var isBn = currentLang === 'bn';
+        var titleEl = document.getElementById('tx-title');
+        var ctxEl = document.getElementById('tx-ctx');
+        var durEl = document.getElementById('tx-dur');
+        var noteEl = document.getElementById('tx-note');
+        if (titleEl) titleEl.textContent = isBn ? 'কাস্টমার সাপোর্ট কলব্যাক — স্পিকার-টার্ন, ট্যাগ ও PII QA' : 'Customer Support Callback — Speaker Turns, Tags & PII QA';
+        if (ctxEl) ctxEl.textContent = isBn ? 'ব্যক্তিগত তথ্যমুক্ত কাল্পনিক অডিও নমুনা (৪২ সেকেন্ড) — কাঁচা ASR খসড়া বনাম গাইডলাইন অনুযায়ী অডিটকৃত ট্রান্সক্রিপ্ট।' : 'De-identified illustrative audio snippet (42 sec) demonstrating raw ASR draft vs. guideline-audited transcript.';
+        if (durEl) durEl.textContent = isBn ? '০০:৪২ · ২ জন স্পিকার' : '00:42 · 2 Speakers';
+        if (noteEl) noteEl.textContent = isBn ? 'বাস্তব অডিট গাইডলাইন (স্পিকার ডায়ারাইজেশন, টাইমস্ট্যাম্প, ডিসফ্লুয়েন্সি, নন-স্পিচ ট্যাগ ও PII রিডাকশন) অনুসারে তৈরি কাল্পনিক ও তথ্যমুক্ত নমুনা—কোনো গোপন ক্লায়েন্ট অডিও নয়।' : 'Illustrative de-identified transcript modeled on real guideline checks (speaker diarization, timestamps, disfluencies, non-speech tags, and PII redaction)—zero confidential client audio.';
+        rawList.innerHTML = TURNS.map(function(t) {
+          return '<div class="tx-turn"><div class="tx-meta"><span class="tx-ts mono">' + t.tsR + '</span><span class="tx-spk">' + t.spkR + '</span></div><p class="tx-txt">' + t.raw + '</p></div>';
+        }).join('');
+        var fixLbl = isBn ? 'সংশোধিত বিষয়সমূহ:' : 'QA Fixes Applied:';
+        audList.innerHTML = TURNS.map(function(t) {
+          return '<div class="tx-turn"><div class="tx-meta"><span class="tx-ts mono">' + t.tsA + '</span><span class="tx-spk">' + t.spkA + '</span></div><p class="tx-txt">' + formatTags(t.aud) + '</p><p class="tx-fix"><strong>' + fixLbl + '</strong> ' + (isBn ? t.fixBn : t.fix) + '</p></div>';
+        }).join('');
+        checksEl.innerHTML = (isBn ? CHECKS_BN : CHECKS_EN).map(function(c){ return '<li>' + c + '</li>'; }).join('');
+        var cols = document.getElementById('tx-cols');
+        var rawCol = document.getElementById('tx-col-raw');
+        var audCol = document.getElementById('tx-col-aud');
+        if (cols && rawCol && audCol) {
+          cols.classList.toggle('single', txMode !== 'split');
+          rawCol.hidden = txMode === 'audited';
+          audCol.hidden = txMode === 'raw';
+        }
+      }
+      document.querySelectorAll('.tx-tab').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          txMode = btn.getAttribute('data-mode');
+          document.querySelectorAll('.tx-tab').forEach(function(b){ b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+          renderTxQa();
+        });
+      });
+      window.__renderTxQa = renderTxQa;
+      renderTxQa();
+
+      var dlBtn = document.getElementById('download-resume-btn');
+      if (dlBtn) {
+        dlBtn.addEventListener('click', function(ev) {
+          ev.preventDefault();
+          var href = dlBtn.getAttribute('href') || './Md_Mozaharul_Islam_Resume.pdf';
+          var filename = dlBtn.getAttribute('download') || 'Md_Mozaharul_Islam_Resume.pdf';
+          fetch(href, { cache: 'no-store' })
+            .then(function(r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.arrayBuffer();
+            })
+            .then(function(buf) {
+              var hdr = new TextDecoder('latin1').decode(new Uint8Array(buf.slice(0, 5)));
+              if (hdr !== '%PDF-') throw new Error('Invalid PDF header');
+              var blob = new Blob([buf], { type: 'application/pdf' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+            })
+            .catch(function() {
+              var a = document.createElement('a');
+              a.href = href;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            });
+        });
+      }
+
+      function syncGuideCoverAlt() {
+        var bn = (document.documentElement.getAttribute('lang') || 'en') === 'bn';
+        document.querySelectorAll('.guide-cover[data-alt-en]').forEach(function(img) {
+          img.setAttribute('alt', bn ? img.getAttribute('data-alt-bn') : img.getAttribute('data-alt-en'));
+        });
+      }
+      syncGuideCoverAlt();
+      new MutationObserver(syncGuideCoverAlt).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     })();
 
   </script>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { Printer, X } from 'lucide-react';
-import { PORTFOLIO_PROFILE, type Locale } from '../data/portfolioData';
+import { Download, Printer, X } from 'lucide-react';
+import { PORTFOLIO_PROFILE, UI_COPY, type Locale } from '../data/portfolioData';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -8,7 +8,9 @@ interface ResumeModalProps {
   lang?: Locale;
 }
 
-export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) {
+  const copy = UI_COPY[lang];
+  const resumePdfHref = `${import.meta.env.BASE_URL}${PORTFOLIO_PROFILE.resumePdfUrl.replace(/^\.\//, '')}`;
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -45,6 +47,14 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             Resume — {PORTFOLIO_PROFILE.name}
           </h2>
           <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={resumePdfHref}
+              download={PORTFOLIO_PROFILE.resumePdfFilename}
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-md bg-[#1d4ed8] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1e40af]"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{copy.downloadResume}</span>
+            </a>
             <button
               type="button"
               onClick={() => window.print()}

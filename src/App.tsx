@@ -5,6 +5,7 @@ import { ExpertiseAndProcess } from './components/ExpertiseAndProcess';
 import { CaseBriefsSection } from './components/CaseBriefsSection';
 import { VolumeAndWorkflowSection } from './components/VolumeAndWorkflowSection';
 import { RlhfShowcaseSection } from './components/RlhfShowcaseSection';
+import { TranscriptionQaSection } from './components/TranscriptionQaSection';
 import { RetouchingShowcaseSection } from './components/RetouchingShowcaseSection';
 import { ImageAnnotationShowcaseSection } from './components/ImageAnnotationShowcaseSection';
 import { ExperienceAndCredentials } from './components/ExperienceAndCredentials';
@@ -69,6 +70,7 @@ export default function App() {
         <CaseBriefsSection lang={lang} />
         <VolumeAndWorkflowSection lang={lang} />
         <RlhfShowcaseSection lang={lang} />
+        <TranscriptionQaSection lang={lang} />
         <RetouchingShowcaseSection lang={lang} />
         <ImageAnnotationShowcaseSection lang={lang} />
         <ExperienceAndCredentials lang={lang} />

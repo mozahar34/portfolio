@@ -9,6 +9,7 @@ const SECTION_IDS = [
   'about',
   'skills',
   'evaluation',
+  'guides',
   'experience',
   'certifications',
 ] as const;
@@ -50,6 +51,7 @@ export function Navbar({ lang }: NavbarProps) {
     { id: 'about', label: copy.navAbout },
     { id: 'skills', label: copy.navSkills },
     { id: 'evaluation', label: copy.navSample },
+    { id: 'guides', label: copy.navGuides },
     { id: 'experience', label: copy.navExperience },
     { id: 'certifications', label: copy.navCertifications },
   ];

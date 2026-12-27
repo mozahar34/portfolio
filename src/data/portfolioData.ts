@@ -67,6 +67,51 @@ export interface WebProjectItem {
   tagsBn: string[];
 }
 
+export interface PublishedGuideItem {
+  id: string;
+  title: string;
+  titleBn: string;
+  category: string;
+  categoryBn: string;
+  summary: string;
+  summaryBn: string;
+  url: string;
+  penName: string;
+  primaryAuthor: string;
+  coverSrc: string;
+  coverAlt: string;
+  coverAltBn: string;
+}
+
+export interface TranscriptionTurn {
+  id: string;
+  timestampRaw: string;
+  timestampAudited: string;
+  speakerRaw: string;
+  speakerAudited: string;
+  textRaw: string;
+  textAudited: string;
+  qaIssues: string[];
+  qaIssuesBn: string[];
+  hasFix: boolean;
+}
+
+export interface AudioTranscriptionQaSample {
+  id: string;
+  title: string;
+  titleBn: string;
+  context: string;
+  contextBn: string;
+  durationLabel: string;
+  durationLabelBn: string;
+  isIllustrative: true;
+  turns: TranscriptionTurn[];
+  auditChecklist: string[];
+  auditChecklistBn: string[];
+  summaryNote: string;
+  summaryNoteBn: string;
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -310,6 +355,8 @@ export const PORTFOLIO_PROFILE = {
     'OneForma',
     'Scale AI',
     'RWS TrainAI',
+    'Appen Experts',
+    'TELUS Digital',
     'Mindrift',
     'AfterQuery',
     'Microsoft Excel',
@@ -680,6 +727,189 @@ export const WEB_PROJECTS: WebProjectItem[] = [
   },
 ];
 
+export const PUBLISHED_GUIDES: PublishedGuideItem[] = [
+  {
+    id: 'no-code-ai-trainer-playbook',
+    title:
+      'The No-Code AI Trainer’s Playbook: How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career',
+    titleBn:
+      'The No-Code AI Trainer’s Playbook: রিমোট AI মূল্যায়নের কাজ পাওয়া, প্ল্যাটফর্ম অ্যাসেসমেন্টে উত্তীর্ণ হওয়া এবং নমনীয় ফ্রিল্যান্স ক্যারিয়ার গড়ার গাইড',
+    category: 'AI Evaluation & Career Guide',
+    categoryBn: 'AI মূল্যায়ন ও ক্যারিয়ার গাইড',
+    summary:
+      'Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.',
+    summaryBn:
+      'রিমোট AI ট্রেনিং প্ল্যাটফর্ম, অ্যাসেসমেন্ট প্রস্তুতি, রুব্রিক-ভিত্তিক মূল্যায়ন কৌশল এবং টেকসই ফ্রিল্যান্স কাজের ব্যবহারিক নির্দেশিকা।',
+    url: 'https://a.co/d/03T7Ws9y',
+    penName: 'Xdrian T. Vale',
+    primaryAuthor: 'Md Mozaharul Islam',
+    coverSrc: './books/no-code-ai-trainer.jpg',
+    coverAlt:
+      'Book cover for The No-Code AI Trainer’s Playbook by Xdrian T. Vale',
+    coverAltBn:
+      'Xdrian T. Vale রচিত The No-Code AI Trainer’s Playbook বইয়ের প্রচ্ছদ',
+  },
+  {
+    id: 'first-freelance-client-30-days',
+    title:
+      'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates and Worksheets)',
+    titleBn:
+      'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: ক্লায়েন্ট খোঁজা, প্রপোজাল লেখা ও পেমেন্ট পাওয়ার ধাপে ধাপে গাইড (টেমপ্লেট ও ওয়ার্কশিটসহ)',
+    category: 'Freelancing Playbook · Templates',
+    categoryBn: 'ফ্রিল্যান্সিং গাইড · টেমপ্লেটসহ',
+    summary:
+      'Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.',
+    summaryBn:
+      'প্রথম ফ্রিল্যান্স ক্লায়েন্ট পাওয়া, প্রপোজাল তৈরি ও পেমেন্ট ব্যবস্থাপনার জন্য টেমপ্লেট ও ওয়ার্কশিটসহ ৩০ দিনের বাস্তবসম্মত নির্দেশিকা।',
+    url: 'https://a.co/d/04ubUTlP',
+    penName: 'Xdrian T. Vale',
+    primaryAuthor: 'Md Mozaharul Islam',
+    coverSrc: './books/first-freelance-client.jpg',
+    coverAlt:
+      'Book cover for YOUR FIRST FREELANCE CLIENT IN 30 DAYS by Xdrian T. Vale',
+    coverAltBn:
+      'Xdrian T. Vale রচিত YOUR FIRST FREELANCE CLIENT IN 30 DAYS বইয়ের প্রচ্ছদ',
+  },
+  {
+    id: 'ai-made-simple',
+    title:
+      "AI Made Simple: A Beginner's Guide to Understanding and Using Artificial Intelligence in Everyday Life",
+    titleBn:
+      'AI Made Simple: দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা বোঝা ও ব্যবহারের সহজ প্রাথমিক গাইড',
+    category: 'Beginner AI Primer',
+    categoryBn: 'প্রাথমিক AI নির্দেশিকা',
+    summary:
+      'Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.',
+    summaryBn:
+      'সহজ ভাষায় আধুনিক AI টুলসের কার্যপদ্ধতি এবং দৈনন্দিন জীবনে দায়িত্বশীল ও কার্যকর ব্যবহারের পরিচিতিমূলক বই।',
+    url: 'https://a.co/d/0eFtPWbT',
+    penName: 'Xdrian T. Vale',
+    primaryAuthor: 'Md Mozaharul Islam',
+    coverSrc: './books/ai-made-simple.jpg',
+    coverAlt: 'Book cover for AI Made Simple by Xdrian T. Vale',
+    coverAltBn: 'Xdrian T. Vale রচিত AI Made Simple বইয়ের প্রচ্ছদ',
+  },
+];
+
+export const AUDIO_TRANSCRIPTION_QA_SAMPLE: AudioTranscriptionQaSample = {
+  id: 'audio-tx-sample-01',
+  title: 'Customer Support Callback — Speaker Turns, Tags & PII QA',
+  titleBn: 'কাস্টমার সাপোর্ট কলব্যাক — স্পিকার-টার্ন, ট্যাগ ও PII QA',
+  context:
+    'De-identified illustrative audio snippet (42 sec) demonstrating raw ASR draft vs. guideline-audited transcript.',
+  contextBn:
+    'ব্যক্তিগত তথ্যমুক্ত কাল্পনিক অডিও নমুনা (৪২ সেকেন্ড) — কাঁচা ASR খসড়া বনাম গাইডলাইন অনুযায়ী অডিটকৃত ট্রান্সক্রিপ্ট।',
+  durationLabel: '00:42 · 2 Speakers',
+  durationLabelBn: '০০:৪২ · ২ জন স্পিকার',
+  isIllustrative: true,
+  turns: [
+    {
+      id: 't1',
+      timestampRaw: '[00:00:00.0]',
+      timestampAudited: '[00:00:00.4]',
+      speakerRaw: 'Speaker 1',
+      speakerAudited: 'Speaker 1 (Agent)',
+      textRaw:
+        'Hello thanks for calling support my name is Tariq how can I help you today',
+      textAudited:
+        'Hello, thanks for calling support. [pause] My name is [REDACTED_NAME]—how can I help you today?',
+      qaIssues: [
+        'Shifted start timestamp +0.4 s to speech onset',
+        'Inserted [pause] marker and redacted agent PII',
+        'Fixed sentence boundaries & punctuation',
+      ],
+      qaIssuesBn: [
+        'বক্তব্য শুরুর সঠিক সময়ের সাথে টাইমস্ট্যাম্প +০.৪ সেকেন্ড সমন্বয়',
+        '[pause] ট্যাগ যোগ ও এজেন্টের নাম PII রিডাক্ট',
+        'বাক্যের বিরামচিহ্ন ও ফরম্যাটিং সংশোধন',
+      ],
+      hasFix: true,
+    },
+    {
+      id: 't2',
+      timestampRaw: '[00:00:07.8]',
+      timestampAudited: '[00:00:06.9]',
+      speakerRaw: 'Speaker 1',
+      speakerAudited: 'Speaker 2 (Customer)',
+      textRaw:
+        'hi I ordered a package on tuesday and um it still says delayed at the hub',
+      textAudited:
+        'Hi, I ordered a package on Tuesday, and, um, [noise] it still says “delayed” at the hub.',
+      qaIssues: [
+        'Corrected misattributed speaker label (Speaker 1 → Speaker 2)',
+        'Pulled timestamp back −0.9 s to remove overlap drift',
+        'Added [noise] tag for background traffic horn & retained disfluency',
+      ],
+      qaIssuesBn: [
+        'ভুল স্পিকার লেবেল সংশোধন (Speaker 1 → Speaker 2)',
+        'ওভারল্যাপ ত্রুটি দূর করতে টাইমস্ট্যাম্প −০.৯ সেকেন্ড সমন্বয়',
+        'ব্যাকগ্রাউন্ড শব্দের জন্য [noise] ট্যাগ ও স্বাভাবিক বিরতি সংরক্ষণ',
+      ],
+      hasFix: true,
+    },
+    {
+      id: 't3',
+      timestampRaw: '[00:00:16.5]',
+      timestampAudited: '[00:00:16.2]',
+      speakerRaw: 'Speaker 2',
+      speakerAudited: 'Speaker 1 (Agent)',
+      textRaw:
+        'sure sorry about that rain slowed things down can you confirm the last four digits',
+      textAudited:
+        'Sure, sorry about that—[laughter] the rain really slowed things down. [pause] Could you confirm the last four digits?',
+      qaIssues: [
+        'Reassigned speaker turn back to Agent',
+        'Tagged brief apologetic [laughter] and short [pause]',
+        'Restored omitted word (“really”) & modal phrasing (“Could you”)',
+      ],
+      qaIssuesBn: [
+        'স্পিকার-টার্ন পুনরায় এজেন্টে পরিবর্তন',
+        'হালকা হাসির জন্য [laughter] ও সংক্ষিপ্ত বিরতির জন্য [pause] ট্যাগ যোগ',
+        'বাদ পড়া শব্দ (“really”) ও মূল বক্তব্যের নির্ভুল শব্দচয়ন পুনরুদ্ধার',
+      ],
+      hasFix: true,
+    },
+    {
+      id: 't4',
+      timestampRaw: '[00:00:26.0]',
+      timestampAudited: '[00:00:25.8]',
+      speakerRaw: 'Speaker 2',
+      speakerAudited: 'Speaker 2 (Customer)',
+      textRaw:
+        'yeah it is 4821 wait no my brother got it yesterday never mind haha',
+      textAudited:
+        'Yeah, it is [REDACTED_ID]. [pause] Wait—no, my brother actually got it yesterday. [laughter] Never mind!',
+      qaIssues: [
+        'Redacted numeric order/account digits per PII guideline',
+        'Replaced informal “haha” with standardized [laughter] tag',
+        'Captured exact self-correction em-dash and “actually”',
+      ],
+      qaIssuesBn: [
+        'PII নীতিমালা অনুযায়ী সংখ্যাত্মক আইডি/ডিজিট রিডাকশন',
+        '“haha”-র বদলে নির্ধারিত [laughter] ট্যাগ ব্যবহার',
+        'মূল অডিও অনুযায়ী আত্ম-সংশোধন ড্যাশ ও “actually” যুক্ত করা',
+      ],
+      hasFix: true,
+    },
+  ],
+  auditChecklist: [
+    'Speaker-turn labels corrected against voiceprint overlap cues',
+    'Timestamps aligned within ±0.2 s of actual speech onset',
+    'Standardized non-speech tags applied: [pause], [laughter], [noise]',
+    'Personal names and numeric IDs redacted per PII compliance rules',
+  ],
+  auditChecklistBn: [
+    'কণ্ঠস্বরের ওভারল্যাপ মিলিয়ে স্পিকার-টার্ন লেবেল সংশোধন করা হয়েছে',
+    'বক্তব্য শুরুর ±০.২ সেকেন্ডের মধ্যে টাইমস্ট্যাম্প অ্যালাইন করা হয়েছে',
+    'নির্ধারিত নন-স্পিচ ট্যাগ ব্যবহৃত হয়েছে: [pause], [laughter], [noise]',
+    'PII নিয়ম অনুযায়ী ব্যক্তির নাম ও সংখ্যাত্মক আইডি রিডাক্ট করা হয়েছে',
+  ],
+  summaryNote:
+    'Illustrative de-identified transcript modeled on real guideline checks (speaker diarization, timestamps, disfluencies, non-speech tags, and PII redaction)—zero confidential client audio.',
+  summaryNoteBn:
+    'বাস্তব অডিট গাইডলাইন (স্পিকার ডায়ারাইজেশন, টাইমস্ট্যাম্প, ডিসফ্লুয়েন্সি, নন-স্পিচ ট্যাগ ও PII রিডাকশন) অনুসারে তৈরি কাল্পনিক ও তথ্যমুক্ত নমুনা—কোনো গোপন ক্লায়েন্ট অডিও নয়।',
+};
+
 export const RLHF_SAMPLES: RlhfSample[] = [
   {
     id: 'bengali-localization',
@@ -1007,9 +1237,9 @@ export const RECRUITER_FAQS: RecruiterFaqItem[] = [
     question: 'Which AI platforms and productivity tools are you already familiar with?',
     questionBn: 'কোন কোন AI প্ল্যাটফর্ম ও টুলসে আপনার অভিজ্ঞতা রয়েছে?',
     answer:
-      'Platforms include Outlier, OneForma, Scale AI, RWS TrainAI, Mindrift, and AfterQuery, alongside Microsoft Excel, Word, Google Sheets, Google Docs, SQL, and Canva.',
+      'Platforms include Outlier, OneForma, Scale AI, RWS TrainAI, Appen Experts, TELUS Digital, Mindrift, and AfterQuery, alongside Microsoft Excel, Word, Google Sheets, Google Docs, SQL, and Canva.',
     answerBn:
-      'প্ল্যাটফর্মের মধ্যে রয়েছে Outlier, OneForma, Scale AI, RWS TrainAI, Mindrift ও AfterQuery; এবং টুলসের মধ্যে Microsoft Excel, Word, Google Sheets, Google Docs, SQL ও Canva।',
+      'প্ল্যাটফর্মের মধ্যে রয়েছে Outlier, OneForma, Scale AI, RWS TrainAI, Appen Experts, TELUS Digital, Mindrift ও AfterQuery; এবং টুলসের মধ্যে Microsoft Excel, Word, Google Sheets, Google Docs, SQL ও Canva।',
   },
 ];
 
@@ -1608,11 +1838,13 @@ export const UI_COPY = {
     navSample: 'Sample QA',
     navExperience: 'Experience',
     navCertifications: 'Certifications',
+    navGuides: 'Guides',
     navContact: 'Contact',
     availabilityLine: 'Immediately available (40+ hrs/week)',
     leadSummary: PORTFOLIO_PROFILE.leadSummary,
     downloadResume: 'Download Resume (PDF)',
     previewResume: 'Preview Resume',
+    sampleRubricBtn: 'Sample QA Rubric',
     metrics: PORTFOLIO_PROFILE.metrics,
     summaryKicker: 'Professional Summary',
     summaryTitle: 'Precision across language, audio, video, and model evaluation.',
@@ -1653,6 +1885,24 @@ export const UI_COPY = {
     webProjectsLead:
       'Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.',
     visitWebsite: 'Visit Website',
+    guidesKicker: 'Published Guides',
+    guidesTitle: 'Practical guides on AI training, freelancing & everyday AI',
+    guidesLead:
+      'Self-published beginner playbooks written under the pen name Xdrian T. Vale (primary legal author: Md Mozaharul Islam), translating hands-on remote evaluation and freelance lessons into step-by-step templates.',
+    guidesPenNameLabel: 'Pen name:',
+    guidesPrimaryAuthorLabel: 'Legal author:',
+    guidesViewOnAmazon: 'View on Amazon',
+    txQaKicker: 'Audio Transcription QA Showcase',
+    txQaTitle: 'Before-and-after transcript auditing sample',
+    txQaLead:
+      'De-identified illustrative dialogue showing speaker-turn fixes, timestamp realignment, non-speech tags ([pause], [laughter], [noise]), punctuation polish, and PII redaction.',
+    txQaModeRaw: 'Raw Draft',
+    txQaModeAudited: 'Audited Final',
+    txQaModeSplit: 'Side-by-Side',
+    txQaRawBadge: 'Raw ASR Draft · 11 Issues',
+    txQaAuditedBadge: 'QA Audited · Verified',
+    txQaFixesLabel: 'QA Fixes Applied',
+    txQaChecklistTitle: 'Key Audit Standards Checked',
     additionalPrefix: 'Additional:',
     eduKicker: 'Education',
     eduTitle: 'Academic background',
@@ -1749,12 +1999,14 @@ export const UI_COPY = {
     navSample: 'মূল্যায়ন নমুনা',
     navExperience: 'অভিজ্ঞতা',
     navCertifications: 'সার্টিফিকেট',
+    navGuides: 'গাইড',
     navContact: 'যোগাযোগ',
     availabilityLine: 'তাৎক্ষণিক যোগদানের জন্য প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)',
     leadSummary:
       'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট। ১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল কাজ এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA পর্যালোচনা সম্পন্ন করেছি।',
     downloadResume: 'রেজুমে ডাউনলোড (PDF)',
     previewResume: 'রেজুমে প্রিভিউ',
+    sampleRubricBtn: 'নমুনা QA রুব্রিক',
     metrics: [
       { value: '5 Years', label: 'প্রজেক্ট-ভিত্তিক অভিজ্ঞতা (২০২২–২০২৬)' },
       { value: '2,500', label: 'বাংলা SMS QA · ৯৫% অ্যাকুরেসি' },
@@ -1804,6 +2056,24 @@ export const UI_COPY = {
     webProjectsLead:
       'শিশুদের উপযোগী গল্প, মৌলিক শিল্পকর্ম ও সহজ অডিও অভিজ্ঞতার জন্য তৈরি স্বাধীন ওয়েব প্রজেক্ট।',
     visitWebsite: 'ওয়েবসাইট দেখুন',
+    guidesKicker: 'প্রকাশিত গাইডসমূহ',
+    guidesTitle: 'AI ট্রেনিং, ফ্রিল্যান্সিং ও দৈনন্দিন AI নিয়ে ব্যবহারিক গাইড',
+    guidesLead:
+      'কলমি নাম Xdrian T. Vale হিসেবে প্রকাশিত (মূল লেখক: Md Mozaharul Islam) ব্যবহারিক নির্দেশিকা, যেখানে রিমোট AI মূল্যায়ন ও ফ্রিল্যান্সিংয়ের ধাপে ধাপে টেমপ্লেট ও অভিজ্ঞতা সংকলিত হয়েছে।',
+    guidesPenNameLabel: 'কলমি নাম:',
+    guidesPrimaryAuthorLabel: 'মূল লেখক:',
+    guidesViewOnAmazon: 'Amazon-এ দেখুন',
+    txQaKicker: 'অডিও ট্রান্সক্রিপশন QA প্রদর্শনী',
+    txQaTitle: 'ট্রান্সক্রিপ্ট অডিটের আগে ও পরের তুলনামূলক নমুনা',
+    txQaLead:
+      'ব্যক্তিগত তথ্যমুক্ত কাল্পনিক সংলাপের মাধ্যমে দেখানো হয়েছে কীভাবে স্পিকার-টার্ন সংশোধন, টাইমস্ট্যাম্প সমন্বয়, নন-স্পিচ ট্যাগ ([pause], [laughter], [noise]), বিরামচিহ্ন ও PII রিডাকশন সম্পন্ন করা হয়।',
+    txQaModeRaw: 'কাঁচা খসড়া',
+    txQaModeAudited: 'অডিটকৃত চূড়ান্ত',
+    txQaModeSplit: 'পাশাপাশি তুলনা',
+    txQaRawBadge: 'কাঁচা ASR খসড়া · ১১টি ত্রুটি',
+    txQaAuditedBadge: 'QA অডিটকৃত · যাচাইকৃত',
+    txQaFixesLabel: 'সংশোধিত বিষয়সমূহ',
+    txQaChecklistTitle: 'যাচাইকৃত মূল অডিট মানদণ্ড',
     additionalPrefix: 'অতিরিক্ত:',
     eduKicker: 'শিক্ষাগত যোগ্যতা',
     eduTitle: 'একাডেমিক পটভূমি',
@@ -2005,6 +2275,106 @@ Key Metrics: 5 years (2022–2026) · 2,500 Bengali SMS QA (95% accuracy) · 2,4
 Education: B.Sc. in CSE, BRAC University (2016–2020)
 Email: ${PORTFOLIO_PROFILE.contact.email} | WhatsApp: ${PORTFOLIO_PROFILE.contact.whatsappDisplay}
 Portfolio: ${PORTFOLIO_PROFILE.contact.portfolioUrl}`;
+}
+
+export function buildSampleQaRubricText(lang: Locale = 'en'): string {
+  if (lang === 'bn') {
+    return `====================================================================
+নমুনা AI ডেটা ও RLHF মূল্যায়ন QA রুব্রিক — Md Mozaharul Islam
+====================================================================
+সংস্করণ: পোর্টফোলিও নমুনা (কোনো গোপন ক্লায়েন্ট তথ্য নেই)
+যোগাযোগ: ${PORTFOLIO_PROFILE.contact.email} | ${PORTFOLIO_PROFILE.contact.portfolioUrl}
+
+১. RLHF ও LLM উত্তর মূল্যায়ন (স্কেল: ১–৫)
+--------------------------------------------------------------------
+- নির্দেশনা পালন (Instruction Adherence):
+  5 = সব শর্ত, ফরম্যাট ও নেগেটিভ সীমা পুরোপুরি পালিত
+  3 = মূল কাজ সম্পন্ন হলেও ছোট ফরম্যাট বা দৈর্ঘ্যের ত্রুটি আছে
+  1 = গুরুত্বপূর্ণ নির্দেশনা লঙ্ঘন বা অপ্রাসঙ্গিক উত্তর
+- তথ্যসত্যতা (Factuality):
+  5 = প্রতিটি তথ্য যাচাইকৃত ও নির্ভুল
+  3 = সামান্য অস্পষ্টতা, তবে গুরুতর ভুল নেই
+  1 = স্পষ্ট তথ্যগত ভুল বা বানানো তথ্য (hallucination)
+- স্পষ্টতা ও পূর্ণতা (Clarity & Completeness):
+  5 = সংক্ষিপ্ত, গুছানো ও সম্পূর্ণ উত্তর
+  1 = অস্পষ্ট, অসম্পূর্ণ বা অপ্রয়োজনীয় পুনরাবৃত্তি
+
+২. অডিও ট্রান্সক্রিপশন QA চেকলিস্ট
+--------------------------------------------------------------------
+[ ] স্পিকার-টার্ন লেবেল কণ্ঠস্বরের সাথে সঠিকভাবে মেলানো আছে
+[ ] টাইমস্ট্যাম্প বক্তব্য শুরুর ±০.২ সেকেন্ডের মধ্যে অ্যালাইন করা আছে
+[ ] নন-স্পিচ ট্যাগ যথাযথ: [pause], [laughter], [noise]
+[ ] ডিসফ্লুয়েন্সি, বিরামচিহ্ন ও বানান গাইডলাইন অনুযায়ী ঠিক আছে
+[ ] নাম, ফোন নম্বর বা সংখ্যাত্মক আইডি [REDACTED] হিসেবে গোপন রাখা হয়েছে
+
+৩. বাংলা লোকালাইজেশন QA (বাংলাদেশ ও ভারত)
+--------------------------------------------------------------------
+[ ] লক্ষ্য আঞ্চলিক রূপ (BD বা IN বাংলা) স্বাভাবিক ও প্রাঞ্জল
+[ ] আক্ষরিক অনুবাদ নয়; অর্থ ও সাংস্কৃতিক প্রাসঙ্গিকতা অক্ষুণ্ণ
+[ ] পরিভাষা, ব্যাকরণ ও সৌজন্যতা (টোন) নির্ভুল
+
+৪. ইমেজ অ্যানোটেশন ও ভিজ্যুয়াল QA
+--------------------------------------------------------------------
+[ ] বাউন্ডিং বক্স কিনারার সাথে ≤ ২ পিক্সেল ব্যবধানে আঁকা
+[ ] ছায়া, অতিরিক্ত ব্যাকগ্রাউন্ড ও ভুল মার্জিন বাদ দেওয়া হয়েছে
+[ ] অক্লুশন ও ট্রাঙ্কেশন ফ্ল্যাগ সঠিকভাবে চিহ্নিত
+[ ] রিটাচিং/কম্পোজিটিংয়ে কোনো হ্যালো, সিম বা রঙের বিকৃতি নেই
+
+৫. AI সেফটি ও PII কমপ্লায়েন্স
+--------------------------------------------------------------------
+[ ] হার্মফুল কনটেন্ট নীতিমালা যাচাই (OneForma: ১০০% স্কোর)
+[ ] কোনো ব্যক্তিগত তথ্য বা গোপন ডেটা ফাঁস নেই
+[ ] প্রতিটি স্কোরের সাথে প্রমাণ-ভিত্তিক যৌক্তিক ব্যাখ্যা যুক্ত আছে
+====================================================================`;
+  }
+
+  return `====================================================================
+SAMPLE AI DATA & RLHF EVALUATION QA RUBRIC — Md Mozaharul Islam
+====================================================================
+Version: Illustrative Portfolio Rubric (Zero Confidential Client Data)
+Contact: ${PORTFOLIO_PROFILE.contact.email} | ${PORTFOLIO_PROFILE.contact.portfolioUrl}
+
+1. RLHF & LLM RESPONSE EVALUATION (Scale: 1–5)
+--------------------------------------------------------------------
+- Instruction Adherence:
+  5 = All explicit instructions, formatting, and negative constraints met
+  3 = Core intent met with minor length or formatting slip
+  1 = Missed critical constraint or off-topic output
+- Factuality & Grounding:
+  5 = Every factual claim verified with zero unsupported statements
+  3 = Mostly accurate with minor ambiguity or missing qualifier
+  1 = Clear factual error or hallucinated detail
+- Clarity, Relevance & Completeness:
+  5 = Concise, well-structured, and completely addresses the prompt
+  1 = Unclear, incomplete, or padded with irrelevant filler
+
+2. AUDIO TRANSCRIPTION QA CHECKLIST
+--------------------------------------------------------------------
+[ ] Speaker-turn labels verified across overlaps and rapid hand-offs
+[ ] Timestamps aligned within +/- 0.2 s of actual speech onset
+[ ] Non-speech tags standardized: [pause], [laughter], [noise]
+[ ] Disfluencies, punctuation, and capitalization follow guidelines
+[ ] PII (names, phones, account IDs) properly replaced with [REDACTED]
+
+3. BENGALI LOCALIZATION QA (BD & IN Variants)
+--------------------------------------------------------------------
+[ ] Phrasing sounds native to target variant (Bangladeshi vs. Indian)
+[ ] Preserves meaning, cultural nuance, and courtesy register
+[ ] Free of literal translationese, grammar, or terminology errors
+
+4. IMAGE ANNOTATION & VISUAL QA
+--------------------------------------------------------------------
+[ ] Tight 2D bounding boxes within <= 2 px tolerance (shadows excluded)
+[ ] Taxonomy classes and nested parent-child attributes verified
+[ ] Occlusion and truncation flags marked accurately at frame borders
+[ ] Retouching/compositing free of halos, seams, or lighting mismatch
+
+5. AI SAFETY, PRIVACY & RATIONALE SIGN-OFF
+--------------------------------------------------------------------
+[ ] Harmful-content conformity verified (OneForma: 100% score)
+[ ] Confidentiality and PII-redaction compliance confirmed
+[ ] Concise, evidence-based rationale cites exact spans or timestamps
+====================================================================`;
 }
 
 export function validateContactForm(

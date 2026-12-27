@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Download,
   Eye,
+  FileText,
   Linkedin,
   Mail,
   MessageCircle,
@@ -11,6 +12,7 @@ import {
 import {
   PORTFOLIO_PROFILE,
   UI_COPY,
+  buildSampleQaRubricText,
   type Locale,
 } from '../data/portfolioData';
 import type { ThemeMode } from '../App';
@@ -35,10 +37,64 @@ export function HeroSection({
     'primary'
   );
 
-  const imgSrc =
+  const rawImgSrc =
     imgStage === 'primary'
       ? PORTFOLIO_PROFILE.portraitPrimarySrc
       : PORTFOLIO_PROFILE.portraitFallbackSrc;
+  const imgSrc = `${import.meta.env.BASE_URL}${rawImgSrc.replace(/^\.\//, '')}?v=2`;
+
+  const resumePdfHref = `${import.meta.env.BASE_URL}${PORTFOLIO_PROFILE.resumePdfUrl.replace(/^\.\//, '')}`;
+
+  const handleDownloadResume = async (
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(resumePdfHref, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const buffer = await response.arrayBuffer();
+      const header = new TextDecoder('latin1').decode(
+        new Uint8Array(buffer.slice(0, 5))
+      );
+      if (header !== '%PDF-') {
+        throw new Error('Invalid PDF header');
+      }
+      const blob = new Blob([buffer], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = PORTFOLIO_PROFILE.resumePdfFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } catch {
+      const a = document.createElement('a');
+      a.href = resumePdfHref;
+      a.download = PORTFOLIO_PROFILE.resumePdfFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  };
+
+  const handleDownloadRubric = () => {
+    const content = buildSampleQaRubricText(lang);
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download =
+      lang === 'bn'
+        ? 'Md_Mozaharul_Islam_Sample_QA_Rubric_BN.txt'
+        : 'Md_Mozaharul_Islam_Sample_QA_Rubric.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   return (
     <>
@@ -140,8 +196,9 @@ export function HeroSection({
 
             <div className="mb-8 flex flex-wrap items-center gap-3.5">
               <a
-                href={PORTFOLIO_PROFILE.resumePdfUrl}
+                href={resumePdfHref}
                 download={PORTFOLIO_PROFILE.resumePdfFilename}
+                onClick={handleDownloadResume}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#1d4ed8] px-6 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#1e40af] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -155,6 +212,15 @@ export function HeroSection({
               >
                 <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{copy.previewResume}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadRubric}
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1f3a] transition-colors duration-150 hover:border-[#1d4ed8] hover:text-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:border-slate-700 dark:bg-[#07111f] dark:text-slate-100 dark:hover:border-blue-500 dark:hover:text-blue-400"
+              >
+                <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{copy.sampleRubricBtn}</span>
               </button>
             </div>
 
@@ -222,7 +288,7 @@ export function HeroSection({
                       setImgStage('failed');
                     }
                   }}
-                  className="block aspect-square h-auto w-full rounded-lg bg-slate-50 object-contain dark:bg-slate-900"
+                  className="block aspect-square h-auto w-full rounded-lg bg-slate-50 object-cover object-top dark:bg-slate-900"
                 />
               )}
             </figure>

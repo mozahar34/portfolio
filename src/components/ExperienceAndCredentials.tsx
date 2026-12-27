@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   PORTFOLIO_PROFILE,
+  PUBLISHED_GUIDES,
   REGIONAL_LANGUAGE_MATRIX,
   UI_COPY,
   WEB_PROJECTS,
@@ -19,6 +20,7 @@ import {
   type CertificationItem,
   type ExperienceFilter,
   type Locale,
+  type PublishedGuideItem,
 } from '../data/portfolioData';
 import { ContactForm } from './ContactForm';
 import { FaqSection } from './FaqSection';
@@ -34,6 +36,44 @@ const FILTERS: ExperienceFilter[] = [
   'Remote',
   'Self-Employed',
 ];
+
+function GuideCover({ guide, lang }: { guide: PublishedGuideItem; lang: Locale }) {
+  const [failed, setFailed] = useState(false);
+  const src = `${import.meta.env.BASE_URL}${guide.coverSrc.replace(/^\.\//, '')}`;
+  const alt = lang === 'bn' ? guide.coverAltBn : guide.coverAlt;
+  const title = lang === 'bn' ? guide.titleBn : guide.title;
+
+  return (
+    <a
+      href={guide.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={title}
+      className="group/cover relative mb-5 block overflow-hidden rounded-lg border border-slate-200 bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:border-slate-700 dark:bg-[#07111f]"
+    >
+      {failed ? (
+        <div className="flex aspect-[2/3] w-full flex-col items-center justify-center bg-gradient-to-br from-[#0b1f3a] via-[#132f55] to-[#1d4ed8] p-6 text-center text-white">
+          <BookOpen className="mb-3 h-8 w-8 text-blue-200" aria-hidden="true" />
+          <p className="font-display text-sm font-bold leading-snug text-white">
+            {title}
+          </p>
+          <span className="mt-3 text-xs font-medium text-blue-200">
+            {guide.penName}
+          </span>
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="block aspect-[2/3] w-full object-contain transition-transform duration-300 group-hover/cover:scale-[1.02]"
+        />
+      )}
+    </a>
+  );
+}
 
 export function ExperienceAndCredentials({
   lang,
@@ -173,10 +213,98 @@ export function ExperienceAndCredentials({
         </div>
       </section>
 
+      {/* PUBLISHED GUIDES */}
+      <section
+        id="guides"
+        className="border-b border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
+      >
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
+          <div className="mb-10 lg:max-w-[70ch]">
+            <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
+              {copy.guidesKicker}
+            </p>
+            <h2 className="mb-3 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b1f3a] text-balance dark:text-slate-100 sm:text-[38px]">
+              {copy.guidesTitle}
+            </h2>
+            <p className="prose-justify text-[16.5px] leading-[1.72] text-slate-600 dark:text-slate-300">
+              {copy.guidesLead}
+            </p>
+            <p className="mt-4 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-md border border-slate-200 bg-[#f6f8fb] px-3.5 py-2 text-[13.5px] text-slate-700 dark:border-slate-700 dark:bg-[#0c1a2e] dark:text-slate-200">
+              <span>
+                <strong className="font-semibold text-[#0b1f3a] dark:text-white">
+                  {copy.guidesPenNameLabel}
+                </strong>{' '}
+                Xdrian T. Vale
+              </span>
+              <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
+                ·
+              </span>
+              <span>
+                <strong className="font-semibold text-[#0b1f3a] dark:text-white">
+                  {copy.guidesPrimaryAuthorLabel}
+                </strong>{' '}
+                {PORTFOLIO_PROFILE.name}
+              </span>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {PUBLISHED_GUIDES.map((guide, index) => (
+              <article
+                key={guide.id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#fafbfd] p-7 transition-all duration-200 hover:border-[#1d4ed8]/60 hover:bg-white hover:shadow-[0_18px_42px_-26px_rgba(11,31,58,0.25)] dark:border-slate-700 dark:bg-[#0c1a2e] dark:hover:border-blue-500/70"
+              >
+                <div>
+                  <GuideCover guide={guide} lang={lang} />
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <span className="text-[12px] font-semibold tracking-[0.06em] text-[#1d4ed8] uppercase dark:text-blue-400">
+                      {lang === 'bn' ? guide.categoryBn : guide.category}
+                    </span>
+                    <span className="font-mono text-[12.5px] font-medium text-slate-400 tabular-nums dark:text-slate-500">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-[19px] font-bold leading-snug tracking-tight text-[#0b1f3a] dark:text-slate-100">
+                    <a
+                      href={guide.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-[#1d4ed8] hover:underline hover:underline-offset-4 dark:hover:text-blue-400"
+                    >
+                      {lang === 'bn' ? guide.titleBn : guide.title}
+                    </a>
+                  </h3>
+
+                  <p className="prose-justify mt-3.5 text-[15px] leading-[1.68] text-slate-600 dark:text-slate-300">
+                    {lang === 'bn' ? guide.summaryBn : guide.summary}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+                  <span className="text-[12.5px] font-medium text-slate-500 dark:text-slate-400">
+                    {copy.guidesPenNameLabel} <strong className="font-semibold text-slate-700 dark:text-slate-200">{guide.penName}</strong>
+                  </span>
+                  <a
+                    href={guide.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#0b1f3a] px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1d4ed8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:bg-blue-600 dark:hover:bg-blue-500"
+                  >
+                    <span>{copy.guidesViewOnAmazon}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* EXPERIENCE */}
       <section
         id="experience"
-        className="border-b border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
+        className="border-b border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -260,7 +388,7 @@ export function ExperienceAndCredentials({
       {/* CERTIFICATIONS & ASSESSMENTS — Dedicated Section */}
       <section
         id="certifications"
-        className="border-b border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
+        className="border-b border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
           <div className="mb-12 lg:max-w-[66ch]">
@@ -303,7 +431,7 @@ export function ExperienceAndCredentials({
               return (
                 <article
                   key={`${cert.issuer}-${cert.title}`}
-                  className={`flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors duration-150 hover:border-[#1d4ed8]/50 dark:border-slate-800 dark:bg-[#07111f] dark:hover:border-blue-500/60 sm:p-7 ${
+                  className={`flex flex-col justify-between rounded-lg border border-slate-200 bg-[#fafbfd] p-6 transition-colors duration-150 hover:border-[#1d4ed8]/50 hover:bg-white dark:border-slate-800 dark:bg-[#0c1a2e] dark:hover:border-blue-500/60 sm:p-7 ${
                     isWide ? 'md:col-span-2 md:flex-row md:items-center md:justify-between md:gap-8' : ''
                   }`}
                 >
@@ -387,7 +515,7 @@ export function ExperienceAndCredentials({
       {/* EDUCATION — Dedicated Section */}
       <section
         id="education"
-        className="border-b border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
+        className="border-b border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
           <div className="mb-12 lg:max-w-[66ch]">
@@ -428,7 +556,7 @@ export function ExperienceAndCredentials({
       {/* LANGUAGES & AREA OF INTEREST — Dedicated Section */}
       <section
         id="languages"
-        className="bg-[#f6f8fb] py-20 transition-colors dark:bg-[#0c1a2e] lg:py-24"
+        className="bg-white py-20 transition-colors dark:bg-[#07111f] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
           <div className="mb-12 lg:max-w-[66ch]">
@@ -447,7 +575,7 @@ export function ExperienceAndCredentials({
             {PORTFOLIO_PROFILE.languages.map((langItem) => (
               <article
                 key={langItem.language}
-                className="rounded-lg border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-[#07111f]"
+                className="rounded-lg border border-slate-200 bg-[#fafbfd] p-8 dark:border-slate-800 dark:bg-[#0c1a2e]"
               >
                 <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
                   <h3 className="font-display text-[24px] font-bold tracking-tight text-[#0b1f3a] dark:text-slate-100">
