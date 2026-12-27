@@ -26,7 +26,7 @@ export function RlhfShowcaseSection({ lang }: RlhfShowcaseSectionProps) {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-[66ch]">
+          <div className="lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.sampleKicker}
             </p>

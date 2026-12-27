@@ -80,7 +80,7 @@ export function ExperienceAndCredentials({
         className="border-b border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
-          <div className="mb-10 max-w-[66ch]">
+          <div className="mb-10 lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.webProjectsKicker}
             </p>
@@ -263,7 +263,7 @@ export function ExperienceAndCredentials({
         className="border-b border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
-          <div className="mb-12 max-w-[66ch]">
+          <div className="mb-12 lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.certKicker}
             </p>
@@ -390,7 +390,7 @@ export function ExperienceAndCredentials({
         className="border-b border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
-          <div className="mb-12 max-w-[66ch]">
+          <div className="mb-12 lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.eduKicker}
             </p>
@@ -431,7 +431,7 @@ export function ExperienceAndCredentials({
         className="bg-[#f6f8fb] py-20 transition-colors dark:bg-[#0c1a2e] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
-          <div className="mb-12 max-w-[66ch]">
+          <div className="mb-12 lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.langKicker}
             </p>

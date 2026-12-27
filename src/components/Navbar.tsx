@@ -66,7 +66,7 @@ export function Navbar({ lang }: NavbarProps) {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-7 text-[15px] font-medium text-slate-600 dark:text-slate-300 md:flex"
+          className="hidden items-center gap-7 text-[15px] font-medium text-slate-600 dark:text-slate-300 lg:flex"
         >
           {navItems.map((item) => {
             const isActive = activeId === item.id;

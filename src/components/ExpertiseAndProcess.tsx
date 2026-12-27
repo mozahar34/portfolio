@@ -47,7 +47,7 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
         className="bg-white py-20 transition-colors dark:bg-[#07111f] lg:py-24"
       >
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_0.95fr] lg:gap-16 lg:px-12 xl:px-14">
-          <div>
+          <div className="min-w-0">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.summaryKicker}
             </p>
@@ -57,7 +57,7 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
 
             <div className="space-y-5 text-[16.5px] leading-[1.78] text-slate-600 dark:text-slate-300">
               {copy.summaryParagraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 28)} className="prose-justify">
+                <p key={paragraph.slice(0, 28)} className="prose-justify w-full">
                   {paragraph}
                 </p>
               ))}
@@ -74,7 +74,7 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
                 {PORTFOLIO_PROFILE.platforms.map((platform) => (
                   <li
                     key={platform}
-                    className="inline-flex flex-auto items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-center text-[13px] font-medium leading-tight text-[#0b1f3a] transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0c1a2e] dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-[#132640]"
+                    className="inline-flex max-w-full flex-none items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-center text-[13px] font-medium leading-tight text-[#0b1f3a] transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0c1a2e] dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-[#132640]"
                   >
                     {platform}
                   </li>
@@ -83,7 +83,7 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
             </div>
           </div>
 
-          <aside className="rounded-lg border border-slate-200 bg-[#fafbfd] dark:border-slate-800 dark:bg-[#0c1a2e]">
+          <aside className="min-w-0 rounded-lg border border-slate-200 bg-[#fafbfd] dark:border-slate-800 dark:bg-[#0c1a2e]">
             <h3 className="border-b border-slate-200 px-6 py-4 text-[13px] font-bold tracking-[0.08em] text-[#0b1f3a] dark:border-slate-800 dark:text-slate-100">
               {copy.snapshotTitle}
             </h3>
@@ -130,7 +130,7 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
         className="border-y border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
-          <div className="mb-12 max-w-[66ch]">
+          <div className="mb-12 lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.skillsKicker}
             </p>

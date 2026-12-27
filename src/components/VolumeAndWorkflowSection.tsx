@@ -36,7 +36,7 @@ export function VolumeAndWorkflowSection({
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-[66ch]">
+            <div className="lg:max-w-[66ch]">
               <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
                 {copy.volumeKicker}
               </p>
@@ -152,7 +152,7 @@ export function VolumeAndWorkflowSection({
         className="border-b border-slate-200 bg-white py-20 transition-colors dark:border-slate-800 dark:bg-[#07111f] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
-          <div className="mb-10 max-w-[66ch]">
+          <div className="mb-10 lg:max-w-[66ch]">
             <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
               {copy.workflowKicker}
             </p>

@@ -103,7 +103,7 @@ export function HeroSection({
         </div>
 
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 pt-8 pb-12 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-12 lg:py-12 xl:px-14">
-          <div className="flex flex-col justify-center">
+          <div className="flex min-w-0 flex-col justify-center">
             <p className="mb-4 text-[14px] font-medium tracking-wide text-slate-600 dark:text-slate-300">
               <span>{PORTFOLIO_PROFILE.contact.location}</span>
               <span className="mx-2 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
@@ -134,7 +134,7 @@ export function HeroSection({
               </p>
             </div>
 
-            <p className="prose-justify mb-8 max-w-[66ch] text-[16.5px] leading-[1.76] text-slate-600 dark:text-slate-300 sm:text-[17.5px]">
+            <p className="prose-justify mb-8 w-full text-[16.5px] leading-[1.76] text-slate-600 dark:text-slate-300 sm:text-[17.5px]">
               {copy.leadSummary}
             </p>
 
