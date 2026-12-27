@@ -52,11 +52,17 @@ test('filterExperiences narrows by exact resume engagementType accurately', () =
   assert.equal(selfEmployed[0].period, 'Jan 2022 – Present');
 });
 
-test('certificates attach exact 5 verified links and preview media to the right credentials only', () => {
+test('certificates attach exact 5 verified links only (no embedded images or previews)', () => {
   const withLinks = PORTFOLIO_PROFILE.certifications.filter(
     (c) => Boolean(c.certificateUrl)
   );
   assert.equal(withLinks.length, 5);
+  assert.equal(PORTFOLIO_PROFILE.certifications.length, 6);
+
+  for (const cert of PORTFOLIO_PROFILE.certifications) {
+    assert.equal('imageSrc' in cert, false);
+    assert.equal('previewKind' in cert, false);
+  }
 
   const byTitle = new Map(
     PORTFOLIO_PROFILE.certifications.map((c) => [c.title, c])
@@ -65,24 +71,13 @@ test('certificates attach exact 5 verified links and preview media to the right 
     byTitle.get('AI Expert Foundations Pathway')?.certificateUrl,
     'https://community.oneforma.com/public/certificate/qgz9lge0u9'
   );
-  assert.ok(
-    byTitle.get('AI Expert Foundations Pathway')?.imageSrc?.includes('qgz9lge0u9')
-  );
   assert.equal(
     byTitle.get('Introduction to AI Agent')?.certificateUrl,
     'https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD'
   );
   assert.equal(
-    byTitle.get('Introduction to AI Agent')?.previewKind,
-    'mercor'
-  );
-  assert.equal(
     byTitle.get('AI Training and Evaluation: The Basics')?.certificateUrl,
     'https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&utm_source=user&utm_medium=referral&utm_campaign=certificateShare'
-  );
-  assert.equal(
-    byTitle.get('AI Training and Evaluation: The Basics')?.previewKind,
-    'sovrano'
   );
   assert.equal(
     byTitle.get(
@@ -90,19 +85,9 @@ test('certificates attach exact 5 verified links and preview media to the right 
     )?.certificateUrl,
     'https://platform.corpshore.ai/api/certificate/JW-2026-0F926338'
   );
-  assert.ok(
-    byTitle
-      .get(
-        'English (International Standard) Reading and Usage Skill Assessment Certificate'
-      )
-      ?.imageSrc?.includes('JW-2026-0F926338')
-  );
   assert.equal(
     byTitle.get('Elements of AI')?.certificateUrl,
     'https://certificates.mooc.fi/validate/nfqukgpx8v'
-  );
-  assert.ok(
-    byTitle.get('Elements of AI')?.imageSrc?.includes('elements-of-ai')
   );
   assert.equal(
     byTitle.get('Harmful Content Conformity Certification')?.certificateUrl,
@@ -110,7 +95,7 @@ test('certificates attach exact 5 verified links and preview media to the right 
   );
 });
 
-test('headlineRoles are all uppercase with WEB DEVELOPER and KidOL project link is configured', async () => {
+test('headlineRoles are all uppercase with WEB DEVELOPER and KidOL uses tracked root emblem image', async () => {
   const { WEB_PROJECTS } = await import('./portfolioData');
 
   assert.equal(PORTFOLIO_PROFILE.headlineRoles.length, 5);
@@ -128,6 +113,9 @@ test('headlineRoles are all uppercase with WEB DEVELOPER and KidOL project link 
     'Original watercolor storybook art & expressive voice narration for kids.'
   );
   assert.equal(kidol.url, 'https://mozahar34.github.io/kidol/');
+  assert.equal(kidol.imageSrc, './kidol-emblem.png');
+  assert.equal(kidol.imageSrc.includes('aistudio'), false);
+  assert.equal(PORTFOLIO_PROFILE.portraitFallbackSrc.includes('aistudio'), false);
 });
 
 test('RLHF sample evaluations are clearly illustrative and internally consistent', () => {

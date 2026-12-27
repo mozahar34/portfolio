@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Linkedin,
   Mail,
-  Maximize2,
   MessageCircle,
 } from 'lucide-react';
 import {
@@ -23,10 +22,6 @@ import {
 } from '../data/portfolioData';
 import { ContactForm } from './ContactForm';
 import { FaqSection } from './FaqSection';
-import {
-  CertificateLightboxModal,
-  CertificateVectorPreview,
-} from './CertificateArtwork';
 
 interface ExperienceAndCredentialsProps {
   lang: Locale;
@@ -46,7 +41,6 @@ export function ExperienceAndCredentials({
   const copy = UI_COPY[lang];
   const [activeFilter, setActiveFilter] = useState<ExperienceFilter>('All');
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [previewCert, setPreviewCert] = useState<CertificationItem | null>(null);
 
   const visibleExperiences = filterExperiences(
     PORTFOLIO_PROFILE.experiences,
@@ -305,116 +299,77 @@ export function ExperienceAndCredentials({
             {(PORTFOLIO_PROFILE.certifications.slice(1) as CertificationItem[]).map((cert, index, arr) => {
               const isWide =
                 arr.length % 2 === 1 && index === arr.length - 1;
-              const hasVisual = Boolean(cert.imageSrc || cert.previewKind);
 
               return (
                 <article
                   key={`${cert.issuer}-${cert.title}`}
-                  className={`flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors duration-150 hover:border-slate-300 dark:border-slate-800 dark:bg-[#07111f] dark:hover:border-slate-600 ${
-                    isWide ? 'md:col-span-2 md:grid md:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]' : ''
+                  className={`flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors duration-150 hover:border-[#1d4ed8]/50 dark:border-slate-800 dark:bg-[#07111f] dark:hover:border-blue-500/60 sm:p-7 ${
+                    isWide ? 'md:col-span-2 md:flex-row md:items-center md:justify-between md:gap-8' : ''
                   }`}
                 >
-                  {hasVisual && (
-                    <button
-                      type="button"
-                      onClick={() => setPreviewCert(cert)}
-                      aria-label={`${copy.viewCertificate}: ${cert.issuer} — ${cert.title}`}
-                      className={`group relative block w-full cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1d4ed8] dark:bg-[#0c1a2e] ${
-                        isWide
-                          ? 'border-b border-slate-200 dark:border-slate-800 md:border-r md:border-b-0'
-                          : 'border-b border-slate-200 dark:border-slate-800'
+                  <div className={isWide ? 'min-w-0 flex-1' : ''}>
+                    <div className="mb-3 flex items-baseline justify-between gap-3">
+                      <span className="text-[13px] font-semibold text-[#1d4ed8] dark:text-blue-400">
+                        {cert.issuer}
+                      </span>
+                      <span className="font-mono text-[12.5px] text-slate-400 tabular-nums">
+                        {String(index + 2).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-display font-bold leading-[1.4] text-[#0b1f3a] dark:text-slate-100 ${
+                        isWide ? 'text-[19px] sm:text-[21px]' : 'text-[17px]'
                       }`}
                     >
-                      <div className="aspect-[10/7] w-full overflow-hidden">
-                        {cert.imageSrc ? (
-                          <img
-                            src={cert.imageSrc}
-                            alt={
-                              cert.imageAlt ?? `${cert.issuer} — ${cert.title}`
-                            }
-                            loading="lazy"
-                            className="block h-full w-full bg-white object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                          />
-                        ) : cert.previewKind ? (
-                          <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]">
-                            <CertificateVectorPreview
-                              kind={cert.previewKind}
-                              idPrefix={`cert-thumb-${index}`}
-                            />
-                          </div>
-                        ) : null}
-                      </div>
-                      <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded bg-[#0b1f3a]/90 px-2.5 py-1 text-[11.5px] font-semibold text-white opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                        <Maximize2 className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>{copy.viewCertificate}</span>
-                      </span>
-                    </button>
-                  )}
-
-                  <div
-                    className={`flex flex-1 flex-col justify-between p-6 sm:p-7 ${
-                      isWide ? 'md:p-9 lg:p-10' : ''
-                    }`}
-                  >
-                    <div className={isWide ? 'md:my-auto md:py-4' : ''}>
-                      <div className="mb-3 flex items-baseline justify-between gap-3">
-                        <span className="text-[13px] font-semibold text-[#1d4ed8] dark:text-blue-400">
-                          {cert.issuer}
-                        </span>
-                        <span className="font-mono text-[12.5px] text-slate-400 tabular-nums">
-                          {String(index + 2).padStart(2, '0')}
-                        </span>
-                      </div>
-                      <h3
-                        className={`font-display font-bold leading-[1.4] text-[#0b1f3a] dark:text-slate-100 ${
-                          isWide ? 'text-[22px] sm:text-[26px]' : 'text-[17px]'
-                        }`}
-                      >
-                        {cert.title}
-                      </h3>
-                      {(cert.issuedDate || cert.credentialId) && (
-                        <p className="mt-2.5 font-mono text-[12.5px] text-slate-500 dark:text-slate-400">
-                          {[
-                            cert.issuedDate,
-                            cert.credentialId ? `ID: ${cert.credentialId}` : null,
-                          ]
-                            .filter(Boolean)
-                            .join(' · ')}
-                        </p>
+                      {cert.certificateUrl ? (
+                        <a
+                          href={cert.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="transition-colors hover:text-[#1d4ed8] hover:underline hover:underline-offset-4 dark:hover:text-blue-400"
+                        >
+                          {cert.title}
+                        </a>
+                      ) : (
+                        cert.title
                       )}
-                    </div>
-
-                    {(cert.detail || cert.certificateUrl || hasVisual) && (
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3.5 dark:border-slate-800">
-                        <span className="font-mono text-[13px] font-medium text-slate-600 dark:text-slate-400">
-                          {cert.detail ?? ''}
-                        </span>
-                        <div className="flex flex-wrap items-center gap-4">
-                          {hasVisual && (
-                            <button
-                              type="button"
-                              onClick={() => setPreviewCert(cert)}
-                              className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-slate-700 underline-offset-4 transition-colors hover:text-[#0b1f3a] hover:underline dark:text-slate-300 dark:hover:text-white"
-                            >
-                              <Maximize2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                              <span>{copy.viewCertificate}</span>
-                            </button>
-                          )}
-                          {cert.certificateUrl && (
-                            <a
-                              href={cert.certificateUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1d4ed8] underline-offset-4 transition-colors hover:underline dark:text-blue-400"
-                            >
-                              <span>{copy.verifyCertificate}</span>
-                              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                    </h3>
+                    {(cert.issuedDate || cert.credentialId) && (
+                      <p className="mt-2 font-mono text-[12.5px] text-slate-500 dark:text-slate-400">
+                        {[
+                          cert.issuedDate,
+                          cert.credentialId ? `ID: ${cert.credentialId}` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </p>
                     )}
                   </div>
+
+                  {(cert.detail || cert.certificateUrl) && (
+                    <div
+                      className={`flex flex-wrap items-center justify-between gap-3 ${
+                        isWide
+                          ? 'mt-5 shrink-0 border-t border-slate-200 pt-3.5 dark:border-slate-800 md:mt-0 md:flex-col md:items-end md:border-t-0 md:border-l md:pl-8 md:pt-0'
+                          : 'mt-5 border-t border-slate-200 pt-3.5 dark:border-slate-800'
+                      }`}
+                    >
+                      <span className="font-mono text-[13px] font-medium text-slate-600 dark:text-slate-400">
+                        {cert.detail ?? ''}
+                      </span>
+                      {cert.certificateUrl && (
+                        <a
+                          href={cert.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-[#1d4ed8] underline-offset-4 transition-colors hover:underline dark:text-blue-400"
+                        >
+                          <span>{copy.verifyCertificate}</span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </article>
               );
             })}
@@ -428,14 +383,6 @@ export function ExperienceAndCredentials({
           </p>
         </div>
       </section>
-
-      <CertificateLightboxModal
-        cert={previewCert}
-        lang={lang}
-        verifyLabel={copy.verifyCertificate}
-        closeLabel={copy.closePreview}
-        onClose={() => setPreviewCert(null)}
-      />
 
       {/* EDUCATION — Dedicated Section */}
       <section

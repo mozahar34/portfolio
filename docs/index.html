@@ -305,114 +305,33 @@
     .cert-featured-score { margin: 0; font-size: 17px; font-weight: 600; color: #bfdbfe; }
     .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .cert-card {
-      display: flex; flex-direction: column; overflow: hidden;
-      border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 24px 26px;
+      transition: border-color .15s ease;
     }
-    .cert-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
-    .cert-thumb-btn {
-      position: relative; display: block; width: 100%; border: none; border-bottom: 1px solid var(--line);
-      background: #f1f5f9; padding: 0; cursor: pointer; overflow: hidden; text-align: left;
-    }
-    html.dark .cert-thumb-btn { background: #0c1a2e; }
-    .cert-card.wide .cert-thumb-btn { border-bottom: none; border-right: 1px solid var(--line); }
-    .cert-thumb-box { aspect-ratio: 10 / 7; width: 100%; overflow: hidden; background: #fff; }
-    .cert-thumb-box img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .28s ease; }
-    .cert-thumb-btn:hover .cert-thumb-box img,
-    .cert-thumb-btn:hover .vc-wrap { transform: scale(1.02); }
-    .vc-wrap { width: 100%; height: 100%; transition: transform .28s ease; }
-    .cert-zoom-badge {
-      position: absolute; right: 12px; bottom: 12px; padding: 5px 10px; border-radius: 4px;
-      background: rgba(11, 31, 58, .9); color: #fff; font-size: 11.5px; font-weight: 600;
-      letter-spacing: .01em; pointer-events: none; opacity: 0; transition: opacity .2s ease;
-    }
-    .cert-thumb-btn:hover .cert-zoom-badge,
-    .cert-thumb-btn:focus-visible .cert-zoom-badge { opacity: 1; }
-    .cert-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding: 24px 26px; }
-    .cert-card.wide .cert-body { padding: 36px 40px; }
-    .cert-card.wide .cert-body > div:first-child { margin: auto 0; padding: 12px 0; }
+    .cert-card:hover { border-color: var(--blue); }
+    .cert-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
+    .cert-main { min-width: 0; flex: 1; }
     .cert-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
     .cert-issuer { font-size: 13px; font-weight: 600; color: var(--blue); }
     .cert-idx { font-size: 12.5px; color: var(--muted); }
     .cert-card h3 { font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--heading); margin: 0; }
-    .cert-card.wide h3 { font-size: 25px; }
-    .cert-meta-id { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+    .cert-card.wide h3 { font-size: 20px; }
+    .cert-card h3 a { color: inherit; text-decoration: none; }
+    .cert-card h3 a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+    .cert-meta-id { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
     .cert-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
       margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 13px;
     }
-    .cert-date { color: var(--muted); font-weight: 500; }
-    .cert-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .cert-preview-btn {
-      background: none; border: none; padding: 0; margin: 0; cursor: pointer;
-      color: var(--text-soft); font: inherit; font-weight: 600;
+    .cert-card.wide .cert-foot {
+      flex-direction: column; align-items: flex-end; flex-shrink: 0;
+      margin-top: 0; padding-top: 0; border-top: none; border-left: 1px solid var(--line); padding-left: 32px;
     }
-    .cert-preview-btn:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 4px; }
-    .cert-link { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .cert-date { color: var(--muted); font-weight: 500; }
+    .cert-link { color: var(--blue); font-weight: 600; text-decoration: none; white-space: nowrap; }
     .cert-link:hover { text-decoration: underline; text-underline-offset: 4px; }
     .cert-note { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--text-soft); }
-
-    /* Vector mini-certs (Mercor & Sovrano) */
-    .vc-mercor {
-      display: flex; width: 100%; height: 100%; background: #fff; color: #0f172a;
-      container-type: inline-size; overflow: hidden; font-family: 'Inter', system-ui, sans-serif;
-    }
-    .vc-mercor-side { width: 30%; flex-shrink: 0; display: flex; flex-direction: column; background: #fff; }
-    .vc-mercor-side span { flex: 1; min-height: 0; background: linear-gradient(90deg, #4f46e5, #6366f1, #818cf8); }
-    .vc-mercor-main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 3.4cqi 3.5cqi 3.2cqi 2cqi; }
-    .vc-mercor-head { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; }
-    .vc-mercor-kicker { font-family: 'JetBrains Mono', monospace; font-size: 1.4cqi; font-weight: 500; text-transform: uppercase; letter-spacing: .22em; color: #0f172a; }
-    .vc-mercor-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-    .vc-mercor-name { margin-top: 1.4cqi; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 5.1cqi; font-weight: 600; line-height: 1.06; letter-spacing: -.03em; color: #0f172a; }
-    .vc-mercor-rule { height: 1px; background: #e2e8f0; margin: 2cqi 0 1.6cqi; }
-    .vc-mercor-desc { margin: 0; font-size: 1.45cqi; line-height: 1.5; color: #1e293b; }
-    .vc-mercor-foot { margin-top: 2.6cqi; display: flex; align-items: flex-end; justify-content: space-between; gap: 2cqi; }
-    .vc-mercor-meta { display: flex; flex: 1; min-width: 0; align-items: flex-end; gap: 0; }
-    .vc-mercor-meta > div { padding: 0 2.2cqi; border-left: 1px solid #e2e8f0; }
-    .vc-mercor-meta > div:first-child { padding-left: 0; border-left: none; }
-    .vc-mval { font-family: 'JetBrains Mono', monospace; font-size: 1.3cqi; font-weight: 500; color: #0f172a; white-space: nowrap; }
-    .vc-mlbl { margin-top: .3cqi; font-family: 'JetBrains Mono', monospace; font-size: 1cqi; color: #94a3b8; white-space: nowrap; }
-
-    .vc-sov {
-      position: relative; display: flex; flex-direction: column; width: 100%; height: 100%;
-      background: #fff; color: #0f172a; text-align: center; container-type: inline-size; overflow: hidden;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    .vc-sov-head {
-      display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(90deg, #042b57, #063f7a, #0a559d); color: #fff; padding: 2.2cqi 4.2cqi;
-    }
-    .vc-sov-brand { display: flex; align-items: center; gap: 1.8cqi; text-align: left; }
-    .vc-sov-body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3.6cqi 7cqi; }
-    .vc-sov-corner { position: absolute; width: 4.5cqi; height: 4.5cqi; color: #9cb8d9; }
-    .vc-sov-name { margin-top: 1.3cqi; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 4.8cqi; font-weight: 700; color: #072a52; letter-spacing: -.02em; }
-    .vc-sov-badge {
-      margin-top: 2.2cqi; display: inline-flex; align-items: center; gap: 1.4cqi;
-      padding: .85cqi 2.2cqi; border-radius: 999px; background: #e9f1fa; border: 1px solid #a8c5e5;
-    }
-
-    /* Certificate Lightbox Modal */
-    .cert-modal {
-      position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
-      background: rgba(2, 6, 23, .82); padding: 24px; backdrop-filter: blur(4px);
-    }
-    .cert-modal[hidden] { display: none; }
-    .cert-modal-panel {
-      width: 100%; max-width: 920px; max-height: 92vh; display: flex; flex-direction: column;
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
-    }
-    .cert-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
-    .cert-modal-issuer { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--blue); }
-    .cert-modal-title { margin: 3px 0 0; font-size: 18px; font-weight: 700; color: var(--heading); line-height: 1.3; }
-    .cert-modal-close {
-      width: 38px; height: 38px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--line-soft);
-      background: transparent; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer;
-    }
-    .cert-modal-close:hover { background: var(--card-alt); color: var(--heading); }
-    .cert-modal-stage { overflow: auto; background: var(--bg-soft); padding: 22px; }
-    .cert-modal-frame { max-width: 780px; margin: 0 auto; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 30px -12px rgba(11, 31, 58, .22); }
-    .cert-modal-frame img { display: block; width: 100%; height: auto; }
-    .cert-modal-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--card); }
 
     /* Featured Web Project (KidOL) */
     .proj-card {
@@ -525,8 +444,8 @@
       .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,.15); }
       .skills-grid, .cert-grid, .hp-cols, .lang-grid, .interest-cols, .proj-card { grid-template-columns: 1fr; }
       .proj-art { border-right: none; border-bottom: 1px solid var(--line); }
-      .cert-card.wide { grid-template-columns: 1fr; }
-      .cert-card.wide .cert-thumb-btn { border-right: none; border-bottom: 1px solid var(--line); }
+      .cert-card.wide { flex-direction: column; align-items: stretch; gap: 0; }
+      .cert-card.wide .cert-foot { flex-direction: row; align-items: center; margin-top: 18px; padding-top: 13px; border-left: none; padding-left: 0; border-top: 1px solid var(--line); }
       .hp-col { border-right: none; border-bottom: 1px solid var(--line); }
       .hp-col:last-child { border-bottom: none; }
       .exp-row, .edu-row { grid-template-columns: 1fr; gap: 12px; padding: 24px; }
@@ -1396,105 +1315,53 @@ Hope this helps!</p>
         </article>
         <div class="cert-grid">
           <article class="cert-card">
-            <button type="button" class="cert-thumb-btn" data-cert-idx="0" aria-label="View Certificate: OneForma Community — AI Expert Foundations Pathway">
-              <div class="cert-thumb-box"><img src="./cert-oneforma.png" alt="OneForma Community Certificate of Completion — AI Expert Foundations Pathway for Md Mozaharul Islam" loading="lazy"></div>
-              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
-            </button>
-            <div class="cert-body">
-              <div>
-                <div class="cert-top"><span class="cert-issuer">OneForma Community</span><span class="cert-idx mono">02</span></div>
-                <h3>AI Expert Foundations Pathway</h3>
-                <p class="cert-meta-id mono">October 17, 2026 · ID: qgz9lge0u9</p>
-              </div>
-              <div class="cert-foot"><span class="cert-date mono">Oct 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="0" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://community.oneforma.com/public/certificate/qgz9lge0u9" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            <div class="cert-main">
+              <div class="cert-top"><span class="cert-issuer">OneForma Community</span><span class="cert-idx mono">02</span></div>
+              <h3><a href="https://community.oneforma.com/public/certificate/qgz9lge0u9" target="_blank" rel="noopener noreferrer">AI Expert Foundations Pathway</a></h3>
+              <p class="cert-meta-id mono">October 17, 2026 · ID: qgz9lge0u9</p>
             </div>
+            <div class="cert-foot"><span class="cert-date mono">Oct 2026</span><a class="cert-link" href="https://community.oneforma.com/public/certificate/qgz9lge0u9" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div>
           </article>
 
           <article class="cert-card">
-            <button type="button" class="cert-thumb-btn" data-cert-idx="1" aria-label="View Certificate: Mercor — Introduction to AI Agent">
-              <div class="cert-thumb-box"><div class="vc-wrap" id="vc-slot-mercor"></div></div>
-              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
-            </button>
-            <div class="cert-body">
-              <div>
-                <div class="cert-top"><span class="cert-issuer">Mercor</span><span class="cert-idx mono">03</span></div>
-                <h3>Introduction to AI Agent</h3>
-                <p class="cert-meta-id mono">October 10, 2026 · ID: MRC-2026-T2CRV6JD</p>
-              </div>
-              <div class="cert-foot"><span class="cert-date mono">Oct 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="1" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            <div class="cert-main">
+              <div class="cert-top"><span class="cert-issuer">Mercor</span><span class="cert-idx mono">03</span></div>
+              <h3><a href="https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD" target="_blank" rel="noopener noreferrer">Introduction to AI Agent</a></h3>
+              <p class="cert-meta-id mono">October 10, 2026 · ID: MRC-2026-T2CRV6JD</p>
             </div>
+            <div class="cert-foot"><span class="cert-date mono">Oct 2026</span><a class="cert-link" href="https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div>
           </article>
 
           <article class="cert-card">
-            <button type="button" class="cert-thumb-btn" data-cert-idx="2" aria-label="View Certificate: Sovrano AI — AI Training and Evaluation: The Basics">
-              <div class="cert-thumb-box"><div class="vc-wrap" id="vc-slot-sovrano"></div></div>
-              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
-            </button>
-            <div class="cert-body">
-              <div>
-                <div class="cert-top"><span class="cert-issuer">Sovrano AI</span><span class="cert-idx mono">04</span></div>
-                <h3>AI Training and Evaluation: The Basics</h3>
-                <p class="cert-meta-id mono">December 14, 2026 · ID: SOV-S35HSAAE</p>
-              </div>
-              <div class="cert-foot"><span class="cert-date mono">Dec 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="2" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&amp;utm_source=user&amp;utm_medium=referral&amp;utm_campaign=certificateShare" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            <div class="cert-main">
+              <div class="cert-top"><span class="cert-issuer">Sovrano AI</span><span class="cert-idx mono">04</span></div>
+              <h3><a href="https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&amp;utm_source=user&amp;utm_medium=referral&amp;utm_campaign=certificateShare" target="_blank" rel="noopener noreferrer">AI Training and Evaluation: The Basics</a></h3>
+              <p class="cert-meta-id mono">December 14, 2026 · ID: SOV-S35HSAAE</p>
             </div>
+            <div class="cert-foot"><span class="cert-date mono">Dec 2026</span><a class="cert-link" href="https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&amp;utm_source=user&amp;utm_medium=referral&amp;utm_campaign=certificateShare" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div>
           </article>
 
           <article class="cert-card">
-            <button type="button" class="cert-thumb-btn" data-cert-idx="3" aria-label="View Certificate: Corpshore AI — English Reading and Usage Skill Assessment">
-              <div class="cert-thumb-box"><img src="./cert-corpshore.png" alt="Corpshore AI Certificate of Achievement — English Reading and Usage Skill Assessment (98%) for Md Mozaharul Islam" loading="lazy"></div>
-              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
-            </button>
-            <div class="cert-body">
-              <div>
-                <div class="cert-top"><span class="cert-issuer">Corpshore AI</span><span class="cert-idx mono">05</span></div>
-                <h3>English (International Standard) Reading and Usage Skill Assessment Certificate</h3>
-                <p class="cert-meta-id mono">October 27, 2026 · ID: JW-2026-0F926338</p>
-              </div>
-              <div class="cert-foot"><span class="cert-date mono">98% score · Oct 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="3" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://platform.corpshore.ai/api/certificate/JW-2026-0F926338" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            <div class="cert-main">
+              <div class="cert-top"><span class="cert-issuer">Corpshore AI</span><span class="cert-idx mono">05</span></div>
+              <h3><a href="https://platform.corpshore.ai/api/certificate/JW-2026-0F926338" target="_blank" rel="noopener noreferrer">English (International Standard) Reading and Usage Skill Assessment Certificate</a></h3>
+              <p class="cert-meta-id mono">October 27, 2026 · ID: JW-2026-0F926338</p>
             </div>
+            <div class="cert-foot"><span class="cert-date mono">98% score · Oct 2026</span><a class="cert-link" href="https://platform.corpshore.ai/api/certificate/JW-2026-0F926338" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div>
           </article>
 
           <article class="cert-card wide">
-            <button type="button" class="cert-thumb-btn" data-cert-idx="4" aria-label="View Certificate: University of Helsinki &amp; MinnaLearn — Elements of AI">
-              <div class="cert-thumb-box"><img src="./cert-elements-of-ai.png" alt="University of Helsinki and MinnaLearn Certificate of Completion — Elements of AI (2 ECTS) for MD MOZAHARUL ISLAM" loading="lazy"></div>
-              <span class="cert-zoom-badge" data-i18n="viewCert">View Certificate</span>
-            </button>
-            <div class="cert-body">
-              <div>
-                <div class="cert-top"><span class="cert-issuer">University of Helsinki &amp; MinnaLearn</span><span class="cert-idx mono">06</span></div>
-                <h3>Elements of AI</h3>
-                <p class="cert-meta-id mono">December 26, 2026 · ID: nfqukgpx8v</p>
-              </div>
-              <div class="cert-foot"><span class="cert-date mono">2 ECTS · Dec 2026</span><div class="cert-actions"><button type="button" class="cert-preview-btn" data-cert-idx="4" data-i18n="viewCert">View Certificate</button><a class="cert-link" href="https://certificates.mooc.fi/validate/nfqukgpx8v" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div></div>
+            <div class="cert-main">
+              <div class="cert-top"><span class="cert-issuer">University of Helsinki &amp; MinnaLearn</span><span class="cert-idx mono">06</span></div>
+              <h3><a href="https://certificates.mooc.fi/validate/nfqukgpx8v" target="_blank" rel="noopener noreferrer">Elements of AI</a></h3>
+              <p class="cert-meta-id mono">December 26, 2026 · ID: nfqukgpx8v</p>
             </div>
+            <div class="cert-foot"><span class="cert-date mono">2 ECTS · Dec 2026</span><a class="cert-link" href="https://certificates.mooc.fi/validate/nfqukgpx8v" target="_blank" rel="noopener noreferrer" data-i18n="verifyCert">Verify Certificate ↗</a></div>
           </article>
         </div>
         <p class="cert-note justify"><strong style="color:var(--heading);" data-i18n="addPrefix">Additional:</strong> Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements (approximate total).</p>
       </div>
     </section>
-
-    <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
-      <div class="cert-modal-panel">
-        <div class="cert-modal-head">
-          <div>
-            <p id="cert-modal-issuer" class="cert-modal-issuer"></p>
-            <h3 id="cert-modal-title" class="cert-modal-title"></h3>
-          </div>
-          <button type="button" id="cert-modal-close" class="cert-modal-close" aria-label="Close Preview">&times;</button>
-        </div>
-        <div class="cert-modal-stage">
-          <div id="cert-modal-frame" class="cert-modal-frame"></div>
-        </div>
-        <div class="cert-modal-foot">
-          <span id="cert-modal-detail" class="cert-date mono"></span>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <a id="cert-modal-verify" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;font-size:13px;" data-i18n="verifyCert">Verify Certificate ↗</a>
-            <button type="button" id="cert-modal-done" class="btn-secondary" style="padding:8px 14px;font-size:13px;" data-i18n="closeModal">Close Preview</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <section id="education" class="band bordered">
       <div class="wrap">
@@ -1657,7 +1524,7 @@ Hope this helps!</p>
         rlhfK: 'Sample RLHF Evaluation Showcase', rlhfT: 'How I score and justify AI model outputs', rlhfL: 'Fictional, de-identified examples illustrating my side-by-side comparison workflow, rubric scoring, and evidence-based rationale writing—zero confidential client data.',
         expK: 'Professional Experience', expT: 'Career history (2022–2026)', pmPrefix: 'Project metrics:',
         certK: 'Selected Certifications & Assessments', certT: 'Verified credentials and platform assessments', certL: 'Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements. Selected credentials are highlighted below.',
-        verifyCert: 'Verify Certificate ↗', viewCert: 'View Certificate', closeModal: 'Close Preview', addPrefix: 'Additional:',
+        verifyCert: 'Verify Certificate ↗', addPrefix: 'Additional:',
         projK: 'Featured Web Project', projT: 'Built & launched on the web', projL: 'Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.', projCat: 'Live Web Project', projSub: 'Original watercolor storybook art & expressive voice narration for kids.', projTags: 'Storybook Web App · Watercolor Art · Voice Narration', visitSite: 'Visit Website ↗',
         eduK: 'Education', eduT: 'Academic background', eduL: 'Formal foundation in computer science, engineering, and analytical problem-solving supporting rigorous AI evaluation and quality assurance.',
         langK: 'Languages & Focus Areas', langT: 'Bilingual proficiency and fields of interest', langL: 'Native Bengali and advanced English coverage across regional variants, combined with focused specialization in responsible AI, evaluation, and low-resource language technology.',
@@ -1692,7 +1559,7 @@ Hope this helps!</p>
         rlhfK: 'নমুনা RLHF মূল্যায়ন প্রদর্শনী', rlhfT: 'কীভাবে AI উত্তর স্কোর ও যৌক্তিকভাবে ব্যাখ্যা করি', rlhfL: 'গোপন কোনো ক্লায়েন্ট ডেটা ছাড়া, কাল্পনিক উদাহরণের মাধ্যমে দেখানো হয়েছে কীভাবে পাশাপাশি তুলনা (side-by-side comparison), রুব্রিক স্কোরিং ও প্রমাণ-ভিত্তিক ব্যাখ্যা লেখা হয়।',
         expK: 'পেশাগত অভিজ্ঞতা', expT: 'ক্যারিয়ার ইতিহাস (২০২২–২০২৬)', pmPrefix: 'প্রজেক্ট মেট্রিক্স:',
         certK: 'নির্বাচিত সার্টিফিকেট ও মূল্যায়ন', certT: 'যাচাইকৃত সনদ ও প্ল্যাটফর্ম অ্যাসেসমেন্ট', certL: 'AI ট্রেনিং, ডেটা অ্যানোটেশন, ভাষা মূল্যায়ন এবং প্ল্যাটফর্মের শর্তানুযায়ী মোট ৬০টির বেশি সার্টিফিকেট ও মূল্যায়ন সম্পন্ন। নির্বাচিত ৬টি নিচে দেওয়া হলো।',
-        verifyCert: 'সার্টিফিকেট দেখুন ↗', viewCert: 'বড় করে দেখুন', closeModal: 'বন্ধ করুন', addPrefix: 'অতিরিক্ত:',
+        verifyCert: 'সার্টিফিকেট দেখুন ↗', addPrefix: 'অতিরিক্ত:',
         projK: 'নির্বাচিত ওয়েব প্রজেক্ট', projT: 'নির্মিত ও প্রকাশিত ওয়েব প্রজেক্ট', projL: 'শিশুদের উপযোগী গল্প, মৌলিক শিল্পকর্ম ও সহজ অডিও অভিজ্ঞতার জন্য তৈরি স্বাধীন ওয়েব প্রজেক্ট।', projCat: 'লাইভ ওয়েব প্রজেক্ট', projSub: 'শিশুদের জন্য মৌলিক জলরঙের গল্পের বইয়ের শিল্পকর্ম ও অভিব্যক্তিপূর্ণ কণ্ঠে গল্প পাঠ।', projTags: 'গল্পের ওয়েব অ্যাপ · জলরঙ শিল্পকর্ম · ভয়েস ন্যারেশন', visitSite: 'ওয়েবসাইট দেখুন ↗',
         eduK: 'শিক্ষাগত যোগ্যতা', eduT: 'একাডেমিক পটভূমি', eduL: 'কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং বিষয়ে প্রাতিষ্ঠানিক ভিত্তি, যা বিশ্লেষণাত্মক AI মূল্যায়ন ও মান নিয়ন্ত্রণে সহায়তা করে।',
         langK: 'ভাষা ও আগ্রহের ক্ষেত্র', langT: 'দ্বিভাষিক দক্ষতা ও গবেষণার ক্ষেত্রসমূহ', langL: 'বাংলাদেশি ও ভারতীয় বাংলা এবং আন্তর্জাতিক ইংরেজি (US, UK ও Australian) ভাষায় দক্ষতা, সাথে রেসপন্সিবল AI ও লো-রিসোর্স ল্যাঙ্গুয়েজ টেকনোলজিতে বিশেষ আগ্রহ।',
@@ -2077,129 +1944,6 @@ Hope this helps!</p>
       renderAnno();
     })();
 
-    // Certificate vector previews (Mercor & Sovrano) + Lightbox modal
-    (function() {
-      function mercorHtml(prefix) {
-        var bars = [100,83.6,69.6,53.8,39.2,25.8,39.2,53.8,69.6,83.6,100].map(function(w){
-          return '<span style="width:'+w+'%"></span>';
-        }).join('');
-        return '<div class="vc-mercor">' +
-          '<div class="vc-mercor-side" aria-hidden="true">'+bars+'</div>' +
-          '<div class="vc-mercor-main">' +
-            '<div class="vc-mercor-head">' +
-              '<div class="vc-mercor-kicker">Certificate of Recognition</div>' +
-              '<svg viewBox="0 0 46.2956 40.5565" fill="none" style="height:4.4cqi;width:auto;flex-shrink:0" aria-hidden="true">' +
-                '<path fill-rule="evenodd" clip-rule="evenodd" d="M36.3742 18.8107L36.1641 35.797C36.1641 35.797 35.9649 37.3218 37.4626 37.8897C38.9602 38.4575 44.471 40.5529 44.471 40.5529C44.471 40.5529 45.1405 40.6383 45.749 39.9687C46.3549 39.3006 46.2749 38.6703 46.2749 37.8883V11.9676C46.2749 11.9676 47.0488 2.13337 39.0808 0.157296C39.0808 0.157296 34.7316 -0.901216 31.369 2.47355C32.7053 3.16071 33.9916 4.36424 34.8928 6.41079C36.7646 10.6557 36.3729 18.812 36.3729 18.812H36.3742V18.8107Z" fill="url(#'+prefix+'m0)"/>' +
-                '<path fill-rule="evenodd" clip-rule="evenodd" d="M0.0291231 37.4925C0.0291231 37.4925 -0.365278 40.4417 1.82358 40.4837L8.75609 37.5887C8.75609 37.5887 10.1683 37.1306 10.0911 35.694C10.0138 34.256 9.61266 18.6114 9.61266 18.6114C9.61266 18.6114 6.63093 4.57154 1.91303 3.43442C1.03884 4.67183 0.57261 6.01768 0.32323 7.02604C0.0724936 8.03847 0.0277677 8.59687 0.0182804 9.60523C-0.0278008 14.7799 0.0277677 37.4925 0.0277677 37.4925H0.0291231Z" fill="url(#'+prefix+'m1)"/>' +
-                '<path fill-rule="evenodd" clip-rule="evenodd" d="M9.61259 18.6103C9.61259 18.6103 14.508 29.9002 16.8365 31.6079C16.8365 31.6079 22.0274 26.8168 23.1686 21.5717L17.6565 8.0143C17.6565 8.0143 14.466 -0.620507 7.61754 0.145254C4.79304 0.461046 3.02298 1.85975 1.91296 3.43193C6.63086 4.56905 9.61259 18.6089 9.61259 18.6089V18.6103Z" fill="url(#'+prefix+'m2)"/>' +
-                '<path fill-rule="evenodd" clip-rule="evenodd" d="M16.8368 31.6079C19.1666 33.3156 22.086 34.8688 26.0923 33.4715C30.0987 32.0741 31.5272 28.9677 31.9934 28.0054C32.4597 27.0431 36.3725 18.8122 36.3725 18.8122C36.3725 18.8122 36.7642 10.6572 34.8925 6.41095C33.9898 4.36441 32.705 3.16087 31.3686 2.47372C31.1653 2.67838 30.9648 2.89794 30.7682 3.13648C30.7682 3.13648 29.9076 4.15704 29.253 5.92032C28.5983 7.68225 23.1689 21.5717 23.1689 21.5717C22.0277 26.8168 16.8368 31.6079 16.8368 31.6079Z" fill="url(#'+prefix+'m3)"/>' +
-                '<defs>' +
-                  '<linearGradient id="'+prefix+'m0" x1="49" y1="28" x2="27" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
-                  '<linearGradient id="'+prefix+'m1" x1="7" y1="3" x2="2" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
-                  '<linearGradient id="'+prefix+'m2" x1="21" y1="24" x2="4" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
-                  '<linearGradient id="'+prefix+'m3" x1="36" y1="9" x2="19" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#5A4AFC"/><stop offset="1" stop-color="#8C8FFF"/></linearGradient>' +
-                '</defs>' +
-              '</svg>' +
-            '</div>' +
-            '<div class="vc-mercor-mid">' +
-              '<div style="font-size:1.6cqi;color:#334155">This certifies that</div>' +
-              '<div class="vc-mercor-name">MD MOZAHARUL ISLAM</div>' +
-              '<div class="vc-mercor-rule"></div>' +
-              '<p class="vc-mercor-desc">has successfully completed the &ldquo;Introduction to Agents&rdquo; course, demonstrating rigor, calibration, and clarity in AI agent evaluation.</p>' +
-            '</div>' +
-            '<div style="margin-top:1.5cqi">' +
-              '<div style="font-size:1.6cqi;font-weight:600;color:#0f172a">Brendan Foody</div>' +
-              '<div style="font-size:1.4cqi;color:#64748b">CEO of Mercor</div>' +
-            '</div>' +
-            '<div class="vc-mercor-foot">' +
-              '<div class="vc-mercor-meta">' +
-                '<div><div class="vc-mval">October 10, 2026</div><div class="vc-mlbl">Date of completion</div></div>' +
-                '<div><div class="vc-mval">MRC-2026-T2CRV6JD</div><div class="vc-mlbl">Certification Number</div></div>' +
-                '<div><div class="vc-mval" style="color:#4338ca">Mercor Verified</div><div class="vc-mlbl">Authenticity</div></div>' +
-              '</div>' +
-              '<div style="width:5.2cqi;height:5.2cqi;flex-shrink:0;border:1px solid #e2e8f0;background:#fff;border-radius:.4cqi;overflow:hidden">' +
-                '<svg viewBox="0 0 33 33" style="width:100%;height:100%" aria-hidden="true"><path fill="#FFFFFF" d="M0,0 h33v33H0z" shape-rendering="crispEdges"/><path fill="#000000" shape-rendering="crispEdges" d="M0 0h7v1H0zM8 0h1v1H8zM14 0h1v1H14zM16 0h1v1H16zM18 0h1v1H18zM21 0h2v1H21zM26,0 h7v1H26zM0 1h1v1H0zM6 1h1v1H6zM8 1h3v1H8zM17 1h3v1H17zM21 1h2v1H21zM24 1h1v1H24zM26 1h1v1H26zM32,1 h1v1H32zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h5v1H8zM18 2h1v1H18zM21 2h3v1H21zM26 2h1v1H26zM28 2h3v1H28zM32,2 h1v1H32zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM9 3h1v1H9zM12 3h1v1H12zM15 3h1v1H15zM20 3h4v1H20zM26 3h1v1H26zM28 3h3v1H28zM32,3 h1v1H32zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h1v1H8zM11 4h5v1H11zM18 4h1v1H18zM24 4h1v1H24zM26 4h1v1H26zM28 4h3v1H28zM32,4 h1v1H32zM0 5h1v1H0zM6 5h1v1H6zM10 5h1v1H10zM13 5h2v1H13zM23 5h2v1H23zM26 5h1v1H26zM32,5 h1v1H32zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26,6 h7v1H26zM9 7h1v1H9zM12 7h2v1H12zM22 7h3v1H22zM0 8h1v1H0zM3 8h6v1H3zM12 8h1v1H12zM14 8h4v1H14zM19 8h1v1H19zM24 8h2v1H24zM28 8h1v1H28zM30,8 h3v1H30zM0 26h7v1H0zM8 26h3v1H8zM12 26h1v1H12zM15 26h1v1H15zM18 26h3v1H18zM22 26h3v1H22zM26 26h1v1H26zM28 26h1v1H28zM30 26h1v1H30zM0 27h1v1H0zM6 27h1v1H6zM8 27h1v1H8zM13 27h2v1H13zM19 27h1v1H19zM22 27h3v1H22zM28 27h3v1H28zM0 28h1v1H0zM2 28h3v1H2zM6 28h1v1H6zM8 28h1v1H8zM10 28h4v1H10zM15 28h1v1H15zM17 28h3v1H17zM21 28h8v1H21zM31,28 h2v1H31zM0 29h1v1H0zM2 29h3v1H2zM6 29h1v1H6zM8 29h1v1H8zM13 29h2v1H13zM20 29h1v1H20zM22 29h1v1H22zM25 29h1v1H25zM27 29h1v1H27zM29 29h1v1H29zM31,29 h2v1H31zM0 30h1v1H0zM2 30h3v1H2zM6 30h1v1H6zM10 30h1v1H10zM13 30h2v1H13zM16 30h2v1H16zM19 30h1v1H19zM22 30h1v1H22zM25 30h1v1H25zM27 30h2v1H27zM30,30 h3v1H30zM0 31h1v1H0zM6 31h1v1H6zM9 31h3v1H9zM13 31h1v1H13zM15 31h2v1H15zM18 31h1v1H18zM20 31h1v1H20zM22 31h2v1H22zM27 31h2v1H27zM30,31 h3v1H30zM0 32h7v1H0zM8 32h1v1H8zM12 32h3v1H12zM16 32h2v1H16zM19 32h1v1H19zM24 32h1v1H24zM27 32h2v1H27z"/></svg>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }
-      function sovranoHtml(prefix) {
-        return '<div class="vc-sov">' +
-          '<div class="vc-sov-head">' +
-            '<div class="vc-sov-brand">' +
-              '<svg width="88" height="112" viewBox="0 0 88 112" fill="none" style="height:4.5cqi;width:auto" aria-hidden="true">' +
-                '<path d="M0 93.3267L16.0611 76.7496C18.93 79.7032 22.7713 82.5882 27.5728 85.4388C32.3743 88.278 37.9801 89.6976 44.3781 89.6976C46.9109 89.6976 49.3957 89.2511 51.8325 88.3582C54.2572 87.4652 56.2739 86.1486 57.8704 84.4085C59.4669 82.6684 60.2712 80.5962 60.2712 78.1691C60.2712 74.2767 58.2905 71.22 54.3052 69.0105C50.332 66.801 44.042 64.6945 35.4233 62.691C27.0326 60.6876 20.0824 57.1615 14.5606 52.1128C9.03888 47.064 6.27797 40.5271 6.27797 32.5361C6.27797 26.6402 7.76648 21.2481 10.7434 16.3482C13.7204 11.4483 18.1978 7.5101 24.1517 4.49919C30.1176 1.49973 37.62 0 46.6708 0C54.1732 0 60.4992 0.927314 65.6248 2.75905C70.7625 4.60223 74.8678 6.62858 77.9648 8.8381C81.0498 11.0476 83.2104 12.845 84.4228 14.2074L70.0182 29.3649C67.5935 27.579 64.3885 25.5527 60.4152 23.2859C56.4419 21.0191 51.7484 19.8857 46.3467 19.8857C42.8176 19.8857 39.5286 20.8588 36.4916 22.8051C33.4547 24.7513 31.9421 27.0982 31.9421 29.8343C31.9421 33.4177 33.9348 36.3141 37.9081 38.5236C41.8813 40.7331 47.343 42.5763 54.3052 44.0532C59.7069 45.3125 64.9287 47.2129 69.9583 49.743C74.9758 52.273 79.0931 55.7991 82.2981 60.3212C85.5031 64.8433 87.0997 70.7392 87.0997 78.0089C87.0997 84.3283 85.2151 89.9609 81.4699 94.9066C77.7127 99.8523 72.6351 103.745 66.237 106.595C59.839 109.435 52.6607 110.854 44.7142 110.854C37.4279 110.854 30.9698 110.007 25.34 108.324C19.7102 106.641 14.8007 104.455 10.5994 101.776C6.39805 99.0852 2.86891 96.2804 0 93.3267Z" fill="white"/>' +
-                '<path d="M55.4927 80.4138C54.7606 90.9635 49.6456 98.9734 49.6456 98.9734C46.2219 104.339 41.6704 108.639 39.0002 110.5C41.6978 111.084 45.0402 111.184 49.5002 111C55.3373 110.761 60.69 108.887 63.0434 108.037C67.8076 106.33 71.442 104.063 73.9312 102.226C73.4287 98.511 72.5293 92.9727 70.8931 86.1178C70.6729 85.1979 70.5681 84.7342 70.4057 84.1213C67.0137 71.8378 59.9847 62.1548 59.9847 62.1548C56.3662 57.8007 51.6141 52.8027 45.5267 47.8861C40.9301 44.177 36.4856 41.246 32.5001 38.9335C47.6362 50.2874 56.4785 66.1327 55.4868 80.3942L55.4927 80.4138Z" fill="url(#'+prefix+'s0)"/>' +
-                '<defs><linearGradient id="'+prefix+'s0" x1="17" y1="41" x2="17" y2="111" gradientUnits="userSpaceOnUse"><stop stop-color="#2E91F1"/><stop offset="1" stop-color="#043B72"/></linearGradient></defs>' +
-              '</svg>' +
-              '<div><div style="font-size:1.35cqi;letter-spacing:.28em;text-transform:uppercase;opacity:.8">Sovrano AI</div><div style="font-size:1.8cqi;font-weight:600">Credential Verification</div></div>' +
-            '</div>' +
-            '<div class="mono" style="font-size:1.4cqi;letter-spacing:.2em;opacity:.85">SOV-S35HSAAE</div>' +
-          '</div>' +
-          '<div class="vc-sov-body">' +
-            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="top:2.2cqi;left:2.2cqi" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
-            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="top:2.2cqi;right:2.2cqi;transform:rotate(90deg)" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
-            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="bottom:2.2cqi;left:2.2cqi;transform:rotate(-90deg)" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
-            '<svg viewBox="0 0 32 32" fill="none" class="vc-sov-corner" style="bottom:2.2cqi;right:2.2cqi;transform:rotate(180deg)" aria-hidden="true"><path d="M2 2 L2 14 M2 2 L14 2 M2 2 Q2 8 8 8 M2 2 Q8 2 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
-            '<div style="font-size:1.4cqi;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#0c4a8a">Certificate of Completion</div>' +
-            '<div style="margin-top:2.8cqi;font-size:1.4cqi;letter-spacing:.22em;text-transform:uppercase;color:#64748b">This certifies that</div>' +
-            '<div class="vc-sov-name">Md Mozaharul Islam</div>' +
-            '<div style="width:18%;height:1px;background:#9cb8d9;margin:1.6cqi auto 0"></div>' +
-            '<div style="margin-top:2cqi;font-size:1.35cqi;letter-spacing:.2em;text-transform:uppercase;color:#64748b">has successfully completed the</div>' +
-            '<div style="margin-top:1cqi;font-size:2.9cqi;font-weight:700;color:#0f172a">AI Training and Evaluation: The Basics</div>' +
-            '<div style="margin-top:1.4cqi;font-size:1.35cqi;color:#475569">Issued on <strong style="color:#0f172a">December 14, 2026</strong></div>' +
-            '<div class="vc-sov-badge"><span style="display:inline-flex;width:3.2cqi;height:3.2cqi;border-radius:999px;background:#0a4c8d;color:#fff;align-items:center;justify-content:center;font-size:1.7cqi">&#10003;</span><div style="text-align:left;line-height:1.15"><div style="font-size:1cqi;text-transform:uppercase;letter-spacing:.16em;color:#0a4c8d;font-weight:600">Verified</div><div style="font-size:1.5cqi;font-weight:700;color:#072a52">Sovrano AI</div></div></div>' +
-          '</div>' +
-        '</div>';
-      }
-
-      var mSlot = document.getElementById('vc-slot-mercor');
-      var sSlot = document.getElementById('vc-slot-sovrano');
-      if (mSlot) mSlot.innerHTML = mercorHtml('th');
-      if (sSlot) sSlot.innerHTML = sovranoHtml('th');
-
-      var certs = [
-        { issuer: 'OneForma Community', title: 'AI Expert Foundations Pathway', meta: 'October 17, 2026 · ID: qgz9lge0u9', detail: 'Oct 2026', url: 'https://community.oneforma.com/public/certificate/qgz9lge0u9', img: './cert-oneforma.png' },
-        { issuer: 'Mercor', title: 'Introduction to AI Agent', meta: 'October 10, 2026 · ID: MRC-2026-T2CRV6JD', detail: 'Oct 2026', url: 'https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD', kind: 'mercor' },
-        { issuer: 'Sovrano AI', title: 'AI Training and Evaluation: The Basics', meta: 'December 14, 2026 · ID: SOV-S35HSAAE', detail: 'Dec 2026', url: 'https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&utm_source=user&utm_medium=referral&utm_campaign=certificateShare', kind: 'sovrano' },
-        { issuer: 'Corpshore AI', title: 'English (International Standard) Reading and Usage Skill Assessment Certificate', meta: 'October 27, 2026 · ID: JW-2026-0F926338', detail: '98% score · Oct 2026', url: 'https://platform.corpshore.ai/api/certificate/JW-2026-0F926338', img: './cert-corpshore.png' },
-        { issuer: 'University of Helsinki & MinnaLearn', title: 'Elements of AI', meta: 'December 26, 2026 · ID: nfqukgpx8v', detail: '2 ECTS · Dec 2026', url: 'https://certificates.mooc.fi/validate/nfqukgpx8v', img: './cert-elements-of-ai.png' }
-      ];
-      var modal = document.getElementById('cert-modal');
-      var mIssuer = document.getElementById('cert-modal-issuer');
-      var mTitle = document.getElementById('cert-modal-title');
-      var mFrame = document.getElementById('cert-modal-frame');
-      var mDetail = document.getElementById('cert-modal-detail');
-      var mVerify = document.getElementById('cert-modal-verify');
-      function closeModal() {
-        modal.hidden = true;
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('.cert-thumb-btn, .cert-preview-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var c = certs[Number(btn.getAttribute('data-cert-idx'))];
-          if (!c) return;
-          mIssuer.textContent = c.issuer + ' · ' + c.meta;
-          mTitle.textContent = c.title;
-          mDetail.textContent = c.detail;
-          mVerify.setAttribute('href', c.url);
-          if (c.img) {
-            mFrame.innerHTML = '<img src="' + c.img + '" alt="' + c.issuer + ' — ' + c.title + '">';
-          } else if (c.kind === 'mercor') {
-            mFrame.innerHTML = '<div style="aspect-ratio:10/7">' + mercorHtml('md') + '</div>';
-          } else if (c.kind === 'sovrano') {
-            mFrame.innerHTML = '<div style="aspect-ratio:10/7">' + sovranoHtml('md') + '</div>';
-          }
-          modal.hidden = false;
-          document.body.style.overflow = 'hidden';
-        });
-      });
-      document.getElementById('cert-modal-close').addEventListener('click', closeModal);
-      document.getElementById('cert-modal-done').addEventListener('click', closeModal);
-      modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
-      window.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-    })();
   </script>
 </body>
 </html>

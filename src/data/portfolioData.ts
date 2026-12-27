@@ -49,9 +49,6 @@ export interface CertificationItem {
   title: string;
   detail?: string;
   certificateUrl?: string;
-  imageSrc?: string;
-  imageAlt?: string;
-  previewKind?: 'mercor' | 'sovrano';
   credentialId?: string;
   issuedDate?: string;
 }
@@ -272,8 +269,7 @@ export const PORTFOLIO_PROFILE = {
   resumePdfUrl: './Md_Mozaharul_Islam_Resume.pdf',
   resumePdfFilename: 'Md_Mozaharul_Islam_Resume.pdf',
   portraitPrimarySrc: './profile.png',
-  portraitFallbackSrc:
-    './assets/aistudio/Polished_Office_Portrait_with_Warm_Bokeh_upscaled_upscaled_b7cb2e0b.png',
+  portraitFallbackSrc: './profile.png',
   contact: {
     location: 'Dhaka, Bangladesh',
     arrangement: 'Remote opportunities',
@@ -556,10 +552,6 @@ export const PORTFOLIO_PROFILE = {
       detail: 'Oct 2026',
       issuedDate: 'October 17, 2026',
       credentialId: 'qgz9lge0u9',
-      imageSrc:
-        './assets/aistudio/qgz9lge0u9_1792197252193-1792197252193_3e6f087a.png',
-      imageAlt:
-        'OneForma Community Certificate of Completion — AI Expert Foundations Pathway for Md Mozaharul Islam',
       certificateUrl:
         'https://community.oneforma.com/public/certificate/qgz9lge0u9',
     },
@@ -569,7 +561,6 @@ export const PORTFOLIO_PROFILE = {
       detail: 'Oct 2026',
       issuedDate: 'October 10, 2026',
       credentialId: 'MRC-2026-T2CRV6JD',
-      previewKind: 'mercor',
       certificateUrl: 'https://work.mercor.com/learn/verify/MRC-2026-T2CRV6JD',
     },
     {
@@ -578,7 +569,6 @@ export const PORTFOLIO_PROFILE = {
       detail: 'Dec 2026',
       issuedDate: 'December 14, 2026',
       credentialId: 'SOV-S35HSAAE',
-      previewKind: 'sovrano',
       certificateUrl:
         'https://app.sovrano.ai/certificate?certId=SOV-S35HSAAE&utm_source=user&utm_medium=referral&utm_campaign=certificateShare',
     },
@@ -589,9 +579,6 @@ export const PORTFOLIO_PROFILE = {
       detail: '98% score · Oct 2026',
       issuedDate: 'October 27, 2026',
       credentialId: 'JW-2026-0F926338',
-      imageSrc: './assets/aistudio/JW-2026-0F926338__1__8f495181.png',
-      imageAlt:
-        'Corpshore AI Certificate of Achievement — English Reading and Usage Skill Assessment (98%) for Md Mozaharul Islam',
       certificateUrl:
         'https://platform.corpshore.ai/api/certificate/JW-2026-0F926338',
     },
@@ -601,9 +588,6 @@ export const PORTFOLIO_PROFILE = {
       detail: '2 ECTS · Dec 2026',
       issuedDate: 'December 26, 2026',
       credentialId: 'nfqukgpx8v',
-      imageSrc: './assets/aistudio/certificate-elements-of-ai_4c68040f.png',
-      imageAlt:
-        'University of Helsinki and MinnaLearn Certificate of Completion — Elements of AI (2 ECTS) for MD MOZAHARUL ISLAM',
       certificateUrl: 'https://certificates.mooc.fi/validate/nfqukgpx8v',
     },
   ] satisfies CertificationItem[],
@@ -688,7 +672,7 @@ export const WEB_PROJECTS: WebProjectItem[] = [
     subtitleBn:
       'শিশুদের জন্য মৌলিক জলরঙের গল্পের বইয়ের শিল্পকর্ম ও অভিব্যক্তিপূর্ণ কণ্ঠে গল্প পাঠ।',
     url: 'https://mozahar34.github.io/kidol/',
-    imageSrc: './assets/aistudio/Playful_Kids_Learning_Emblem_8871fb6f.png',
+    imageSrc: './kidol-emblem.png',
     imageAlt:
       'KidOL emblem — playful illustrated kids with a graduation cap, open storybook, and star',
     tags: ['Storybook Web App', 'Watercolor Art', 'Voice Narration'],
@@ -1664,8 +1648,6 @@ export const UI_COPY = {
     certLead:
       'Completed 60+ certifications and assessments in total across AI training, data annotation, language evaluation, and project-specific platform requirements. Selected credentials are highlighted below.',
     verifyCertificate: 'Verify Certificate',
-    viewCertificate: 'View Certificate',
-    closePreview: 'Close Preview',
     webProjectsKicker: 'Featured Web Project',
     webProjectsTitle: 'Built & launched on the web',
     webProjectsLead:
@@ -1817,8 +1799,6 @@ export const UI_COPY = {
     certLead:
       'AI ট্রেনিং, ডেটা অ্যানোটেশন, ভাষা মূল্যায়ন এবং প্ল্যাটফর্মের শর্তানুযায়ী মোট ৬০টির বেশি সার্টিফিকেট ও মূল্যায়ন সম্পন্ন। নির্বাচিত ৬টি নিচে দেওয়া হলো।',
     verifyCertificate: 'সার্টিফিকেট দেখুন',
-    viewCertificate: 'বড় করে দেখুন',
-    closePreview: 'বন্ধ করুন',
     webProjectsKicker: 'নির্বাচিত ওয়েব প্রজেক্ট',
     webProjectsTitle: 'নির্মিত ও প্রকাশিত ওয়েব প্রজেক্ট',
     webProjectsLead:
