@@ -196,7 +196,7 @@ test('profile strictly matches latest resume facts and standalone HTML helper', 
 
   const html = buildStandaloneResumeHtml(PORTFOLIO_PROFILE);
   assert.ok(html.includes('Jan 2022 – Present'));
-  assert.ok(html.includes('https://mozahar34.github.io/Portfolio/'));
+  assert.ok(html.includes('https://mozahar34.github.io/portfolio/'));
   assert.ok(html.includes('100% score'));
   assert.ok(html.includes('Bangladeshi and Indian variants'));
   assert.ok(html.includes('US, UK, and Australian usage'));

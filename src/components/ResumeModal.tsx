@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { Download, Printer, X } from 'lucide-react';
 import { PORTFOLIO_PROFILE, UI_COPY, type Locale } from '../data/portfolioData';
+import {
+  downloadResumePdf,
+  getResumePdfHref,
+} from '../utils/downloadResume';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -10,7 +14,14 @@ interface ResumeModalProps {
 
 export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) {
   const copy = UI_COPY[lang];
-  const resumePdfHref = `${import.meta.env.BASE_URL}${PORTFOLIO_PROFILE.resumePdfUrl.replace(/^\.\//, '')}`;
+  const resumePdfHref = getResumePdfHref(PORTFOLIO_PROFILE.resumePdfUrl);
+
+  const handleDownloadPdf = (event?: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event) {
+      event.preventDefault();
+    }
+    void downloadResumePdf(resumePdfHref, PORTFOLIO_PROFILE.resumePdfFilename);
+  };
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -50,6 +61,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             <a
               href={resumePdfHref}
               download={PORTFOLIO_PROFILE.resumePdfFilename}
+              onClick={handleDownloadPdf}
               className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-md bg-[#1d4ed8] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1e40af]"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -57,7 +69,8 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </a>
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => handleDownloadPdf()}
+              aria-label="Download Preview Resume PDF (Print)"
               className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0b1f3a] transition-colors hover:border-[#0b1f3a]"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
@@ -74,7 +87,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
           </div>
         </div>
 
-        <div className="space-y-6 p-6 text-slate-700 sm:p-8">
+        <div className="print-body space-y-6 p-6 text-slate-700 sm:p-8">
           <header className="border-b-2 border-[#0b1f3a] pb-4 text-center">
             <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0b1f3a]">
               {PORTFOLIO_PROFILE.name.toUpperCase()}
@@ -128,7 +141,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </h4>
             <div className="space-y-4">
               {PORTFOLIO_PROFILE.experiences.map((job) => (
-                <div key={job.id}>
+                <div key={job.id} className="print-block">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
                     <strong className="text-[#0b1f3a]">
                       {job.role} | {job.organization} ({job.engagementType})
@@ -155,7 +168,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </p>
           </div>
 
-          <div>
+          <div className="print-block">
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
               SELECTED CERTIFICATIONS &amp; ASSESSMENTS
             </h4>
@@ -174,7 +187,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </p>
           </div>
 
-          <div>
+          <div className="print-block">
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
               EDUCATION
             </h4>
@@ -196,7 +209,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </ul>
           </div>
 
-          <div>
+          <div className="print-block">
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
               LANGUAGES
             </h4>
@@ -210,7 +223,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </ul>
           </div>
 
-          <div>
+          <div className="print-block">
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
               AREA OF INTEREST
             </h4>
@@ -226,7 +239,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             </div>
           </div>
 
-          <div>
+          <div className="print-block">
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
               WORK AVAILABILITY
             </h4>

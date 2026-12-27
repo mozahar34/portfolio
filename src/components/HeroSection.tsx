@@ -16,6 +16,10 @@ import {
   type Locale,
 } from '../data/portfolioData';
 import type { ThemeMode } from '../App';
+import {
+  downloadResumePdf,
+  getResumePdfHref,
+} from '../utils/downloadResume';
 
 interface HeroSectionProps {
   lang: Locale;
@@ -43,41 +47,13 @@ export function HeroSection({
       : PORTFOLIO_PROFILE.portraitFallbackSrc;
   const imgSrc = `${import.meta.env.BASE_URL}${rawImgSrc.replace(/^\.\//, '')}?v=2`;
 
-  const resumePdfHref = `${import.meta.env.BASE_URL}${PORTFOLIO_PROFILE.resumePdfUrl.replace(/^\.\//, '')}`;
+  const resumePdfHref = getResumePdfHref(PORTFOLIO_PROFILE.resumePdfUrl);
 
-  const handleDownloadResume = async (
+  const handleDownloadResume = (
     event: React.MouseEvent<HTMLAnchorElement>
   ) => {
     event.preventDefault();
-    try {
-      const response = await fetch(resumePdfHref, { cache: 'no-store' });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const buffer = await response.arrayBuffer();
-      const header = new TextDecoder('latin1').decode(
-        new Uint8Array(buffer.slice(0, 5))
-      );
-      if (header !== '%PDF-') {
-        throw new Error('Invalid PDF header');
-      }
-      const blob = new Blob([buffer], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = PORTFOLIO_PROFILE.resumePdfFilename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-    } catch {
-      const a = document.createElement('a');
-      a.href = resumePdfHref;
-      a.download = PORTFOLIO_PROFILE.resumePdfFilename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
+    void downloadResumePdf(resumePdfHref, PORTFOLIO_PROFILE.resumePdfFilename);
   };
 
   const handleDownloadRubric = () => {

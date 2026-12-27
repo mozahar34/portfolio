@@ -64,6 +64,17 @@
 }
 
 @media print {
+  @page {
+    size: letter;
+    margin: 0.3in 0.38in;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #334155 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   .no-print {
     display: none !important;
   }
@@ -72,10 +83,66 @@
     inset: auto !important;
     background: #ffffff !important;
     padding: 0 !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
   }
   .print-sheet {
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     max-width: 100% !important;
+    background: #ffffff !important;
+  }
+  .print-body {
+    padding: 0 !important;
+    font-size: 8.6pt !important;
+    line-height: 1.3 !important;
+  }
+  .print-body > * + * {
+    margin-top: 8px !important;
+  }
+  .print-body header {
+    padding-bottom: 6px !important;
+  }
+  .print-body header h3 {
+    font-size: 16pt !important;
+    line-height: 1.15 !important;
+  }
+  .print-body header p {
+    font-size: 8.1pt !important;
+    line-height: 1.26 !important;
+    margin-top: 2px !important;
+  }
+  .print-body h4 {
+    font-size: 7.9pt !important;
+    margin-bottom: 3px !important;
+    padding-bottom: 2px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .print-body p,
+  .print-body li,
+  .print-body .space-y-1\.5 > *,
+  .print-body .space-y-2 > *,
+  .print-body .space-y-1 > *,
+  .print-body .space-y-4 > * {
+    font-size: 8.05pt !important;
+    line-height: 1.3 !important;
+  }
+  .print-body .space-y-1\.5 > * + *,
+  .print-body .space-y-2 > * + *,
+  .print-body .space-y-1 > * + * {
+    margin-top: 2px !important;
+  }
+  .print-body .space-y-4 > * + * {
+    margin-top: 6px !important;
+  }
+  .print-body ul {
+    margin-top: 2px !important;
+    padding-left: 15px !important;
+  }
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
