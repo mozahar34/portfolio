@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1f3a'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='white'>MI</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
@@ -676,7 +676,7 @@
     .guides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
     .guide-card { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; background: var(--card-alt); padding: 28px; transition: border-color .2s, box-shadow .2s, background-color .2s; }
     .guide-card:hover { border-color: var(--blue); background: var(--card); box-shadow: 0 18px 42px -26px rgba(11,31,58,.25); }
-    .guide-cover-wrap { display: block; margin-bottom: 18px; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: #f1f5f9; text-decoration: none; }
+    .guide-cover-wrap { display: block; width: 100%; max-width: 210px; margin: 0 auto 18px; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: #f1f5f9; text-decoration: none; }
     html.dark .guide-cover-wrap { background: #07111f; }
     .guide-cover { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; transition: transform .3s ease; }
     .guide-cover-wrap:hover .guide-cover { transform: scale(1.02); }
@@ -687,10 +687,11 @@
     .guide-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .guide-cat { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
     .guide-num { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-    .guide-card h3 { margin: 0; font-size: 18.5px; line-height: 1.36; color: var(--heading); }
+    .guide-card h3 { margin: 0; font-family: "Lora", "Hind Siliguri", Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--heading); }
     .guide-card h3 a { text-decoration: none; }
-    .guide-card h3 a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
-    .guide-sum { margin: 14px 0 0; font-size: 15px; line-height: 1.68; color: var(--text-soft); }
+    .guide-card h3 a:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .guide-sub { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; line-height: 1.52; color: var(--muted); text-align: left; }
+    .guide-sum { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.62; color: var(--text-soft); text-align: left; }
     .guide-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
     .guide-foot strong { color: var(--heading); }
     .guide-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px; background: #0b1f3a; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
@@ -1441,8 +1442,9 @@ Hope this helps!</p>
                 <span class="guide-cover-fallback">The No-Code AI Trainer’s Playbook<small>Xdrian T. Vale</small></span>
               </a>
               <div class="guide-top"><span class="guide-cat" data-i18n="g1Cat">AI Evaluation &amp; Career Guide</span><span class="guide-num mono">01</span></div>
-              <h3><a href="https://a.co/d/03T7Ws9y" target="_blank" rel="noopener noreferrer" data-i18n="g1Title">The No-Code AI Trainer’s Playbook: How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career</a></h3>
-              <p class="guide-sum justify" data-i18n="g1Sum">Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.</p>
+              <h3><a href="https://a.co/d/03T7Ws9y" target="_blank" rel="noopener noreferrer" data-i18n="g1Title">The No-Code AI Trainer’s Playbook</a></h3>
+              <p class="guide-sub" data-i18n="g1Sub">How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career</p>
+              <p class="guide-sum" data-i18n="g1Sum">Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.</p>
             </div>
             <div class="guide-foot">
               <span><span data-i18n="gPenLbl">Pen name:</span> <strong>Xdrian T. Vale</strong></span>
@@ -1451,13 +1453,14 @@ Hope this helps!</p>
           </article>
           <article class="guide-card">
             <div>
-              <a class="guide-cover-wrap" href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" aria-label="YOUR FIRST FREELANCE CLIENT IN 30 DAYS">
-                <img class="guide-cover" src="./books/first-freelance-client.jpg" alt="Book cover for YOUR FIRST FREELANCE CLIENT IN 30 DAYS by Xdrian T. Vale" data-alt-en="Book cover for YOUR FIRST FREELANCE CLIENT IN 30 DAYS by Xdrian T. Vale" data-alt-bn="Xdrian T. Vale রচিত YOUR FIRST FREELANCE CLIENT IN 30 DAYS বইয়ের প্রচ্ছদ" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="guide-cover-fallback">YOUR FIRST FREELANCE CLIENT IN 30 DAYS<small>Xdrian T. Vale</small></span>
+              <a class="guide-cover-wrap" href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" aria-label="Your First Freelance Client in 30 Days">
+                <img class="guide-cover" src="./books/first-freelance-client.jpg" alt="Book cover for Your First Freelance Client in 30 Days by Xdrian T. Vale" data-alt-en="Book cover for Your First Freelance Client in 30 Days by Xdrian T. Vale" data-alt-bn="Xdrian T. Vale রচিত Your First Freelance Client in 30 Days বইয়ের প্রচ্ছদ" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="guide-cover-fallback">Your First Freelance Client in 30 Days<small>Xdrian T. Vale</small></span>
               </a>
               <div class="guide-top"><span class="guide-cat" data-i18n="g2Cat">Freelancing Playbook · Templates</span><span class="guide-num mono">02</span></div>
-              <h3><a href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" data-i18n="g2Title">YOUR FIRST FREELANCE CLIENT IN 30 DAYS: A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates and Worksheets)</a></h3>
-              <p class="guide-sum justify" data-i18n="g2Sum">Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.</p>
+              <h3><a href="https://a.co/d/04ubUTlP" target="_blank" rel="noopener noreferrer" data-i18n="g2Title">Your First Freelance Client in 30 Days</a></h3>
+              <p class="guide-sub" data-i18n="g2Sub">A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates &amp; Worksheets)</p>
+              <p class="guide-sum" data-i18n="g2Sum">Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.</p>
             </div>
             <div class="guide-foot">
               <span><span data-i18n="gPenLbl">Pen name:</span> <strong>Xdrian T. Vale</strong></span>
@@ -1471,8 +1474,9 @@ Hope this helps!</p>
                 <span class="guide-cover-fallback">AI Made Simple<small>Xdrian T. Vale</small></span>
               </a>
               <div class="guide-top"><span class="guide-cat" data-i18n="g3Cat">Beginner AI Primer</span><span class="guide-num mono">03</span></div>
-              <h3><a href="https://a.co/d/0eFtPWbT" target="_blank" rel="noopener noreferrer" data-i18n="g3Title">AI Made Simple: A Beginner's Guide to Understanding and Using Artificial Intelligence in Everyday Life</a></h3>
-              <p class="guide-sum justify" data-i18n="g3Sum">Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.</p>
+              <h3><a href="https://a.co/d/0eFtPWbT" target="_blank" rel="noopener noreferrer" data-i18n="g3Title">AI Made Simple</a></h3>
+              <p class="guide-sub" data-i18n="g3Sub">A Beginner’s Guide to Understanding and Using Artificial Intelligence in Everyday Life</p>
+              <p class="guide-sum" data-i18n="g3Sum">Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.</p>
             </div>
             <div class="guide-foot">
               <span><span data-i18n="gPenLbl">Pen name:</span> <strong>Xdrian T. Vale</strong></span>
@@ -1735,9 +1739,9 @@ Hope this helps!</p>
         verifyCert: 'Verify Certificate ↗', addPrefix: 'Additional:',
         projK: 'Featured Web Project', projT: 'Built & launched on the web', projL: 'Independent web creation designed for engaging storytelling, original illustration, and accessible audio playback.', projCat: 'Live Web Project', projSub: 'Original watercolor storybook art & expressive voice narration for kids.', projTags: 'Storybook Web App · Watercolor Art · Voice Narration', visitSite: 'Visit Website ↗',
         guidesK: 'Published Guides', guidesT: 'Practical guides on AI training, freelancing & everyday AI', guidesL: 'Self-published beginner playbooks written under the pen name Xdrian T. Vale (primary legal author: Md Mozaharul Islam), translating hands-on remote evaluation and freelance lessons into step-by-step templates.', gPenLbl: 'Pen name:', gLegalLbl: 'Legal author:', gAmazon: 'View on Amazon ↗',
-        g1Cat: 'AI Evaluation & Career Guide', g1Title: 'The No-Code AI Trainer’s Playbook: How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career', g1Sum: 'Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.',
-        g2Cat: 'Freelancing Playbook · Templates', g2Title: 'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates and Worksheets)', g2Sum: 'Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.',
-        g3Cat: 'Beginner AI Primer', g3Title: "AI Made Simple: A Beginner's Guide to Understanding and Using Artificial Intelligence in Everyday Life", g3Sum: 'Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.',
+        g1Cat: 'AI Evaluation & Career Guide', g1Title: 'The No-Code AI Trainer’s Playbook', g1Sub: 'How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career', g1Sum: 'Practical roadmap covering remote AI training platforms, assessment preparation, rubric-based evaluation habits, and sustainable freelance workflows.',
+        g2Cat: 'Freelancing Playbook · Templates', g2Title: 'Your First Freelance Client in 30 Days', g2Sub: 'A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates & Worksheets)', g2Sum: 'Actionable 30-day beginner framework with proposal templates and planning worksheets for landing first freelance clients and managing payments.',
+        g3Cat: 'Beginner AI Primer', g3Title: 'AI Made Simple', g3Sub: 'A Beginner’s Guide to Understanding and Using Artificial Intelligence in Everyday Life', g3Sum: 'Clear, jargon-free introduction explaining how modern AI tools work and how everyday readers can apply them responsibly and effectively.',
         txK: 'Audio Transcription QA Showcase', txT: 'Before-and-after transcript auditing sample', txL: 'De-identified illustrative dialogue showing speaker-turn fixes, timestamp realignment, non-speech tags ([pause], [laughter], [noise]), punctuation polish, and PII redaction.', txSplit: 'Side-by-Side', txRaw: 'Raw Draft', txAud: 'Audited Final', txRawBadge: 'Raw ASR Draft · 11 Issues', txAudBadge: 'QA Audited · Verified', txChkT: 'Key Audit Standards Checked',
         eduK: 'Education', eduT: 'Academic background', eduL: 'Formal foundation in computer science, engineering, and analytical problem-solving supporting rigorous AI evaluation and quality assurance.',
         langK: 'Languages & Focus Areas', langT: 'Bilingual proficiency and fields of interest', langL: 'Native Bengali and advanced English coverage across regional variants, combined with focused specialization in responsible AI, evaluation, and low-resource language technology.',
@@ -1775,9 +1779,9 @@ Hope this helps!</p>
         verifyCert: 'সার্টিফিকেট দেখুন ↗', addPrefix: 'অতিরিক্ত:',
         projK: 'নির্বাচিত ওয়েব প্রজেক্ট', projT: 'নির্মিত ও প্রকাশিত ওয়েব প্রজেক্ট', projL: 'শিশুদের উপযোগী গল্প, মৌলিক শিল্পকর্ম ও সহজ অডিও অভিজ্ঞতার জন্য তৈরি স্বাধীন ওয়েব প্রজেক্ট।', projCat: 'লাইভ ওয়েব প্রজেক্ট', projSub: 'শিশুদের জন্য মৌলিক জলরঙের গল্পের বইয়ের শিল্পকর্ম ও অভিব্যক্তিপূর্ণ কণ্ঠে গল্প পাঠ।', projTags: 'গল্পের ওয়েব অ্যাপ · জলরঙ শিল্পকর্ম · ভয়েস ন্যারেশন', visitSite: 'ওয়েবসাইট দেখুন ↗',
         guidesK: 'প্রকাশিত গাইডসমূহ', guidesT: 'AI ট্রেনিং, ফ্রিল্যান্সিং ও দৈনন্দিন AI নিয়ে ব্যবহারিক গাইড', guidesL: 'কলমি নাম Xdrian T. Vale হিসেবে প্রকাশিত (মূল লেখক: Md Mozaharul Islam) ব্যবহারিক নির্দেশিকা, যেখানে রিমোট AI মূল্যায়ন ও ফ্রিল্যান্সিংয়ের ধাপে ধাপে টেমপ্লেট ও অভিজ্ঞতা সংকলিত হয়েছে।', gPenLbl: 'কলমি নাম:', gLegalLbl: 'মূল লেখক:', gAmazon: 'Amazon-এ দেখুন ↗',
-        g1Cat: 'AI মূল্যায়ন ও ক্যারিয়ার গাইড', g1Title: 'The No-Code AI Trainer’s Playbook: রিমোট AI মূল্যায়নের কাজ পাওয়া, প্ল্যাটফর্ম অ্যাসেসমেন্টে উত্তীর্ণ হওয়া এবং নমনীয় ফ্রিল্যান্স ক্যারিয়ার গড়ার গাইড', g1Sum: 'রিমোট AI ট্রেনিং প্ল্যাটফর্ম, অ্যাসেসমেন্ট প্রস্তুতি, রুব্রিক-ভিত্তিক মূল্যায়ন কৌশল এবং টেকসই ফ্রিল্যান্স কাজের ব্যবহারিক নির্দেশিকা।',
-        g2Cat: 'ফ্রিল্যান্সিং গাইড · টেমপ্লেটসহ', g2Title: 'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: ক্লায়েন্ট খোঁজা, প্রপোজাল লেখা ও পেমেন্ট পাওয়ার ধাপে ধাপে গাইড (টেমপ্লেট ও ওয়ার্কশিটসহ)', g2Sum: 'প্রথম ফ্রিল্যান্স ক্লায়েন্ট পাওয়া, প্রপোজাল তৈরি ও পেমেন্ট ব্যবস্থাপনার জন্য টেমপ্লেট ও ওয়ার্কশিটসহ ৩০ দিনের বাস্তবসম্মত নির্দেশিকা।',
-        g3Cat: 'প্রাথমিক AI নির্দেশিকা', g3Title: 'AI Made Simple: দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা বোঝা ও ব্যবহারের সহজ প্রাথমিক গাইড', g3Sum: 'সহজ ভাষায় আধুনিক AI টুলসের কার্যপদ্ধতি এবং দৈনন্দিন জীবনে দায়িত্বশীল ও কার্যকর ব্যবহারের পরিচিতিমূলক বই।',
+        g1Cat: 'AI মূল্যায়ন ও ক্যারিয়ার গাইড', g1Title: 'The No-Code AI Trainer’s Playbook', g1Sub: 'রিমোট AI মূল্যায়নের কাজ পাওয়া, প্ল্যাটফর্ম অ্যাসেসমেন্টে উত্তীর্ণ হওয়া এবং নমনীয় ফ্রিল্যান্স ক্যারিয়ার গড়ার গাইড', g1Sum: 'রিমোট AI ট্রেনিং প্ল্যাটফর্ম, অ্যাসেসমেন্ট প্রস্তুতি, রুব্রিক-ভিত্তিক মূল্যায়ন কৌশল এবং টেকসই ফ্রিল্যান্স কাজের ব্যবহারিক নির্দেশিকা।',
+        g2Cat: 'ফ্রিল্যান্সিং গাইড · টেমপ্লেটসহ', g2Title: 'Your First Freelance Client in 30 Days', g2Sub: 'ক্লায়েন্ট খোঁজা, প্রপোজাল লেখা ও পেমেন্ট পাওয়ার ধাপে ধাপে গাইড (টেমপ্লেট ও ওয়ার্কশিটসহ)', g2Sum: 'প্রথম ফ্রিল্যান্স ক্লায়েন্ট পাওয়া, প্রপোজাল তৈরি ও পেমেন্ট ব্যবস্থাপনার জন্য টেমপ্লেট ও ওয়ার্কশিটসহ ৩০ দিনের বাস্তবসম্মত নির্দেশিকা।',
+        g3Cat: 'প্রাথমিক AI নির্দেশিকা', g3Title: 'AI Made Simple', g3Sub: 'দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা বোঝা ও ব্যবহারের সহজ প্রাথমিক গাইড', g3Sum: 'সহজ ভাষায় আধুনিক AI টুলসের কার্যপদ্ধতি এবং দৈনন্দিন জীবনে দায়িত্বশীল ও কার্যকর ব্যবহারের পরিচিতিমূলক বই।',
         txK: 'অডিও ট্রান্সক্রিপশন QA প্রদর্শনী', txT: 'ট্রান্সক্রিপ্ট অডিটের আগে ও পরের তুলনামূলক নমুনা', txL: 'ব্যক্তিগত তথ্যমুক্ত কাল্পনিক সংলাপের মাধ্যমে দেখানো হয়েছে কীভাবে স্পিকার-টার্ন সংশোধন, টাইমস্ট্যাম্প সমন্বয়, নন-স্পিচ ট্যাগ ([pause], [laughter], [noise]), বিরামচিহ্ন ও PII রিডাকশন সম্পন্ন করা হয়।', txSplit: 'পাশাপাশি তুলনা', txRaw: 'কাঁচা খসড়া', txAud: 'অডিটকৃত চূড়ান্ত', txRawBadge: 'কাঁচা ASR খসড়া · ১১টি ত্রুটি', txAudBadge: 'QA অডিটকৃত · যাচাইকৃত', txChkT: 'যাচাইকৃত মূল অডিট মানদণ্ড',
         eduK: 'শিক্ষাগত যোগ্যতা', eduT: 'একাডেমিক পটভূমি', eduL: 'কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং বিষয়ে প্রাতিষ্ঠানিক ভিত্তি, যা বিশ্লেষণাত্মক AI মূল্যায়ন ও মান নিয়ন্ত্রণে সহায়তা করে।',
         langK: 'ভাষা ও আগ্রহের ক্ষেত্র', langT: 'দ্বিভাষিক দক্ষতা ও গবেষণার ক্ষেত্রসমূহ', langL: 'বাংলাদেশি ও ভারতীয় বাংলা এবং আন্তর্জাতিক ইংরেজি (US, UK ও Australian) ভাষায় দক্ষতা, সাথে রেসপন্সিবল AI ও লো-রিসোর্স ল্যাঙ্গুয়েজ টেকনোলজিতে বিশেষ আগ্রহ।',

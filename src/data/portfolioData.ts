@@ -71,6 +71,8 @@ export interface PublishedGuideItem {
   id: string;
   title: string;
   titleBn: string;
+  subtitle: string;
+  subtitleBn: string;
   category: string;
   categoryBn: string;
   summary: string;
@@ -725,10 +727,12 @@ export const WEB_PROJECTS: WebProjectItem[] = [
 export const PUBLISHED_GUIDES: PublishedGuideItem[] = [
   {
     id: 'no-code-ai-trainer-playbook',
-    title:
-      'The No-Code AI Trainer’s Playbook: How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career',
-    titleBn:
-      'The No-Code AI Trainer’s Playbook: রিমোট AI মূল্যায়নের কাজ পাওয়া, প্ল্যাটফর্ম অ্যাসেসমেন্টে উত্তীর্ণ হওয়া এবং নমনীয় ফ্রিল্যান্স ক্যারিয়ার গড়ার গাইড',
+    title: 'The No-Code AI Trainer’s Playbook',
+    titleBn: 'The No-Code AI Trainer’s Playbook',
+    subtitle:
+      'How to Land Remote AI Evaluation Work, Pass Platform Assessments, and Build a Flexible Freelance Career',
+    subtitleBn:
+      'রিমোট AI মূল্যায়নের কাজ পাওয়া, প্ল্যাটফর্ম অ্যাসেসমেন্টে উত্তীর্ণ হওয়া এবং নমনীয় ফ্রিল্যান্স ক্যারিয়ার গড়ার গাইড',
     category: 'AI Evaluation & Career Guide',
     categoryBn: 'AI মূল্যায়ন ও ক্যারিয়ার গাইড',
     summary:
@@ -746,10 +750,12 @@ export const PUBLISHED_GUIDES: PublishedGuideItem[] = [
   },
   {
     id: 'first-freelance-client-30-days',
-    title:
-      'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates and Worksheets)',
-    titleBn:
-      'YOUR FIRST FREELANCE CLIENT IN 30 DAYS: ক্লায়েন্ট খোঁজা, প্রপোজাল লেখা ও পেমেন্ট পাওয়ার ধাপে ধাপে গাইড (টেমপ্লেট ও ওয়ার্কশিটসহ)',
+    title: 'Your First Freelance Client in 30 Days',
+    titleBn: 'Your First Freelance Client in 30 Days',
+    subtitle:
+      'A Step-by-Step Beginner’s Guide to Finding Clients, Writing Proposals, and Getting Paid (With Templates & Worksheets)',
+    subtitleBn:
+      'ক্লায়েন্ট খোঁজা, প্রপোজাল লেখা ও পেমেন্ট পাওয়ার ধাপে ধাপে গাইড (টেমপ্লেট ও ওয়ার্কশিটসহ)',
     category: 'Freelancing Playbook · Templates',
     categoryBn: 'ফ্রিল্যান্সিং গাইড · টেমপ্লেটসহ',
     summary:
@@ -761,16 +767,18 @@ export const PUBLISHED_GUIDES: PublishedGuideItem[] = [
     primaryAuthor: 'Md Mozaharul Islam',
     coverSrc: './books/first-freelance-client.jpg',
     coverAlt:
-      'Book cover for YOUR FIRST FREELANCE CLIENT IN 30 DAYS by Xdrian T. Vale',
+      'Book cover for Your First Freelance Client in 30 Days by Xdrian T. Vale',
     coverAltBn:
-      'Xdrian T. Vale রচিত YOUR FIRST FREELANCE CLIENT IN 30 DAYS বইয়ের প্রচ্ছদ',
+      'Xdrian T. Vale রচিত Your First Freelance Client in 30 Days বইয়ের প্রচ্ছদ',
   },
   {
     id: 'ai-made-simple',
-    title:
-      "AI Made Simple: A Beginner's Guide to Understanding and Using Artificial Intelligence in Everyday Life",
-    titleBn:
-      'AI Made Simple: দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা বোঝা ও ব্যবহারের সহজ প্রাথমিক গাইড',
+    title: 'AI Made Simple',
+    titleBn: 'AI Made Simple',
+    subtitle:
+      'A Beginner’s Guide to Understanding and Using Artificial Intelligence in Everyday Life',
+    subtitleBn:
+      'দৈনন্দিন জীবনে কৃত্রিম বুদ্ধিমত্তা বোঝা ও ব্যবহারের সহজ প্রাথমিক গাইড',
     category: 'Beginner AI Primer',
     categoryBn: 'প্রাথমিক AI নির্দেশিকা',
     summary:

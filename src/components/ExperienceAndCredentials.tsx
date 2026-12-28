@@ -49,7 +49,7 @@ function GuideCover({ guide, lang }: { guide: PublishedGuideItem; lang: Locale }
       target="_blank"
       rel="noopener noreferrer"
       aria-label={title}
-      className="group/cover relative mb-5 block overflow-hidden rounded-lg border border-slate-200 bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:border-slate-700 dark:bg-[#07111f]"
+      className="group/cover relative mx-auto mb-5 block w-full max-w-[210px] overflow-hidden rounded-lg border border-slate-200 bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:border-slate-700 dark:bg-[#07111f]"
     >
       {failed ? (
         <div className="flex aspect-[2/3] w-full flex-col items-center justify-center bg-gradient-to-br from-[#0b1f3a] via-[#132f55] to-[#1d4ed8] p-6 text-center text-white">
@@ -265,18 +265,22 @@ export function ExperienceAndCredentials({
                     </span>
                   </div>
 
-                  <h3 className="font-display text-[19px] font-bold leading-snug tracking-tight text-[#0b1f3a] dark:text-slate-100">
+                  <h3 className="font-editorial text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#0b1f3a] dark:text-slate-100">
                     <a
                       href={guide.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-[#1d4ed8] hover:underline hover:underline-offset-4 dark:hover:text-blue-400"
+                      className="transition-colors hover:text-[#1d4ed8] hover:underline hover:decoration-1 hover:underline-offset-4 dark:hover:text-blue-400"
                     >
                       {lang === 'bn' ? guide.titleBn : guide.title}
                     </a>
                   </h3>
 
-                  <p className="prose-justify mt-3.5 text-[15px] leading-[1.68] text-slate-600 dark:text-slate-300">
+                  <p className="mt-2 text-left text-[13.5px] font-medium leading-[1.52] text-slate-500 dark:text-slate-400">
+                    {lang === 'bn' ? guide.subtitleBn : guide.subtitle}
+                  </p>
+
+                  <p className="mt-3.5 border-t border-slate-200/80 pt-3.5 text-left text-[14px] leading-[1.62] text-slate-600 dark:border-slate-700/70 dark:text-slate-300">
                     {lang === 'bn' ? guide.summaryBn : guide.summary}
                   </p>
                 </div>

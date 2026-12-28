@@ -4,6 +4,7 @@
 @theme {
   --font-sans: "DM Sans", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-editorial: "Lora", "Hind Siliguri", Georgia, Cambria, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -48,6 +49,10 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
 .prose-justify {

@@ -360,6 +360,8 @@ test('Published Guides, Audio Transcription QA, new platform chips, and Sample Q
     assert.ok(guide.coverAltBn.length > 10);
     assert.ok(guide.title.length > 10);
     assert.ok(guide.titleBn.length > 10);
+    assert.ok(guide.subtitle.length > 20);
+    assert.ok(guide.subtitleBn.length > 20);
     assert.ok(guide.summary.length > 20);
     assert.ok(guide.summaryBn.length > 20);
   }
