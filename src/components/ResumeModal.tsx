@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Download, Printer, X } from 'lucide-react';
 import { PORTFOLIO_PROFILE, UI_COPY, type Locale } from '../data/portfolioData';
+import { CV_DATA } from '../data/cvData';
 import {
   downloadResumePdf,
   getResumePdfHref,
@@ -90,19 +91,40 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
         <div className="print-body space-y-6 p-6 text-slate-700 sm:p-8">
           <header className="border-b-2 border-[#0b1f3a] pb-4 text-center">
             <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0b1f3a]">
-              {PORTFOLIO_PROFILE.name.toUpperCase()}
+              {CV_DATA.name}
             </h3>
-            <p className="mt-1.5 text-[13.5px] font-semibold text-[#1d4ed8]">
-              {PORTFOLIO_PROFILE.headlineRoles.join(' | ')}
+            <p className="mt-1.5 text-[13.5px] font-semibold tracking-[0.02em] text-[#1d4ed8]">
+              {CV_DATA.headline}
             </p>
-            <p className="mt-1.5 text-[13px] text-slate-600">
+            <p className="mt-1.5 text-[12.5px] text-slate-600">
               {PORTFOLIO_PROFILE.contact.location} |{' '}
-              {PORTFOLIO_PROFILE.contact.whatsappDisplay} (WhatsApp) |{' '}
-              {PORTFOLIO_PROFILE.contact.email} |{' '}
-              {PORTFOLIO_PROFILE.contact.linkedinDisplay}
+              <a
+                href={`mailto:${PORTFOLIO_PROFILE.contact.email}`}
+                className="text-slate-700 hover:underline"
+              >
+                {PORTFOLIO_PROFILE.contact.email}
+              </a>{' '}
+              | {PORTFOLIO_PROFILE.contact.whatsappDisplay}
             </p>
-            <p className="mt-1 text-xs font-semibold text-[#0b1f3a]">
-              Portfolio: {PORTFOLIO_PROFILE.contact.portfolioUrl}
+            <p className="mt-0.5 text-[12.5px] text-slate-600">
+              LinkedIn:{' '}
+              <a
+                href={PORTFOLIO_PROFILE.contact.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-700 hover:underline"
+              >
+                {PORTFOLIO_PROFILE.contact.linkedinDisplay}
+              </a>{' '}
+              | Portfolio:{' '}
+              <a
+                href={CV_DATA.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#0b1f3a] hover:underline"
+              >
+                {CV_DATA.portfolioUrl}
+              </a>
             </p>
           </header>
 
@@ -110,13 +132,9 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
               PROFESSIONAL SUMMARY
             </h4>
-            <div className="space-y-2 text-[13px] leading-[1.68]">
-              {PORTFOLIO_PROFILE.summaryParagraphs.map((p) => (
-                <p key={p.slice(0, 20)} className="prose-justify">
-                  {p}
-                </p>
-              ))}
-            </div>
+            <p className="prose-justify text-[13px] leading-[1.68]">
+              {CV_DATA.summary}
+            </p>
           </div>
 
           <div>
@@ -124,12 +142,12 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
               CORE SKILLS
             </h4>
             <div className="space-y-1.5 text-[12.5px] leading-[1.65]">
-              {PORTFOLIO_PROFILE.skillGroups.map((group) => (
+              {CV_DATA.skillGroups.map((group) => (
                 <p key={group.id} className="prose-justify">
                   <strong className="font-bold text-[#0b1f3a]">
                     {group.title}:
                   </strong>{' '}
-                  {group.items.join('; ')}.
+                  {group.description}
                 </p>
               ))}
             </div>
@@ -140,11 +158,11 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
               PROFESSIONAL EXPERIENCE
             </h4>
             <div className="space-y-4">
-              {PORTFOLIO_PROFILE.experiences.map((job) => (
+              {CV_DATA.experiences.map((job) => (
                 <div key={job.id} className="print-block">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
                     <strong className="text-[#0b1f3a]">
-                      {job.role} | {job.organization} ({job.engagementType})
+                      {job.role} | {job.organization} | {job.engagementType}
                     </strong>
                     <span className="font-mono text-xs font-medium text-slate-600 tabular-nums">
                       {job.period}
@@ -160,12 +178,6 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
                 </div>
               ))}
             </div>
-            <p className="prose-justify mt-3 text-xs italic text-slate-600">
-              <strong className="not-italic text-[#0b1f3a]">
-                Project metrics:
-              </strong>{' '}
-              {PORTFOLIO_PROFILE.projectMetricsNote}
-            </p>
           </div>
 
           <div className="print-block">
@@ -225,18 +237,23 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
 
           <div className="print-block">
             <h4 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold tracking-[0.08em] text-[#0b1f3a]">
-              AREA OF INTEREST
+              SELECTED WEB PROJECT
             </h4>
-            <div className="space-y-1.5 text-[12.5px] leading-[1.65]">
-              {PORTFOLIO_PROFILE.interestGroups.map((group) => (
-                <p key={group.id} className="prose-justify">
-                  <strong className="font-bold text-[#0b1f3a]">
-                    {group.title}:
-                  </strong>{' '}
-                  {group.items.join('; ')}.
-                </p>
-              ))}
-            </div>
+            <p className="prose-justify text-[12.5px] leading-[1.55]">
+              <strong className="text-[#0b1f3a]">
+                {CV_DATA.selectedProject.name} — {CV_DATA.selectedProject.subtitle}
+              </strong>{' '}
+              (
+              <a
+                href={CV_DATA.selectedProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#1d4ed8] hover:underline"
+              >
+                {CV_DATA.selectedProject.url}
+              </a>
+              ): {CV_DATA.selectedProject.description}
+            </p>
           </div>
 
           <div className="print-block">
@@ -244,8 +261,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
               WORK AVAILABILITY
             </h4>
             <p className="text-[12.5px] font-medium text-slate-700">
-              {PORTFOLIO_PROFILE.contact.availability} |{' '}
-              {PORTFOLIO_PROFILE.contact.arrangement}
+              {CV_DATA.availabilityLine}
             </p>
           </div>
         </div>

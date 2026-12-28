@@ -303,14 +303,11 @@ export const PORTFOLIO_PROFILE = {
   availabilityBanner:
     'Dhaka, Bangladesh · Remote · Immediately available · 40+ hrs/week',
   headlineRoles: [
-    'IMAGE & MULTIMODAL QA SPECIALIST',
-    'RUBRIC-BASED REVIEW',
+    'AI TRAINING & DATA QUALITY SPECIALIST',
     'BENGALI LANGUAGE EXPERT',
-    'RLHF & LLM EVALUATION',
-    'WEB DEVELOPER',
   ],
   leadSummary:
-    'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy.',
+    'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization. Completed 9,478 documented item tasks (plus 50 hours of transcription): reviewed 3,078 Bengali sentences (91% accuracy), 2,500 Bengali SMS QA submissions (95% accuracy), 2,400 audio/video/multimodal tasks, 1,500 AI-generated response evaluations (84% accuracy), and 50 hours of audio transcription QA (90% QA pass rate).',
   resumePdfUrl: './Md_Mozaharul_Islam_Resume.pdf',
   resumePdfFilename: 'Md_Mozaharul_Islam_Resume.pdf',
   portraitPrimarySrc: './profile.png',
@@ -318,7 +315,7 @@ export const PORTFOLIO_PROFILE = {
   contact: {
     location: 'Dhaka, Bangladesh',
     arrangement: 'Remote opportunities',
-    availability: 'Immediately available · 40+ hours per week',
+    availability: 'Immediately available · 40+ hours per week · UTC+6',
     email: 'mozahar34@gmail.com',
     linkedinUrl: 'https://www.linkedin.com/in/mdmozaharulislam/',
     linkedinDisplay: 'linkedin.com/in/mdmozaharulislam',
@@ -331,24 +328,24 @@ export const PORTFOLIO_PROFILE = {
     { value: '5 Years', label: 'Project-based experience (2022–2026)' },
     { value: '2,500', label: 'Bengali SMS QA · 95% accuracy' },
     { value: '2,400', label: 'Audio, video & multimodal QA tasks' },
-    { value: '1,500', label: 'AI-generated responses evaluated' },
+    { value: '1,500', label: 'AI responses evaluated · 84% accuracy' },
   ] satisfies MetricItem[],
   projectMetricsNote:
-    'Task volumes are approximate totals compiled from completed project assignments and submitted task counts; the 95% figure is the reported QA accuracy for the TELUS Digital project.',
+    'Task volumes are approximate totals compiled from completed project assignments: 90% QA pass rate (Appen Experts, 50 hrs), 95% QA accuracy (TELUS Digital, 2,500 SMS), 84% accuracy (Outlier, 1,500 evaluations), and 91% accuracy (RWS, 3,078 Bengali sentences).',
   summaryParagraphs: [
     'AI Training and Data Quality Specialist with five years of project-based experience (2022–2026) in RLHF, rubric-based LLM evaluation, multimodal annotation, Image QA, transcription QA, and Bengali localization.',
-    'Evaluated 1,500 AI-generated responses, completed 2,400 audio, video, and multimodal annotation/QA tasks, and reviewed 2,500 Bengali SMS QA submissions, achieving 95% accuracy. Skilled in structured rubric scoring, evidence-based evaluation rationales, taxonomy-based labeling, dataset validation, and linguistic quality assurance.',
-    'Known for precise guideline execution, systematic error detection, and privacy-aware data handling. Holds a B.Sc. in Computer Science and Engineering from BRAC University and is immediately available for remote opportunities at 40+ hours per week.',
+    'Completed 200+ freelance jobs across 100+ projects and 9,478 documented item tasks (plus 50 hours of audio transcription): reviewed 3,078 Bengali sentences (91% accuracy); reviewed approximately 2,500 Bengali SMS QA submissions (95% accuracy); completed 2,400 audio, video, and multimodal annotation/QA tasks alongside 1,500 AI-generated response evaluations (84% accuracy); and audited 50 hours of audio transcription (90% QA pass rate).',
+    'Skilled in rubric-based scoring, evidence-based rationales, taxonomy-driven labeling, linguistic QA, and privacy-aware data handling. Holds a B.Sc. in Computer Science and Engineering (BRAC University, 2020) and is immediately available for remote opportunities (40+ hours/week, UTC+6).',
   ],
   profileFacts: [
-    { term: 'Location', detail: 'Dhaka, Bangladesh' },
+    { term: 'Location', detail: 'Dhaka, Bangladesh (UTC+6)' },
     { term: 'Work Arrangement', detail: 'Remote opportunities' },
     { term: 'Availability', detail: 'Immediate · 40+ hrs/week' },
     { term: 'Experience', detail: '2022–2026 (5 years)' },
-    { term: 'Degree', detail: 'B.Sc. in CSE, BRAC University' },
+    { term: 'Degree', detail: 'B.Sc. in CSE, BRAC University (2020)' },
     { term: 'Bengali', detail: 'Native (BD & IN variants)' },
     { term: 'English', detail: 'Advanced (US, UK & AU usage)' },
-    { term: 'Safety Certification', detail: '100% (OneForma)' },
+    { term: 'Safety Certification', detail: '100% (OneForma, Aug 2026)' },
   ] satisfies ProfileFact[],
   platforms: [
     'Outlier',
@@ -458,22 +455,22 @@ export const PORTFOLIO_PROFILE = {
       tabLabel: 'Transcription QA',
       organization: 'Appen Experts · Short-term project',
       period: 'Oct 2026 – Dec 2026',
-      metric: '50 hrs audited',
+      metric: '50 hrs · 90% pass',
       title: 'Audio Transcription Quality Assurance',
       summary:
-        'Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.',
+        'Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards, achieving a 90% QA pass rate.',
       scopePoints: [
         'Audited 50 hours of audio transcription for completeness, linguistic accuracy, timing alignment, punctuation, and formatting.',
         'Verified speaker-turn labels and applied required notation for disfluencies and background noise to accurately reflect source audio.',
-        'Identified transcription and formatting inconsistencies, checked files against project guidelines, and maintained consistent quality across submissions.',
+        'Flagged recurring timing, notation, and formatting inconsistencies prior to delivery, achieving a 90% QA pass rate across audited submissions.',
       ],
       standards: [
+        '90% QA pass rate across audited batches',
         'Speaker-turn label verification',
         'Disfluency & background-noise notation',
-        'Timing, punctuation & formatting standards',
       ],
       outcome:
-        'Maintained consistent transcript quality and source-audio fidelity across all audited project submissions.',
+        'Achieved a 90% QA pass rate while maintaining consistent transcript quality and source-audio fidelity across all audited project submissions.',
     },
     {
       id: 'sms-data-qa',
@@ -485,9 +482,9 @@ export const PORTFOLIO_PROFILE = {
       summary:
         'Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance, with a reported project accuracy rate of 95%.',
       scopePoints: [
-        'Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance.',
-        'Evaluated linguistic authenticity and regional usage across Bangladeshi and Indian Bengali variants.',
-        'Applied privacy and PII-redaction requirements during quality review and checked submissions for privacy-related issues and guideline compliance.',
+        'Audited approximately 2,500 Bengali SMS data-collection submissions against accuracy, completeness, formatting, and project-guideline requirements.',
+        'Conducted QA reviews and provided actionable feedback to maintain approximately 95% submission accuracy across reviewed batches.',
+        'Completed selfie and video data-collection submissions under strict privacy, framing, lighting, and guideline-compliance quality standards.',
       ],
       standards: [
         '95% reported QA accuracy rate',
@@ -502,22 +499,22 @@ export const PORTFOLIO_PROFILE = {
       tabLabel: 'RLHF & Multimodal',
       organization: 'Outlier · Remote',
       period: 'Jan 2026 – Jul 2026',
-      metric: '3,900 total items',
+      metric: '3,900 items · 84%',
       title: 'AI Data Annotation & Rubric-Based LLM Evaluation',
       summary:
-        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses using structured rubrics and side-by-side model comparisons.',
+        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses at 84% accuracy using structured rubrics and side-by-side model comparisons.',
       scopePoints: [
         'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.',
-        'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks.',
+        'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.',
         'Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements.',
       ],
       standards: [
+        '84% reported evaluation accuracy',
         'Taxonomy-based labeling & acceptance criteria',
         'Side-by-side RLHF model comparison',
-        'Evidence-based scoring rationales',
       ],
       outcome:
-        'Consistent label accuracy, completeness, and guideline-aligned RLHF evaluation across multimodal and bilingual tasks.',
+        'Maintained 84% accuracy, consistent label quality, and guideline-aligned RLHF evaluation across multimodal and bilingual tasks.',
     },
   ] satisfies ProjectHighlight[],
   experiences: [
@@ -526,11 +523,11 @@ export const PORTFOLIO_PROFILE = {
       organization: 'Appen Experts',
       engagementType: 'Short-term project',
       period: 'Oct 2026 – Dec 2026',
-      role: 'Transcription QA',
+      role: 'Quality Assurance Specialist',
       highlights: [
         'Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.',
-        'Verified speaker-turn labels and applied required notation for disfluencies and background noise to ensure transcripts accurately reflected source audio and annotation instructions.',
-        'Identified transcription and formatting inconsistencies, checked files against project guidelines, and maintained consistent quality across submissions.',
+        'Verified speaker-turn labels and applied required notation for disfluencies and background noise so transcripts accurately reflected source audio and annotation instructions.',
+        'Flagged recurring timing, notation, and formatting inconsistencies prior to delivery, achieving a 90% QA pass rate across audited submissions.',
       ],
     },
     {
@@ -538,11 +535,11 @@ export const PORTFOLIO_PROFILE = {
       organization: 'TELUS Digital AI Community',
       engagementType: 'Contract',
       period: 'Aug 2026 – Oct 2026',
-      role: 'SMS Data Collection Quality Assurance',
+      role: 'Data Specialist',
       highlights: [
-        'Reviewed 2,500 Bengali SMS data QA tasks for completeness, formatting, grammatical accuracy, natural phrasing, and instruction compliance, with a reported project accuracy rate of 95%.',
-        'Evaluated linguistic authenticity and regional usage across Bangladeshi and Indian Bengali, ensuring messages were natural, contextually appropriate, and consistent with the intended variant.',
-        'Applied privacy and PII-redaction requirements during quality review and checked submissions for privacy-related issues and guideline compliance.',
+        'Audited approximately 2,500 Bengali SMS data-collection submissions against accuracy, completeness, formatting, and project-guideline requirements.',
+        'Conducted QA reviews and provided actionable feedback to maintain approximately 95% submission accuracy across reviewed batches.',
+        'Completed selfie and video data-collection submissions under strict privacy, framing, lighting, and guideline-compliance quality standards.',
       ],
     },
     {
@@ -550,12 +547,12 @@ export const PORTFOLIO_PROFILE = {
       organization: 'Outlier',
       engagementType: 'Remote',
       period: 'Jan 2026 – Jul 2026',
-      role: 'AI Data Annotation & Evaluation Contributor',
+      role: 'Data Specialist',
       highlights: [
-        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks, following task-specific taxonomies, labeling rules, and acceptance criteria.',
-        'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks.',
-        'Applied structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.',
-        'Wrote concise, evidence-based scoring rationales that identified strengths, errors, omissions, and deviations from task requirements to support consistent RLHF evaluation.',
+        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks using task-specific taxonomies, labeling rules, and acceptance criteria.',
+        'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.',
+        'Used structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.',
+        'Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements to support RLHF evaluation.',
         'Reviewed multimodal content and annotation outputs for label accuracy, consistency, completeness, and alignment with project guidelines.',
       ],
     },
@@ -564,10 +561,10 @@ export const PORTFOLIO_PROFILE = {
       organization: 'RWS',
       engagementType: 'Contract',
       period: 'Jul 2025 – Dec 2025',
-      role: 'Bengali Localization & Data Evaluator',
+      role: 'Language Specialist',
       highlights: [
-        'Reviewed Bengali source and translated content for grammar, linguistic accuracy, clarity, terminology, and cultural relevance across Bangladeshi and Indian Bengali usage.',
-        'Performed terminology validation, localization checks, and post-editing to identify language inconsistencies and improve naturalness, readability, and suitability.',
+        'Reviewed 3,078 Bengali sentences across source and translated content for grammar, linguistic accuracy, clarity, terminology, and cultural relevance (Bangladeshi and Indian Bengali usage), achieving 91% accuracy.',
+        'Performed terminology validation, localization checks, and post-editing to resolve language inconsistencies and improve naturalness, readability, and suitability.',
         'Checked translated materials for meaning preservation, contextual accuracy, consistent language usage, and alignment with localization requirements.',
       ],
     },
@@ -576,14 +573,12 @@ export const PORTFOLIO_PROFILE = {
       organization: 'Self-Employed',
       engagementType: 'Self-Employed',
       period: 'Jan 2022 – Present',
-      role: 'Freelance AI Training, Annotation & Bengali Language Work',
+      role: 'Training Specialist',
       highlights: [
-        'Completed 200+ freelance jobs across 100+ projects involving AI training, language evaluation, and data annotation, adapting to project-specific guidelines, quality standards, and deliverables.',
-        'Evaluated AI-generated responses against project rubrics for factual and contextual accuracy, relevance, clarity, completeness, and instruction adherence.',
-        'Annotated text, audio, and image datasets for AI training workflows, applying labeling instructions and validating submissions for completeness, accuracy, and consistency.',
-        'Performed image annotation and visual QA checks against project guidelines.',
-        'Reviewed Bengali localization, translation, chatbot dialogue, prompts, and AI-generated responses for terminology, grammar, cultural nuance, readability, and natural phrasing across Bangladeshi and Indian Bengali variants.',
-        'Conducted online research and fact-checking and completed data-entry and document-review tasks in line with project instructions, quality expectations, and confidentiality requirements.',
+        'Delivered 200+ short- and long-term freelance jobs across 100+ projects, onboarding quickly to client-specific guidelines, rubrics, and turnaround deadlines.',
+        'Performed image annotation and visual QA checks—verifying bounding-box tightness, attribute tags, and image-editing/retouching defects against project specifications.',
+        'Executed online research, fact-checking, document review, and structured data-entry deliverables with consistent accuracy, confidentiality, and PII awareness.',
+        'Supported client-specific Bengali chatbot dialogue, prompt, and text-review tasks across Bangladeshi and Indian variants when outside primary platform contracts.',
       ],
     },
   ] satisfies ExperienceItem[],
@@ -591,7 +586,7 @@ export const PORTFOLIO_PROFILE = {
     {
       issuer: 'OneForma',
       title: 'Harmful Content Conformity Certification',
-      detail: '100% score',
+      detail: '100% score · Aug 2026',
     },
     {
       issuer: 'OneForma Community',
@@ -1025,6 +1020,16 @@ export const RLHF_SAMPLES: RlhfSample[] = [
 
 export const TASK_VOLUME_BREAKDOWN: TaskVolumeItem[] = [
   {
+    id: 'rws-bengali',
+    label: 'Bengali Sentence Review & QA',
+    labelBn: 'বাংলা বাক্য পর্যালোচনা ও QA',
+    source: 'RWS · Jul–Dec 2025',
+    sourceBn: 'RWS · জুলাই–ডিসেম্বর ২০২৫',
+    count: 3078,
+    note: '91% reported accuracy',
+    noteBn: '৯১% রিপোর্টেড অ্যাকুরেসি',
+  },
+  {
     id: 'sms-qa',
     label: 'Bengali SMS Data QA',
     labelBn: 'বাংলা SMS ডেটা QA',
@@ -1049,6 +1054,8 @@ export const TASK_VOLUME_BREAKDOWN: TaskVolumeItem[] = [
     source: 'Outlier · Jan–Jul 2026',
     sourceBn: 'Outlier · জানুয়ারি–জুলাই ২০২৬',
     count: 1500,
+    note: '84% reported accuracy',
+    noteBn: '৮৪% রিপোর্টেড অ্যাকুরেসি',
   },
   {
     id: 'video-ann',
@@ -1074,8 +1081,8 @@ export const AUDIO_HOURS_AUDITED = {
   labelBn: 'অডিও ট্রান্সক্রিপশন QA অডিট',
   source: 'Appen Experts · Oct–Dec 2026',
   sourceBn: 'Appen Experts · অক্টোবর–ডিসেম্বর ২০২৬',
-  note: 'Tracked separately in hours (not combined with item counts).',
-  noteBn: 'ঘণ্টা হিসেবে আলাদাভাবে গণনা করা হয়েছে (আইটেম সংখ্যার সাথে যোগ করা হয়নি)।',
+  note: '90% QA pass rate · Tracked separately in hours (not combined with item counts).',
+  noteBn: '৯০% QA পাস রেট · ঘণ্টা হিসেবে আলাদাভাবে গণনা করা হয়েছে (আইটেম সংখ্যার সাথে যোগ করা হয়নি)।',
 };
 
 export const QA_WORKFLOW_STEPS: WorkflowStep[] = [
@@ -1210,9 +1217,9 @@ export const RECRUITER_FAQS: RecruiterFaqItem[] = [
     question: 'What is your current availability and preferred work arrangement?',
     questionBn: 'আপনার বর্তমান প্রাপ্যতা ও পছন্দের কাজের ধরন কী?',
     answer:
-      'I am immediately available for remote contract, project-based, and ongoing roles at 40+ hours per week. Based in Dhaka, Bangladesh, I work smoothly with distributed global AI training and QA teams.',
+      'I am immediately available for remote contract, project-based, and ongoing roles at 40+ hours per week. Based in Dhaka, Bangladesh (UTC+6), I offer flexible overlap with distributed EU, US, and AU AI training and QA teams.',
     answerBn:
-      'আমি সপ্তাহে ৪০+ ঘণ্টা রিমোট কন্ট্রাক্ট, প্রজেক্ট-ভিত্তিক বা চলমান কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত। ঢাকা, বাংলাদেশ থেকে বিশ্বের যেকোনো রিমোট AI ট্রেনিং ও QA টিমের সাথে কাজ করতে অভ্যস্ত।',
+      'আমি সপ্তাহে ৪০+ ঘণ্টা রিমোট কন্ট্রাক্ট, প্রজেক্ট-ভিত্তিক বা চলমান কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত। ঢাকা, বাংলাদেশ (UTC+6) থেকে EU, US ও AU রিমোট AI ট্রেনিং ও QA টিমের সাথে সুবিধাজনক সময়ে সমন্বয় করে কাজ করতে অভ্যস্ত।',
   },
   {
     id: 'variants',
@@ -1840,7 +1847,7 @@ export const UI_COPY = {
     navCertifications: 'Certifications',
     navGuides: 'Guides',
     navContact: 'Contact',
-    availabilityLine: 'Immediately available (40+ hrs/week)',
+    availabilityLine: 'Immediately available (40+ hrs/week · UTC+6)',
     leadSummary: PORTFOLIO_PROFILE.leadSummary,
     downloadResume: 'Download Resume (PDF)',
     previewResume: 'Preview Resume',
@@ -2001,9 +2008,9 @@ export const UI_COPY = {
     navCertifications: 'সার্টিফিকেট',
     navGuides: 'গাইড',
     navContact: 'যোগাযোগ',
-    availabilityLine: 'তাৎক্ষণিক যোগদানের জন্য প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)',
+    availabilityLine: 'তাৎক্ষণিক যোগদানের জন্য প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা · UTC+6)',
     leadSummary:
-      'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট। ১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল কাজ এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA পর্যালোচনা সম্পন্ন করেছি।',
+      'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট। মোট ৯,৪৭৮টি প্রমাণিত আইটেম কাজ (পাশাপাশি ৫০ ঘণ্টা ট্রান্সক্রিপশন): ৩,০৭৮টি বাংলা বাক্য পর্যালোচনা (৯১% অ্যাকুরেসি), ২,৫০০টি বাংলা SMS QA (৯৫% অ্যাকুরেসি), ২,৪০০টি অডিও/ভিডিও/মাল্টিমোডাল কাজ, ১,৫০০টি AI উত্তর মূল্যায়ন (৮৪% অ্যাকুরেসি), এবং ৫০ ঘণ্টা অডিও ট্রান্সক্রিপশন অডিট (৯০% QA পাস রেট) সম্পন্ন করেছি।',
     downloadResume: 'রেজুমে ডাউনলোড (PDF)',
     previewResume: 'রেজুমে প্রিভিউ',
     sampleRubricBtn: 'নমুনা QA রুব্রিক',
@@ -2011,14 +2018,14 @@ export const UI_COPY = {
       { value: '5 Years', label: 'প্রজেক্ট-ভিত্তিক অভিজ্ঞতা (২০২২–২০২৬)' },
       { value: '2,500', label: 'বাংলা SMS QA · ৯৫% অ্যাকুরেসি' },
       { value: '2,400', label: 'অডিও, ভিডিও ও মাল্টিমোডাল QA কাজ' },
-      { value: '1,500', label: 'মূল্যায়নকৃত AI-জেনারেটেড উত্তর' },
+      { value: '1,500', label: 'AI উত্তর মূল্যায়ন · ৮৪% অ্যাকুরেসি' },
     ],
     summaryKicker: 'পেশাগত সারসংক্ষেপ',
     summaryTitle: 'ভাষা, অডিও, ভিডিও এবং মডেল মূল্যায়নে নির্ভুল দক্ষতা।',
     summaryParagraphs: [
       'RLHF, রুব্রিক-ভিত্তিক LLM মূল্যায়ন, মাল্টিমোডাল অ্যানোটেশন, Image QA, ট্রান্সক্রিপশন QA এবং বাংলা লোকালাইজেশনে পাঁচ বছরের প্রজেক্ট-ভিত্তিক অভিজ্ঞতাসম্পন্ন (২০২২–২০২৬) AI ট্রেনিং ও ডেটা কোয়ালিটি স্পেশালিস্ট।',
-      '১,৫০০টি AI-জেনারেটেড উত্তর মূল্যায়ন, ২,৪০০টি অডিও, ভিডিও ও মাল্টিমোডাল অ্যানোটেশন/QA কাজ সম্পন্ন এবং ৯৫% অ্যাকুরেসিতে ২,৫০০টি বাংলা SMS QA সাবমিশন পর্যালোচনা করেছি। স্ট্রাকচার্ড রুব্রিক স্কোরিং, প্রমাণ-ভিত্তিক যৌক্তিক ব্যাখ্যা, ট্যাক্সোনমি-ভিত্তিক লেবেলিং এবং ভাষাগত মান নিশ্চয়তায় দক্ষ।',
-      'নিখুঁত গাইডলাইন অনুসরণ, পদ্ধতিগত ত্রুটি শনাক্তকরণ এবং গোপনীয়তা-সচেতন ডেটা ব্যবস্থাপনার জন্য পরিচিত। BRAC University থেকে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে B.Sc. ডিগ্রিধারী এবং সপ্তাহে ৪০+ ঘণ্টা রিমোট কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত।',
+      '১০০+ প্রজেক্টে ২০০+ ফ্রিল্যান্স কাজ ও মোট ৯,৪৭৮টি প্রমাণিত আইটেম কাজ (পাশাপাশি ৫০ ঘণ্টা অডিও ট্রান্সক্রিপশন): ৩,০৭৮টি বাংলা বাক্য পর্যালোচনা (৯১% অ্যাকুরেসি); আনুমানিক ২,৫০০টি বাংলা SMS QA (৯৫% অ্যাকুরেসি); ২,৪০০টি অডিও/ভিডিও/মাল্টিমোডাল কাজ ও ১,৫০০টি AI উত্তর মূল্যায়ন (৮৪% অ্যাকুরেসি); এবং ৫০ ঘণ্টা অডিও ট্রান্সক্রিপশন অডিট (৯০% QA পাস রেট) সম্পন্ন করেছি।',
+      'রুব্রিক-ভিত্তিক স্কোরিং, প্রমাণ-ভিত্তিক ব্যাখ্যা, ট্যাক্সোনমি লেবেলিং ও গোপনীয়তা-সচেতন ডেটা ব্যবস্থাপনায় দক্ষ। BRAC University থেকে B.Sc. in Computer Science and Engineering (2020) ডিগ্রিধারী এবং সপ্তাহে ৪০+ ঘণ্টা রিমোট কাজের জন্য তাৎক্ষণিকভাবে প্রস্তুত (UTC+6)।',
     ],
     platformsLabel: 'প্ল্যাটফর্ম ও টুলস',
     snapshotTitle: 'সংক্ষিপ্ত তথ্য',
@@ -2261,18 +2268,18 @@ export function getAnnotationStats(sample: ImageAnnotationSample): {
 export function buildRecruiterBriefText(lang: Locale = 'en'): string {
   if (lang === 'bn') {
     return `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.headlineRoles.join(' | ')}
-অবস্থান: ${PORTFOLIO_PROFILE.contact.location} (${PORTFOLIO_PROFILE.contact.arrangement})
+অবস্থান: ${PORTFOLIO_PROFILE.contact.location} (${PORTFOLIO_PROFILE.contact.arrangement} · UTC+6)
 প্রাপ্যতা: তাৎক্ষণিকভাবে প্রস্তুত (সপ্তাহে ৪০+ ঘণ্টা)
-প্রমাণিত অভিজ্ঞতা: ৫ বছর (২০২২–২০২৬) · ২,৫০০ বাংলা SMS QA (৯৫% অ্যাকুরেসি) · ২,৪০০ অডিও/ভিডিও/মাল্টিমোডাল কাজ · ১,৫০০ AI উত্তর মূল্যায়ন · ৫০ ঘণ্টা অডিও ট্রান্সক্রিপশন অডিট
-শিক্ষা: B.Sc. in CSE, BRAC University (2016–2020)
+প্রমাণিত অভিজ্ঞতা: ৫ বছর (২০২২–২০২৬) · ৯,৪৭৮টি প্রমাণিত আইটেম কাজ (৩,০৭৮ বাংলা বাক্য, ৯১% · ২,৫০০ বাংলা SMS QA, ৯৫% · ২,৪০০ অডিও/ভিডিও/মাল্টিমোডাল · ১,৫০০ AI উত্তর, ৮৪%) · ৫০ ঘণ্টা ট্রান্সক্রিপশন অডিট (৯০% QA পাস রেট)
+শিক্ষা: B.Sc. in Computer Science and Engineering, BRAC University (2020)
 ইমেইল: ${PORTFOLIO_PROFILE.contact.email} | WhatsApp: ${PORTFOLIO_PROFILE.contact.whatsappDisplay}
 পোর্টফোলিও: ${PORTFOLIO_PROFILE.contact.portfolioUrl}`;
   }
   return `${PORTFOLIO_PROFILE.name} — ${PORTFOLIO_PROFILE.headlineRoles.join(' | ')}
-Location: ${PORTFOLIO_PROFILE.contact.location} (${PORTFOLIO_PROFILE.contact.arrangement})
+Location: ${PORTFOLIO_PROFILE.contact.location} (${PORTFOLIO_PROFILE.contact.arrangement} · UTC+6)
 Availability: Immediately available (40+ hrs/week)
-Key Metrics: 5 years (2022–2026) · 2,500 Bengali SMS QA (95% accuracy) · 2,400 audio/video/multimodal tasks · 1,500 AI responses evaluated · 50 hrs audio transcription QA audited
-Education: B.Sc. in CSE, BRAC University (2016–2020)
+Key Metrics: 5 years (2022–2026) · 9,478 documented item tasks (3,078 Bengali sentences, 91% accuracy · 2,500 Bengali SMS QA, 95% accuracy · 2,400 audio/video/multimodal tasks · 1,500 AI responses evaluated, 84% accuracy) · 50 hrs audio transcription QA (90% QA pass rate)
+Education: B.Sc. in Computer Science and Engineering, BRAC University (2020)
 Email: ${PORTFOLIO_PROFILE.contact.email} | WhatsApp: ${PORTFOLIO_PROFILE.contact.whatsappDisplay}
 Portfolio: ${PORTFOLIO_PROFILE.contact.portfolioUrl}`;
 }

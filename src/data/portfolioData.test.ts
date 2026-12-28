@@ -98,12 +98,14 @@ test('certificates attach exact 5 verified links only (no embedded images or pre
 test('headlineRoles are all uppercase with WEB DEVELOPER and KidOL uses tracked root emblem image', async () => {
   const { WEB_PROJECTS } = await import('./portfolioData');
 
-  assert.equal(PORTFOLIO_PROFILE.headlineRoles.length, 5);
+  assert.equal(PORTFOLIO_PROFILE.headlineRoles.length, 2);
   for (const role of PORTFOLIO_PROFILE.headlineRoles) {
     assert.equal(role, role.toUpperCase());
   }
-  assert.ok(PORTFOLIO_PROFILE.headlineRoles.includes('RLHF & LLM EVALUATION'));
-  assert.ok(PORTFOLIO_PROFILE.headlineRoles.includes('WEB DEVELOPER'));
+  assert.deepEqual(PORTFOLIO_PROFILE.headlineRoles, [
+    'AI TRAINING & DATA QUALITY SPECIALIST',
+    'BENGALI LANGUAGE EXPERT',
+  ]);
 
   const kidol = WEB_PROJECTS.find((p) => p.id === 'kidol');
   assert.ok(kidol);
@@ -215,11 +217,18 @@ test('task volume breakdown, workflow steps, FAQs, and recruiter brief helpers a
     buildRecruiterBriefText,
   } = await import('./portfolioData');
 
-  assert.equal(getTaskVolumeTotal(TASK_VOLUME_BREAKDOWN), 6400);
+  assert.equal(getTaskVolumeTotal(TASK_VOLUME_BREAKDOWN), 9478);
+  assert.ok(
+    TASK_VOLUME_BREAKDOWN.some(
+      (item) => item.id === 'rws-bengali' && item.count === 3078
+    )
+  );
   assert.equal(AUDIO_HOURS_AUDITED.hours, 50);
-  assert.equal(getBarPercentage(2500, 2500), 100);
-  assert.equal(getBarPercentage(200, 2500), 8);
-  assert.equal(getBarPercentage(0, 2500), 0);
+  assert.equal(AUDIO_HOURS_AUDITED.note.includes('3,078'), false);
+  assert.equal(getBarPercentage(3078, 3078), 100);
+  assert.equal(getBarPercentage(2500, 3078), 81);
+  assert.equal(getBarPercentage(200, 3078), 6);
+  assert.equal(getBarPercentage(0, 3078), 0);
 
   assert.equal(QA_WORKFLOW_STEPS.length, 4);
   assert.equal(
@@ -236,11 +245,17 @@ test('task volume breakdown, workflow steps, FAQs, and recruiter brief helpers a
 
   const briefEn = buildRecruiterBriefText('en');
   assert.ok(briefEn.includes('Md Mozaharul Islam'));
-  assert.ok(briefEn.includes('2,500 Bengali SMS QA (95% accuracy)'));
-  assert.ok(briefEn.includes('50 hrs audio transcription QA audited'));
+  assert.ok(briefEn.includes('9,478 documented item tasks'));
+  assert.ok(briefEn.includes('2,500 Bengali SMS QA, 95% accuracy'));
+  assert.ok(briefEn.includes('90% QA pass rate'));
+  assert.ok(briefEn.includes('84% accuracy'));
+  assert.ok(briefEn.includes('3,078 Bengali sentences, 91% accuracy'));
+  assert.ok(briefEn.includes('UTC+6'));
   const briefBn = buildRecruiterBriefText('bn');
   assert.ok(briefBn.includes('প্রাপ্যতা'));
+  assert.ok(briefBn.includes('৯,৪৭৮টি প্রমাণিত আইটেম কাজ'));
   assert.ok(briefBn.includes('mozahar34@gmail.com'));
+  assert.ok(briefBn.includes('UTC+6'));
 });
 
 test('freelance section includes visual QA bullet and retouching samples are valid', async () => {
@@ -253,9 +268,7 @@ test('freelance section includes visual QA bullet and retouching samples are val
   );
   assert.ok(freelance);
   assert.ok(
-    freelance.highlights.includes(
-      'Performed image annotation and visual QA checks against project guidelines.'
-    )
+    freelance.highlights.some((h) => h.includes('visual QA checks'))
   );
 
   assert.equal(RETOUCHING_SAMPLES.length, 3);
@@ -377,4 +390,51 @@ test('Published Guides, Audio Transcription QA, new platform chips, and Sample Q
   assert.ok(rubricBn.includes('নমুনা AI ডেটা ও RLHF মূল্যায়ন QA রুব্রিক'));
   assert.ok(rubricBn.includes('অডিও ট্রান্সক্রিপশন QA চেকলিস্ট'));
 });
+
+test('CV_DATA matches exact updated CV headline, skills, experience, and portfolio URL', async () => {
+  const { CV_DATA } = await import('./cvData');
+
+  assert.equal(CV_DATA.name, 'MD MOZAHARUL ISLAM');
+  assert.equal(
+    CV_DATA.headline,
+    'AI TRAINING & DATA QUALITY SPECIALIST | BENGALI LANGUAGE EXPERT'
+  );
+  assert.equal(CV_DATA.portfolioUrl, 'https://mozahar34.github.io/portfolio/');
+  assert.ok(
+    CV_DATA.summary.includes('B.Sc. in Computer Science and Engineering (BRAC University, 2020).')
+  );
+  assert.ok(CV_DATA.summary.includes('9,478 documented item tasks'));
+  assert.ok(CV_DATA.summary.includes('90% QA pass rate'));
+  assert.ok(CV_DATA.summary.includes('84% accuracy'));
+  assert.ok(CV_DATA.summary.includes('3,078 Bengali sentences (91% accuracy)'));
+  assert.ok(CV_DATA.availabilityLine.includes('UTC+6'));
+  assert.equal(CV_DATA.selectedProject.name, 'KidOL');
+  assert.equal(CV_DATA.selectedProject.url, 'https://mozahar34.github.io/kidol/');
+  assert.equal(JSON.stringify(CV_DATA).includes('Xdrian'), false);
+  assert.equal(CV_DATA.skillGroups.length, 7);
+  assert.deepEqual(
+    CV_DATA.skillGroups.map((g) => g.title),
+    [
+      'AI TRAINING & LLM EVALUATION',
+      'DATA ANNOTATION & MULTIMODAL QA',
+      'TRANSCRIPTION & SPEECH QA',
+      'BENGALI LANGUAGE & LOCALIZATION',
+      'QUALITY ASSURANCE & DATA COLLECTION',
+      'RESEARCH & DIGITAL WORKFLOWS',
+      'PLATFORMS & TOOLS',
+    ]
+  );
+  assert.equal(CV_DATA.experiences.length, 5);
+  assert.deepEqual(
+    CV_DATA.experiences.map((e) => [e.role, e.organization, e.engagementType, e.period]),
+    [
+      ['Quality Assurance Specialist', 'Appen Experts', 'Contract', 'Oct 2026 – Dec 2026'],
+      ['Data Specialist', 'TELUS Digital AI Community', 'Contract', 'Aug 2026 – Oct 2026'],
+      ['Data Specialist', 'Outlier', 'Contract', 'Jan 2026 – Jul 2026'],
+      ['Language Specialist', 'RWS', 'Contract', 'Jul 2025 – Dec 2025'],
+      ['Training Specialist', 'Freelance', 'Self-Employed', 'Jan 2022 – Present'],
+    ]
+  );
+});
+
 
