@@ -54,7 +54,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
         <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-t-xl border-b border-slate-200 bg-[#f6f8fb] px-6 py-4">
           <h2
             id="resume-modal-title"
-            className="font-display text-lg font-bold text-[#0b1f3a]"
+            className="font-sans text-[17px] font-bold text-[#0b1f3a]"
           >
             Resume — {PORTFOLIO_PROFILE.name}
           </h2>
@@ -90,7 +90,7 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
 
         <div className="print-body space-y-6 p-6 text-slate-700 sm:p-8">
           <header className="border-b-2 border-[#0b1f3a] pb-4 text-center">
-            <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0b1f3a]">
+            <h3 className="font-sans text-2xl font-bold tracking-tight text-[#0b1f3a]">
               {CV_DATA.name}
             </h3>
             <p className="mt-1.5 text-[13.5px] font-semibold tracking-[0.02em] text-[#1d4ed8]">

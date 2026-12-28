@@ -48,14 +48,14 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
       >
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1.35fr_0.95fr] lg:gap-16 lg:px-12 xl:px-14">
           <div className="min-w-0">
-            <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
+            <p className="mb-2.5 text-[12px] font-semibold tracking-[0.11em] text-[#1d4ed8] dark:text-blue-400">
               {copy.summaryKicker}
             </p>
-            <h2 className="mb-6 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b1f3a] text-balance dark:text-slate-100 sm:text-[38px] sm:leading-[1.16]">
+            <h2 className="mb-5 font-display text-[24px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#0b1f3a] text-balance dark:text-slate-100 sm:text-[30px]">
               {copy.summaryTitle}
             </h2>
 
-            <div className="space-y-5 text-[16.5px] leading-[1.78] text-slate-600 dark:text-slate-300">
+            <div className="space-y-4 text-[15px] leading-[1.74] text-slate-600 dark:text-slate-300 sm:text-[15.5px]">
               {copy.summaryParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 28)} className="prose-justify w-full">
                   {paragraph}
@@ -131,13 +131,13 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-14">
           <div className="mb-12 lg:max-w-[66ch]">
-            <p className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-[#1d4ed8] dark:text-blue-400">
+            <p className="mb-2.5 text-[12px] font-semibold tracking-[0.11em] text-[#1d4ed8] dark:text-blue-400">
               {copy.skillsKicker}
             </p>
-            <h2 className="mb-3 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b1f3a] text-balance dark:text-slate-100 sm:text-[38px]">
+            <h2 className="mb-3 font-display text-[24px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#0b1f3a] text-balance dark:text-slate-100 sm:text-[30px]">
               {copy.skillsTitle}
             </h2>
-            <p className="prose-justify text-[16.5px] leading-[1.72] text-slate-600 dark:text-slate-300">
+            <p className="prose-justify text-[15px] leading-[1.7] text-slate-600 dark:text-slate-300 sm:text-[15.5px]">
               {copy.skillsLead}
             </p>
           </div>
@@ -151,10 +151,10 @@ export function ExpertiseAndProcess({ lang }: ExpertiseAndProcessProps) {
                 <span className="font-mono mb-3 text-[13px] font-medium text-[#1d4ed8] tabular-nums dark:text-blue-400">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mb-4 font-display text-[19px] font-bold leading-snug tracking-tight text-[#0b1f3a] dark:text-slate-100">
+                <h3 className="mb-3.5 font-sans text-[17.5px] font-semibold leading-snug tracking-[-0.01em] text-[#0b1f3a] dark:text-slate-100">
                   {group.title}
                 </h3>
-                <ul className="list-disc space-y-2 pl-4 text-[15px] leading-[1.62] text-slate-600 marker:text-[#1d4ed8]/70 dark:text-slate-300 dark:marker:text-blue-400/80">
+                <ul className="list-disc space-y-2 pl-4 text-[14.5px] leading-[1.64] text-slate-600 marker:text-[#1d4ed8]/70 dark:text-slate-300 dark:marker:text-blue-400/80">
                   {group.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

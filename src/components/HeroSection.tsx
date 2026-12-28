@@ -146,12 +146,12 @@ export function HeroSection({
               </span>
             </p>
 
-            <h1 className="mb-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-[#0b1f3a] text-balance dark:text-white sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
+            <h1 className="mb-3.5 font-display text-[32px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#0b1f3a] text-balance dark:text-white sm:text-[38px] lg:text-[42px]">
               {PORTFOLIO_PROFILE.name}
             </h1>
 
-            <div className="mb-6 overflow-hidden">
-              <p className="-ml-5 flex flex-wrap items-center gap-y-1 text-[14.5px] font-semibold leading-relaxed tracking-[0.02em] text-[#1d4ed8] dark:text-blue-400 sm:text-[15.5px]">
+            <div className="mb-5 overflow-hidden">
+              <p className="-ml-5 flex flex-wrap items-center gap-y-1 text-[13.5px] font-semibold leading-relaxed tracking-[0.015em] text-[#1d4ed8] dark:text-blue-400 sm:text-[14px]">
                 {PORTFOLIO_PROFILE.headlineRoles.map((role) => (
                   <span key={role} className="inline-flex items-center whitespace-nowrap">
                     <span
@@ -166,7 +166,7 @@ export function HeroSection({
               </p>
             </div>
 
-            <p className="prose-justify mb-8 w-full text-[16.5px] leading-[1.76] text-slate-600 dark:text-slate-300 sm:text-[17.5px]">
+            <p className="prose-justify mb-7 w-full text-[15px] leading-[1.72] text-slate-600 dark:text-slate-300 sm:text-[15.5px]">
               {copy.leadSummary}
             </p>
 
@@ -242,7 +242,7 @@ export function HeroSection({
                   className="grid aspect-square w-full place-items-center rounded-lg bg-gradient-to-br from-[#0b1f3a] to-[#1d4ed8] text-white"
                 >
                   <div className="text-center">
-                    <span className="font-display block text-5xl font-extrabold tracking-tight">
+                    <span className="font-display block text-4xl font-semibold tracking-tight">
                       {PORTFOLIO_PROFILE.initials}
                     </span>
                     <span className="mt-2 block text-sm font-medium text-slate-200">
@@ -286,10 +286,10 @@ export function HeroSection({
                 idx < 3 ? 'md:border-r' : 'md:border-r-0'
               }`}
             >
-              <strong className="font-mono block text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-[26px]">
+              <strong className="font-mono block text-[22px] font-semibold tracking-tight text-white tabular-nums sm:text-[24px]">
                 {metric.value}
               </strong>
-              <span className="mt-1.5 block text-[14px] leading-snug text-slate-300">
+              <span className="mt-1.5 block text-[13.5px] leading-snug text-slate-300">
                 {metric.label}
               </span>
             </div>

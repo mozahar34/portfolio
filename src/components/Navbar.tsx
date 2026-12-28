@@ -61,14 +61,14 @@ export function Navbar({ lang }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:gap-8 sm:px-8 lg:px-12 xl:px-14">
         <a
           href="#top"
-          className="font-display shrink-0 whitespace-nowrap rounded text-[17px] font-bold tracking-tight text-[#0b1f3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:text-slate-100 sm:text-[18px]"
+          className="font-sans shrink-0 whitespace-nowrap rounded text-[16.5px] font-bold tracking-[-0.015em] text-[#0b1f3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4ed8] dark:text-slate-100"
         >
           {PORTFOLIO_PROFILE.name}
         </a>
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-7 text-[15px] font-medium text-slate-600 dark:text-slate-300 lg:flex"
+          className="hidden items-center gap-6 text-[14px] font-medium text-slate-600 dark:text-slate-300 lg:flex"
         >
           {navItems.map((item) => {
             const isActive = activeId === item.id;

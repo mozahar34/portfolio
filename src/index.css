@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "DM Sans", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Lora", "Hind Siliguri", Georgia, Cambria, serif;
   --font-editorial: "Lora", "Hind Siliguri", Georgia, Cambria, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -25,19 +25,24 @@
   }
 
   html[lang="bn"] {
-    font-family: "Hind Siliguri", "DM Sans", system-ui, -apple-system, sans-serif;
+    font-family: "Hind Siliguri", "Manrope", system-ui, -apple-system, sans-serif;
   }
 
   html[lang="bn"] h1,
   html[lang="bn"] h2,
   html[lang="bn"] h3,
   html[lang="bn"] h4,
-  html[lang="bn"] .font-display {
-    font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  html[lang="bn"] .font-display,
+  html[lang="bn"] .font-editorial {
+    font-family: "Hind Siliguri", "Manrope", system-ui, -apple-system, sans-serif;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2 {
     font-family: var(--font-display);
+  }
+
+  h3, h4 {
+    font-family: var(--font-sans);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -100,9 +105,16 @@
   }
   .print-body {
     padding: 0 !important;
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important;
     font-size: 8.4pt !important;
     line-height: 1.32 !important;
     color: #1e293b !important;
+  }
+  .print-body h1,
+  .print-body h2,
+  .print-body h3,
+  .print-body h4 {
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif !important;
   }
   .print-body > * + * {
     margin-top: 8px !important;
