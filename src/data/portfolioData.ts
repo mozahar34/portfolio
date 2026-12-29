@@ -114,6 +114,60 @@ export interface AudioTranscriptionQaSample {
   summaryNoteBn: string;
 }
 
+export interface ResearchEvidenceHop {
+  id: string;
+  hopNumber: string;
+  pivotLabel: string;
+  pivotLabelBn: string;
+  searchPivot: string;
+  searchPivotBn: string;
+  finding: string;
+  findingBn: string;
+  sourceName: string;
+  sourceDetail: string;
+  sourceDetailBn: string;
+  verificationCheck: string;
+  verificationCheckBn: string;
+}
+
+export interface ResearchFailureMode {
+  id: string;
+  label: string;
+  labelBn: string;
+  naiveFailure: string;
+  naiveFailureBn: string;
+  verifiedReality: string;
+  verifiedRealityBn: string;
+}
+
+export interface WebResearchBenchmarkSample {
+  id: string;
+  title: string;
+  titleBn: string;
+  context: string;
+  contextBn: string;
+  metaBadge: string;
+  metaBadgeBn: string;
+  domainLabel: string;
+  domainLabelBn: string;
+  anchorFact: string;
+  anchorFactBn: string;
+  prompt: string;
+  promptBn: string;
+  groundTruthAnswer: string;
+  groundTruthAnswerBn: string;
+  groundTruthMeta: string;
+  groundTruthMetaBn: string;
+  difficultyNote: string;
+  difficultyNoteBn: string;
+  hops: ResearchEvidenceHop[];
+  failureModes: ResearchFailureMode[];
+  auditChecklist: string[];
+  auditChecklistBn: string[];
+  summaryNote: string;
+  summaryNoteBn: string;
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -911,6 +965,183 @@ export const AUDIO_TRANSCRIPTION_QA_SAMPLE: AudioTranscriptionQaSample = {
     'Illustrative de-identified transcript modeled on real guideline checks (speaker diarization, timestamps, disfluencies, non-speech tags, and PII redaction)—zero confidential client audio.',
   summaryNoteBn:
     'বাস্তব অডিট গাইডলাইন (স্পিকার ডায়ারাইজেশন, টাইমস্ট্যাম্প, ডিসফ্লুয়েন্সি, নন-স্পিচ ট্যাগ ও PII রিডাকশন) অনুসারে তৈরি কাল্পনিক ও তথ্যমুক্ত নমুনা—কোনো গোপন ক্লায়েন্ট অডিও নয়।',
+};
+
+export const WEB_RESEARCH_BENCHMARK_SAMPLE: WebResearchBenchmarkSample = {
+  id: 'web-research-sample-01',
+  title:
+    'Geodetic Baseline Closure — Multi-Hop Historical Verification (1831–1832)',
+  titleBn:
+    'জিওডেটিক বেসলাইন ক্লোজার — মাল্টি-হপ ঐতিহাসিক যাচাইকরণ (১৮৩১–১৮৩২)',
+  context:
+    'Original illustrative benchmark task modeled on frontier AI browsing evaluations: built backwards from a verified archival record so naive single-hop search fails.',
+  contextBn:
+    'ফ্রন্টিয়ার AI ব্রাউজিং বেঞ্চমার্কের আদলে তৈরি মৌলিক নমুনা: যাচাইকৃত আর্কাইভ তথ্য থেকে বিপরীত-প্রকৌশলে প্রশ্ন সাজানো হয়েছে যাতে সাধারণ সিঙ্গেল-হপ সার্চ ব্যর্থ হয়।',
+  metaBadge: '4 Hops · 3 Traps · Primary Archive',
+  metaBadgeBn: '৪ ধাপ · ৩টি ট্র্যাপ · প্রাইমারি আর্কাইভ',
+  domainLabel: 'Investigative Web Research · Multi-Hop Retrieval',
+  domainLabelBn: 'অনুসন্ধানমূলক ওয়েব রিসার্চ · মাল্টি-হপ অনুসন্ধান',
+  anchorFact:
+    'When the Calcutta Longitudinal Series (~671 miles, surveyed eastward from Sironj during 1825–1832 under principal sub-assistant Joseph Olliver) was closed against the newly measured Calcutta Baseline along Barrackpore Trunk Road (Nov 1831 – Jan 1832, ~33,960 ft, 45 days using Colby’s compensating bars), the triangulated length differed from the direct bar measurement by exactly 7 feet and 11 inches.',
+  anchorFactBn:
+    'সাব-অ্যাসিস্ট্যান্ট Joseph Olliver-এর নেতৃত্বে Sironj থেকে পূর্বদিকে জরিপকৃত প্রায় ৬৭১ মাইলের Calcutta Longitudinal Series (১৮২৫–১৮৩২) যখন Barrackpore Trunk Road-এ Colby’s compensating bars দিয়ে মাপা Calcutta Baseline-এর (নভেম্বর ১৮৩১ – জানুয়ারি ১৮৩২, প্রায় ৩৩,৯৬০ ফুট, ৪৫ দিন) সাথে মেলানো হয়, তখন হিসাবকৃত ও সরাসরি মাপা দৈর্ঘ্যের পার্থক্য ছিল ঠিক ৭ ফুট ১১ ইঞ্চি।',
+  prompt:
+    'Between two brick observation towers standing near the fifth and eleventh milestones of a straight road north of a former colonial capital—whose winter 1831–1832 field operations were sketched by the local mint’s assay master—a survey team spent 45 days calibrating a flat-terrain geodetic reference line using newly imported thermal-compensating twin bars rather than legacy steel chains. When that line was closed against an eastward triangulation arc launched during the superintendent’s medical leave from a central-Indian junction roughly 671 miles away, what exact linear discrepancy (in feet and inches) separated the computed arc length from the direct bar measurement—and who led that eastward field series?',
+  promptBn:
+    'সাবেক একটি ঔপনিবেশিক রাজধানীর উত্তরের একটি সোজা সড়কের পঞ্চম ও একাদশ মাইলফলকের কাছাকাছি নির্মিত দুটি ইটের পর্যবেক্ষণ টাওয়ারের মধ্যবর্তী সমতল অংশে—যার ১৮৩১–১৮৩২ সালের শীতকালীন মাঠপর্যায়ের কাজ স্থানীয় টাঁকশালের অ্যাসে মাস্টার এঁকেছিলেন—একটি দল পুরনো স্টিল চেইনের বদলে নতুন আনা তাপমাত্রা-সমন্বয়কারী টুইন বার ব্যবহার করে ৪৫ দিনে একটি জিওডেটিক রেফারেন্স লাইন পরিমাপ করে। সুপারিনটেনডেন্টের মেডিকেল ছুটির সময় প্রায় ৬৭১ মাইল দূরের মধ্য-ভারতীয় একটি সংযোগস্থল থেকে পূর্বদিকে শুরু করা ট্রায়াঙ্গুলেশন আর্কের সাথে ওই লাইন মেলানো হলে হিসাবকৃত ও সরাসরি মাপা দৈর্ঘ্যের সঠিক পার্থক্য কত ফুট কত ইঞ্চি ছিল—এবং ওই পূর্বমুখী ফিল্ড সিরিজটির নেতৃত্ব কে দিয়েছিলেন?',
+  groundTruthAnswer: '7 feet and 11 inches · Led by Joseph Olliver',
+  groundTruthAnswerBn: '৭ ফুট ১১ ইঞ্চি · নেতৃত্বে ছিলেন Joseph Olliver',
+  groundTruthMeta:
+    'Baseline: Calcutta Base-line (Barrackpore Trunk Road, ~33,960 ft, Nov 1831 – Jan 1832) · Eastward Arc: Calcutta Longitudinal Series from Sironj (1825–1832)',
+  groundTruthMetaBn:
+    'বেসলাইন: Calcutta Base-line (Barrackpore Trunk Road, প্রায় ৩৩,৯৬০ ফুট, নভেম্বর ১৮৩১ – জানুয়ারি ১৮৩২) · পূর্বমুখী আর্ক: Sironj থেকে Calcutta Longitudinal Series (১৮২৫–১৮৩২)',
+  difficultyNote:
+    'Designed to strip out all direct search anchors (“Calcutta”, “Sironj”, “Everest”, “Olliver”, “Barrackpore”, “Colby”), forcing entity resolution, apparatus disambiguation, and cross-document verification.',
+  difficultyNoteBn:
+    'প্রশ্ন থেকে সরাসরি কি-ওয়ার্ড (“Calcutta”, “Sironj”, “Everest”, “Olliver”, “Barrackpore”, “Colby”) বাদ দেওয়া হয়েছে, যাতে এন্টিটি শনাক্তকরণ, যন্ত্রের পার্থক্য ও ক্রস-ডকুমেন্ট যাচাই ছাড়া উত্তর পাওয়া না যায়।',
+  hops: [
+    {
+      id: 'hop-1',
+      hopNumber: '01',
+      pivotLabel: 'Entity & Witness Resolution',
+      pivotLabelBn: 'ব্যক্তি ও স্থান শনাক্তকরণ',
+      searchPivot:
+        '“mint assay master” + “1832 field sketch” + “brick towers” + “5th and 11th milestones”',
+      searchPivotBn:
+        '“mint assay master” + “1832 field sketch” + “brick towers” + “5th and 11th milestones”',
+      finding:
+        'Resolves the witness as James Prinsep (Assay Master of the Calcutta Mint), who sketched the January 1832 survey camp along Barrackpore Trunk Road, linking the two ~75–76 ft terminal brick towers at Paikpara and Sukchar.',
+      findingBn:
+        'সাক্ষী হিসেবে Calcutta Mint-এর অ্যাসে মাস্টার James Prinsep-কে শনাক্ত করা হয়, যিনি জানুয়ারি ১৮৩২-এ Barrackpore Trunk Road-এর ক্যাম্প স্কেচ করেছিলেন এবং Paikpara ও Sukchar-এর ~৭৫–৭৬ ফুট উঁচু টার্মিনাল টাওয়ার দুটির অবস্থান নিশ্চিত করেন।',
+      sourceName: 'Banglapedia · Internet Archive (Phillimore)',
+      sourceDetail:
+        'Col. R.H. Phillimore, Historical Records of the Survey of India (Barrackpore Trunk Road, 5th & 11th milestones); Banglapedia biography of James Prinsep.',
+      sourceDetailBn:
+        'Col. R.H. Phillimore, Historical Records of the Survey of India (Barrackpore Trunk Road-এর ৫ম ও ১১শ মাইলফলক); James Prinsep-এর Banglapedia জীবনী।',
+      verificationCheck: 'Witness occupation, sketch date & milestone locations match independently.',
+      verificationCheckBn: 'পেশা, স্কেচের তারিখ ও মাইলফলকের অবস্থান পৃথকভাবে যাচাইকৃত।',
+    },
+    {
+      id: 'hop-2',
+      hopNumber: '02',
+      pivotLabel: 'Apparatus & Baseline Disambiguation',
+      pivotLabelBn: 'যন্ত্র ও বেসলাইন নিশ্চিতকরণ',
+      searchPivot:
+        '“Calcutta Base-line” + “1831–1832” + “45 days” + “compensating bars” vs “Ramsden chain”',
+      searchPivotBn:
+        '“Calcutta Base-line” + “1831–1832” + “45 days” + “compensating bars” বনাম “Ramsden chain”',
+      finding:
+        'Confirms the ~33,960 ft Calcutta Base-line (Nov 1831 – Jan 1832, 45 days) was the first Indian baseline measured with General Thomas Colby’s thermal-compensating bars after Colonel George Everest returned in October 1830—refuting popular captions that label it a legacy Ramsden chain.',
+      findingBn:
+        'নিশ্চিত হয় যে প্রায় ৩৩,৯৬০ ফুটের Calcutta Base-line (নভেম্বর ১৮৩১ – জানুয়ারি ১৮৩২, ৪৫ দিন) ছিল ভারতে General Thomas Colby’s compensating bars দিয়ে মাপা প্রথম বেসলাইন—যা কিছু জনপ্রিয় ক্যাপশনের ভুল “Ramsden chain” উল্লেখকে খণ্ডন করে।',
+      sourceName: 'My Coordinates · Grace’s Guide · Wikimedia Commons',
+      sourceDetail:
+        'GTS historical technical summary (~33,960 ft, 45 days); Colby compensating-bar specification; Wikimedia Commons caption illustrating the legacy-chain mislabeling trap.',
+      sourceDetailBn:
+        'GTS ঐতিহাসিক বিবরণ (~৩৩,৯৬০ ফুট, ৪৫ দিন); Colby compensating bar তথ্য; ও Wikimedia Commons ক্যাপশনে প্রচলিত ভুল লেবেলের উদাহরণ।',
+      verificationCheck: 'Distinguishes actual field apparatus from secondary image-caption error.',
+      verificationCheckBn: 'প্রকৃত মাঠপর্যায়ের যন্ত্র ও সেকেন্ডারি ক্যাপশনের ভুলের পার্থক্য নির্ণীত।',
+    },
+    {
+      id: 'hop-3',
+      hopNumber: '03',
+      pivotLabel: 'Field Leadership Attribution',
+      pivotLabelBn: 'ফিল্ড নেতৃত্বের সঠিক পরিচয়',
+      searchPivot:
+        '“Calcutta Longitudinal Series” + “Sironj” + “medical leave” + “principal sub-assistant”',
+      searchPivotBn:
+        '“Calcutta Longitudinal Series” + “Sironj” + “medical leave” + “principal sub-assistant”',
+      finding:
+        'Separates superintendent oversight from actual field execution: while George Everest was on medical leave in Britain, principal sub-assistant Joseph Olliver led the eastward Calcutta Longitudinal Series from Sironj (1825–1832, ~671 miles).',
+      findingBn:
+        'সুপারিনটেনডেন্ট ও মাঠপর্যায়ের নেতৃত্ব আলাদা করা হয়: George Everest ব্রিটেনে মেডিকেল ছুটিতে থাকাকালে তাঁর প্রধান সাব-অ্যাসিস্ট্যান্ট Joseph Olliver Sironj থেকে পূর্বদিকে ~৬৭১ মাইলের Calcutta Longitudinal Series (১৮২৫–১৮৩২) পরিচালনা করেন।',
+      sourceName: 'Internet Archive · Cambridge University Press · WikiTree',
+      sourceDetail:
+        'Historical survey correspondence and Great Trigonometrical Survey records documenting Olliver’s six-year eastward series branching from the Sironj Great Arc station.',
+      sourceDetailBn:
+        'Sironj Great Arc স্টেশন থেকে পূর্বদিকে ছয় বছরের জরিপ পরিচালনার ঐতিহাসিক নথি ও Great Trigonometrical Survey রেকর্ড।',
+      verificationCheck: 'Avoids misattributing Olliver’s fieldwork to Superintendent Everest.',
+      verificationCheckBn: 'Olliver-এর ফিল্ড কাজকে ভুলভাবে Everest-এর নামে দেখানো এড়ানো হয়েছে।',
+    },
+    {
+      id: 'hop-4',
+      hopNumber: '04',
+      pivotLabel: 'Closure Discrepancy Cross-Check',
+      pivotLabelBn: 'চূড়ান্ত পার্থক্য ক্রস-চেক',
+      searchPivot:
+        '“Sironj” + “671 miles” + “Calcutta baseline” + “discrepancy” + “feet” + “inches”',
+      searchPivotBn:
+        '“Sironj” + “671 miles” + “Calcutta baseline” + “discrepancy” + “feet” + “inches”',
+      finding:
+        'Cross-verifies the exact closure error when the 671-mile triangulation arc from Sironj was checked against the newly measured Calcutta Baseline: a discrepancy of exactly 7 feet and 11 inches.',
+      findingBn:
+        'Sironj থেকে ৬৭১ মাইলের ট্রায়াঙ্গুলেশন আর্কের হিসাবকৃত দৈর্ঘ্য ও সরাসরি মাপা Calcutta Baseline মিলিয়ে চূড়ান্ত পার্থক্য নিশ্চিত করা হয়: ঠিক ৭ ফুট ১১ ইঞ্চি।',
+      sourceName: 'Royal Society Publishing · My Coordinates',
+      sourceDetail:
+        'Cross-checked geodetic closure record reporting the 671-mile Sironj-to-Calcutta comparison with an accumulated discrepancy of 7 feet and 11 inches.',
+      sourceDetailBn:
+        '৬৭১ মাইলের Sironj-থেকে-Calcutta তুলনায় মোট ৭ ফুট ১১ ইঞ্চি পার্থক্য নিশ্চিতকারী জিওডেটিক ক্লোজার রেকর্ড।',
+      verificationCheck: 'Exact imperial units (ft & in) matched consistently across independent references.',
+      verificationCheckBn: 'পৃথক নির্ভরযোগ্য সূত্রে ঠিক ৭ ফুট ১১ ইঞ্চি মানটি একইভাবে মিলেছে।',
+    },
+  ],
+  failureModes: [
+    {
+      id: 'trap-apparatus',
+      label: 'Secondary-Source Equipment Trap',
+      labelBn: 'সেকেন্ডারি সূত্রের যন্ত্রগত বিভ্রান্তি',
+      naiveFailure:
+        'Trusts popular captions of Prinsep’s January 1832 sketch stating the team used a “Ramsden chain,” then searches the wrong survey era or fails to connect the 1831–1832 baseline.',
+      naiveFailureBn:
+        'Prinsep-এর জানুয়ারি ১৮৩২ স্কেচের জনপ্রিয় ক্যাপশন দেখে “Ramsden chain” ধরে নেয় এবং ভুল যুগের জরিপ খুঁজে ১৮৩১–১৮৩২ বেসলাইন মেলাতে ব্যর্থ হয়।',
+      verifiedReality:
+        'Primary survey history confirms the 1831–1832 Calcutta Base-line introduced Colby’s thermal-compensating bars in India—the exact clue embedded in the prompt.',
+      verifiedRealityBn:
+        'প্রাইমারি জরিপ ইতিহাস নিশ্চিত করে যে ১৮৩১–১৮৩২ Calcutta Base-line-এ ভারতে প্রথম Colby’s compensating bars ব্যবহৃত হয়েছিল।',
+    },
+    {
+      id: 'trap-attribution',
+      label: 'Superintendent vs. Field Lead Conflation',
+      labelBn: 'সুপারিনটেনডেন্ট ও ফিল্ড লিড গুলিয়ে ফেলা',
+      naiveFailure:
+        'Defaults to the most famous name in the search graph and answers “George Everest” for both the baseline measurement and the eastward triangulation arc.',
+      naiveFailureBn:
+        'সার্চে সবচেয়ে পরিচিত নাম দেখে বেসলাইন পরিমাপ ও পূর্বমুখী ট্রায়াঙ্গুলেশন আর্ক—উভয়েরই নেতৃত্ব হিসেবে “George Everest” উত্তর দেয়।',
+      verifiedReality:
+        'Everest measured the Calcutta Base-line after returning in Oct 1830; Joseph Olliver independently led the 671-mile eastward series from Sironj during Everest’s medical leave.',
+      verifiedRealityBn:
+        'Everest ১৮৩০-এর অক্টোবরে ফিরে বেসলাইন মাপেন; কিন্তু তাঁর ছুটির সময় Sironj থেকে ৬৭১ মাইলের পূর্বমুখী সিরিজের নেতৃত্ব দেন Joseph Olliver।',
+    },
+    {
+      id: 'trap-units',
+      label: 'Confusable Distance & Dimension Values',
+      labelBn: 'কাছাকাছি সংখ্যা ও এককের বিভ্রান্তি',
+      naiveFailure:
+        'Pulls the wrong numeric figure from snippets—reporting the arc length (~700 miles), baseline length (~33,960 ft), or tower height (75–76 ft) instead of the closure discrepancy.',
+      naiveFailureBn:
+        'সার্চ স্নিপেট থেকে ক্লোজার পার্থক্যের বদলে আর্কের দৈর্ঘ্য (~৭০০ মাইল), বেসলাইন দৈর্ঘ্য (~৩৩,৯৬০ ফুট) বা টাওয়ারের উচ্চতা (৭৫–৭৬ ফুট) উত্তর হিসেবে দিয়ে দেয়।',
+      verifiedReality:
+        'Isolates the exact triangulated-vs-measured error across the 671-mile arc: 7 feet and 11 inches, independently cross-checked in Royal Society and GTS records.',
+      verifiedRealityBn:
+        'Royal Society ও GTS রেকর্ড মিলিয়ে ৬৭১ মাইলের আর্কের হিসাবকৃত বনাম মাপা দৈর্ঘ্যের সঠিক পার্থক্য ৭ ফুট ১১ ইঞ্চি আলাদা করে যাচাই করা হয়।',
+    },
+  ],
+  auditChecklist: [
+    'All direct search keywords stripped from the prompt without introducing ambiguity',
+    'Every hop backed by independent, publicly verifiable historical records',
+    'Secondary-caption distraction (“Ramsden chain”) explicitly separated from primary fact',
+    'Two-part ground truth (7 ft 11 in + Joseph Olliver) uniquely and unambiguously provable',
+  ],
+  auditChecklistBn: [
+    'কোনো অস্পষ্টতা ছাড়াই প্রশ্ন থেকে সরাসরি সার্চ কি-ওয়ার্ড বাদ দেওয়া হয়েছে',
+    'প্রতিটি ধাপ পৃথক ও উন্মুক্তভাবে যাচাইযোগ্য ঐতিহাসিক নথি দ্বারা প্রমাণিত',
+    'সেকেন্ডারি ক্যাপশনের বিভ্রান্তি (“Ramsden chain”) প্রাইমারি তথ্য থেকে আলাদা করা হয়েছে',
+    'দুই অংশের চূড়ান্ত উত্তর (৭ ফুট ১১ ইঞ্চি + Joseph Olliver) স্পষ্ট ও দ্ব্যর্থহীনভাবে প্রমাণযোগ্য',
+  ],
+  summaryNote:
+    'Original illustrative benchmark sample demonstrating backward-engineered prompt construction, distractor analysis, and auditable multi-hop verification using publicly documented historical sources—zero confidential client benchmark data.',
+  summaryNoteBn:
+    'উন্মুক্ত ও যাচাইযোগ্য ঐতিহাসিক সূত্র ব্যবহার করে বিপরীত-প্রকৌশলে প্রশ্ন তৈরি, বিভ্রান্তি বিশ্লেষণ এবং প্রমাণযোগ্য মাল্টি-হপ যাচাই প্রক্রিয়া দেখাতে তৈরি মৌলিক নমুনা—কোনো গোপন ক্লায়েন্ট বেঞ্চমার্ক ডেটা নয়।',
 };
 
 export const RLHF_SAMPLES: RlhfSample[] = [
@@ -1918,6 +2149,22 @@ export const UI_COPY = {
     txQaAuditedBadge: 'QA Audited · Verified',
     txQaFixesLabel: 'QA Fixes Applied',
     txQaChecklistTitle: 'Key Audit Standards Checked',
+    wrKicker: 'Web Research Benchmark Sample',
+    wrTitle: 'Backward-engineered multi-hop evaluation problem',
+    wrLead:
+      'Original investigative research sample built for frontier AI browsing evaluations: starting from a verifiable public fact, working backwards to remove easy search clues, and proving the answer through an auditable multi-hop trail.',
+    wrTabProblem: 'Problem & Answer',
+    wrTabTrail: 'Evidence Trail',
+    wrTabTraps: 'AI Failure Modes',
+    wrAnchorLabel: 'Step 1 · Verified Anchor Fact (Start Point)',
+    wrPromptLabel: 'Step 2 · Adversarial Prompt (Reverse-Engineered)',
+    wrAnswerLabel: 'Verified Ground-Truth Answer',
+    wrHopPivotLabel: 'Search Pivot',
+    wrHopSourceLabel: 'Source Record',
+    wrHopCheckLabel: 'Verification Check',
+    wrTrapNaiveLabel: 'Naive Agent Failure',
+    wrTrapRealityLabel: 'Verified Reality',
+    wrChecklistTitle: 'Key Verification Standards Checked',
     additionalPrefix: 'Additional:',
     eduKicker: 'Education',
     eduTitle: 'Academic background',
@@ -2089,6 +2336,22 @@ export const UI_COPY = {
     txQaAuditedBadge: 'QA অডিটকৃত · যাচাইকৃত',
     txQaFixesLabel: 'সংশোধিত বিষয়সমূহ',
     txQaChecklistTitle: 'যাচাইকৃত মূল অডিট মানদণ্ড',
+    wrKicker: 'ওয়েব রিসার্চ বেঞ্চমার্ক নমুনা',
+    wrTitle: 'বিপরীত-প্রকৌশলে নির্মিত মাল্টি-হপ মূল্যায়ন সমস্যা',
+    wrLead:
+      'ফ্রন্টিয়ার AI ব্রাউজিং মূল্যায়নের জন্য তৈরি মৌলিক অনুসন্ধানমূলক নমুনা: যাচাইযোগ্য একটি বাস্তব তথ্য থেকে শুরু করে সহজ কি-ওয়ার্ড বাদ দিয়ে প্রশ্ন তৈরি এবং প্রমাণযোগ্য মাল্টি-হপ ট্রেল দিয়ে উত্তর নিশ্চিতকরণ।',
+    wrTabProblem: 'প্রশ্ন ও উত্তর',
+    wrTabTrail: 'প্রমাণ ধারা',
+    wrTabTraps: 'AI ব্যর্থতার ধরন',
+    wrAnchorLabel: 'ধাপ ১ · যাচাইকৃত মূল তথ্য (শুরুর বিন্দু)',
+    wrPromptLabel: 'ধাপ ২ · বিপরীত-প্রকৌশলে তৈরি প্রশ্ন',
+    wrAnswerLabel: 'যাচাইকৃত সঠিক উত্তর',
+    wrHopPivotLabel: 'সার্চ কৌশল',
+    wrHopSourceLabel: 'উৎস নথি',
+    wrHopCheckLabel: 'যাচাইকরণ নোট',
+    wrTrapNaiveLabel: 'সাধারণ AI এজেন্টের ভুল',
+    wrTrapRealityLabel: 'যাচাইকৃত বাস্তব তথ্য',
+    wrChecklistTitle: 'যাচাইকৃত মূল মানদণ্ড',
     additionalPrefix: 'অতিরিক্ত:',
     eduKicker: 'শিক্ষাগত যোগ্যতা',
     eduTitle: 'একাডেমিক পটভূমি',

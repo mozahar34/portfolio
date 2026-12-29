@@ -439,4 +439,25 @@ test('CV_DATA matches exact updated CV headline, skills, experience, and portfol
   );
 });
 
+test('WEB_RESEARCH_BENCHMARK_SAMPLE has 4 verified hops, 3 failure traps, and EN/BN parity', async () => {
+  const { WEB_RESEARCH_BENCHMARK_SAMPLE } = await import('./portfolioData');
 
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.id, 'web-research-sample-01');
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.hops.length, 4);
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.failureModes.length, 3);
+  assert.equal(
+    WEB_RESEARCH_BENCHMARK_SAMPLE.auditChecklist.length,
+    WEB_RESEARCH_BENCHMARK_SAMPLE.auditChecklistBn.length
+  );
+  assert.ok(WEB_RESEARCH_BENCHMARK_SAMPLE.groundTruthAnswer.includes('7 feet and 11 inches'));
+  assert.ok(WEB_RESEARCH_BENCHMARK_SAMPLE.groundTruthAnswer.includes('Joseph Olliver'));
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.prompt.includes('Calcutta'), false);
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.prompt.includes('Sironj'), false);
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.prompt.includes('Everest'), false);
+  assert.equal(WEB_RESEARCH_BENCHMARK_SAMPLE.prompt.includes('Olliver'), false);
+  for (const hop of WEB_RESEARCH_BENCHMARK_SAMPLE.hops) {
+    assert.ok(hop.sourceName.length > 5);
+    assert.ok(hop.finding.length > 30);
+    assert.ok(hop.findingBn.length > 30);
+  }
+});
