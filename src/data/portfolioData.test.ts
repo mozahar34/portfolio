@@ -461,3 +461,62 @@ test('WEB_RESEARCH_BENCHMARK_SAMPLE has 4 verified hops, 3 failure traps, and EN
     assert.ok(hop.findingBn.length > 30);
   }
 });
+
+test('VIDEO_ANNOTATION_SAMPLE has valid keyframes, bounded tracks, timeline segments, QA flags, and EN/BN parity', async () => {
+  const { VIDEO_ANNOTATION_SAMPLE } = await import('./portfolioData');
+
+  assert.equal(VIDEO_ANNOTATION_SAMPLE.id, 'vid-crosswalk-01');
+  assert.equal(VIDEO_ANNOTATION_SAMPLE.width, 1376);
+  assert.equal(VIDEO_ANNOTATION_SAMPLE.height, 768);
+  assert.equal(VIDEO_ANNOTATION_SAMPLE.keyframes.length, 3);
+  assert.equal(VIDEO_ANNOTATION_SAMPLE.segments.length, 9);
+  assert.equal(
+    VIDEO_ANNOTATION_SAMPLE.qaChecklist.length,
+    VIDEO_ANNOTATION_SAMPLE.qaChecklistBn.length
+  );
+
+  let flaggedTracks = 0;
+  for (const kf of VIDEO_ANNOTATION_SAMPLE.keyframes) {
+    assert.ok(kf.imageSrc.startsWith('./samples/vid-crosswalk-f'));
+    assert.equal(kf.tracks.length, 4);
+    for (const track of kf.tracks) {
+      assert.ok(track.x >= 0 && track.y >= 0 && track.w > 0 && track.h > 0);
+      assert.ok(track.x + track.w <= VIDEO_ANNOTATION_SAMPLE.width);
+      assert.ok(track.y + track.h <= VIDEO_ANNOTATION_SAMPLE.height);
+      assert.ok(track.attributes.length >= 2);
+      if (track.qaStatus === 'flagged') flaggedTracks++;
+    }
+  }
+  assert.ok(flaggedTracks >= 1);
+
+  for (const seg of VIDEO_ANNOTATION_SAMPLE.segments) {
+    assert.ok(seg.startSec >= 0 && seg.endSec <= VIDEO_ANNOTATION_SAMPLE.durationSec);
+    assert.ok(seg.endSec > seg.startSec);
+    assert.ok(seg.keyframeIndex >= 0 && seg.keyframeIndex < 3);
+  }
+});
+
+test('sanitizeHeaderField and buildContactMailtoUrl neutralize CRLF injection and enforce limits', async () => {
+  const { sanitizeHeaderField } = await import('./portfolioData');
+
+  assert.equal(
+    sanitizeHeaderField('Alice\r\nBcc: attacker@evil.test\x00', 100),
+    'Alice Bcc: attacker@evil.test'
+  );
+  assert.equal(sanitizeHeaderField('x'.repeat(250), 100).length, 100);
+
+  const mailto = buildContactMailtoUrl(
+    {
+      name: 'Alice\r\nBcc: attacker@evil.test',
+      email: 'alice@example.com\r\nX-Injected: 1',
+      engagement: 'Video\nQA',
+      message: 'Need temporal video annotation QA across 500 dashcam clips.',
+    },
+    'invalid-recipient'
+  );
+  assert.ok(mailto.startsWith('mailto:mozahar34@gmail.com?subject='));
+  const subjectPart = mailto.split('subject=')[1].split('&body=')[0];
+  assert.equal(decodeURIComponent(subjectPart).includes('\r'), false);
+  assert.equal(decodeURIComponent(subjectPart).includes('\n'), false);
+});
+

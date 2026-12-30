@@ -9,6 +9,10 @@
   <meta property="og:description" content="Portfolio of Md Mozaharul Islam: AI Training Specialist, RLHF &amp; LLM Evaluation, QA, and Bengali Localization.">
   <meta property="og:image" content="./profile.png">
   <meta property="og:type" content="website">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1f3a'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='white'>MI</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -768,6 +772,93 @@
         text-align: left;
       }
     }
+
+    /* Video Annotation & Temporal QA Showcase */
+    .vid-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .vid-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 24px 28px; border-bottom: 1px solid var(--line); }
+    .vid-top h3 { margin: 0 0 6px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 20px; font-weight: 700; color: var(--heading); }
+    .vid-top p { margin: 0; font-size: 14.5px; color: var(--text-soft); max-width: 68ch; line-height: 1.6; }
+    .vid-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--heading); white-space: nowrap; }
+    .vid-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 28px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+    .vid-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .vid-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-soft); background: var(--card); color: var(--heading); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .vid-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .vid-btn[aria-pressed="true"], .vid-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    html.dark .vid-btn[aria-pressed="true"], html.dark .vid-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .vid-grid { display: grid; grid-template-columns: 1.55fr 1fr; border-bottom: 1px solid var(--line); }
+    .vid-stage-wrap { padding: 20px 24px; background: #0f172a; }
+    .vid-stage { position: relative; width: 100%; aspect-ratio: 1376 / 768; border-radius: 10px; overflow: hidden; background: #020617; }
+    .vid-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vid-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .vid-box-grp { cursor: pointer; }
+    .vid-box-grp rect.box-outline { transition: stroke-width .15s ease; }
+    .vid-frame-cap { margin: 12px 0 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .vid-inspector { padding: 22px 24px; background: var(--card); display: flex; flex-direction: column; gap: 16px; border-left: 1px solid var(--line); }
+    .vid-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .vid-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--heading); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .vid-chip.active { border-color: var(--blue); background: rgba(29,78,216,.1); color: var(--blue); }
+    .vid-chip.flagged { border-color: #d97706; }
+    .vid-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+    .vid-detail { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--bg-tint); }
+    .vid-detail h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--heading); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .vid-st { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+    .vid-st.ok { background: #dcfce7; color: #166534; }
+    .vid-st.flag { background: #fef3c7; color: #92400e; }
+    .vid-attrs { margin: 0 0 10px; display: grid; gap: 6px; }
+    .vid-attr { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
+    .vid-attr dt { color: var(--muted); font-weight: 500; margin: 0; }
+    .vid-attr dd { color: var(--heading); font-weight: 600; margin: 0; text-align: right; }
+    .vid-note-box { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+    .vid-note-box.flag { border-color: #f59e0b; background: rgba(254,243,199,.45); }
+    html.dark .vid-note-box.flag { background: rgba(146,64,14,.25); border-color: #d97706; }
+    .vid-tl { padding: 20px 28px; border-bottom: 1px solid var(--line); background: var(--bg-tint); }
+    .vid-tl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; color: var(--heading); }
+    .vid-lane { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .vid-lane:last-child { margin-bottom: 0; }
+    .vid-lane-lbl { font-size: 12px; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+    .vid-track { position: relative; height: 28px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .vid-seg { position: absolute; top: 2px; bottom: 2px; border: none; border-radius: 4px; color: #fff; font-size: 10.5px; font-weight: 600; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; text-align: left; }
+    .vid-seg:hover { filter: brightness(1.08); }
+    .vid-seg.flagged { outline: 2px dashed #f59e0b; outline-offset: -2px; }
+    .vid-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #ef4444; z-index: 5; pointer-events: none; }
+    .vid-foot { padding: 18px 28px; background: var(--card); display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; }
+    .vid-chk-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--text); }
+    .vid-chk-list li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+    .vid-foot-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); border-left: 3px solid var(--blue); padding-left: 12px; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+    @media (max-width: 960px) {
+      .vid-grid, .vid-foot { grid-template-columns: 1fr; }
+      .vid-inspector { border-left: none; border-top: 1px solid var(--line); }
+      .vid-lane { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 8mm; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      header.nav,
+      .no-print,
+      .vid-controls {
+        display: none !important;
+      }
+      section, .band {
+        padding: 18px 0 !important;
+        break-inside: auto;
+      }
+      article, figure, aside, .vid-card, .wr-card, .guide-card, .cert-card, .exp-row, img, svg {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .wrap { max-width: 100% !important; padding: 0 8px !important; }
+      a { text-decoration: none !important; }
+    }
   </style>
 </head>
 <body id="top">
@@ -810,13 +901,13 @@
           </p>
           <div class="cta-row">
             <a class="btn-primary" id="download-resume-btn" href="./Md_Mozaharul_Islam_Resume.pdf" download="Md_Mozaharul_Islam_Resume.pdf" data-i18n="download">Download Resume (PDF)</a>
-            <a class="btn-secondary" href="./Md_Mozaharul_Islam_Resume.pdf" target="_blank" rel="noopener" data-i18n="preview">Preview Resume PDF</a>
+            <a class="btn-secondary" href="./Md_Mozaharul_Islam_Resume.pdf" target="_blank" rel="noopener noreferrer" data-i18n="preview">Preview Resume PDF</a>
             <button type="button" class="btn-secondary" id="download-rubric-btn" data-i18n="rubricBtn">Sample QA Rubric</button>
           </div>
           <div class="contact-line">
             <a href="mailto:mozahar34@gmail.com">mozahar34@gmail.com</a>
-            <a href="https://wa.me/8801714425644" target="_blank" rel="noopener">+880 1714-425644</a>
-            <a href="https://www.linkedin.com/in/mdmozaharulislam/" target="_blank" rel="noopener">linkedin.com/in/mdmozaharulislam</a>
+            <a href="https://wa.me/8801714425644" target="_blank" rel="noopener noreferrer">+880 1714-425644</a>
+            <a href="https://www.linkedin.com/in/mdmozaharulislam/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mdmozaharulislam</a>
           </div>
         </div>
         <div class="portrait-wrap">
@@ -875,7 +966,7 @@
         <p class="sec-lead justify" data-i18n="skL">Comprehensive technical, linguistic, and quality assurance skills drawn directly from five years of project-based AI evaluation, transcription QA, localization, and multimodal annotation work.</p>
         <div class="skills-grid">
           <article class="skill-cell"><span class="skill-num mono">01</span><h3>AI Model Evaluation &amp; RLHF</h3><ul class="skill-list"><li>LLM response evaluation</li><li>Rubric-based scoring</li><li>Response ranking</li><li>Side-by-side model comparison</li><li>Prompt and instruction-following assessment</li><li>Factuality, relevance, clarity, completeness, and contextual accuracy</li><li>AI safety and harmful-content review</li><li>Evidence-based scoring rationales</li></ul></article>
-          <article class="skill-cell"><span class="skill-num mono">02</span><h3>Multimodal Annotation &amp; Data QA</h3><ul class="skill-list"><li>Text, audio, video, and image annotation</li><li>Multimodal content review</li><li>Image segmentation</li><li>Data labeling and classification</li><li>Taxonomy application</li><li>Annotation validation</li><li>Label accuracy</li><li>Dataset completeness, consistency, and quality audits</li></ul></article>
+          <article class="skill-cell"><span class="skill-num mono">02</span><h3>Multimodal Annotation &amp; Data QA</h3><ul class="skill-list"><li>Text, audio, video, and image annotation</li><li>Temporal video event segmentation &amp; object tracking (track-ID consistency)</li><li>Multimodal content review</li><li>Image segmentation</li><li>Data labeling and classification</li><li>Taxonomy application</li><li>Annotation validation</li><li>Label accuracy</li><li>Dataset completeness, consistency, and quality audits</li></ul></article>
           <article class="skill-cell"><span class="skill-num mono">03</span><h3>Speech, Audio &amp; Transcription QA</h3><ul class="skill-list"><li>Bengali speech transcription review</li><li>Transcript verification</li><li>Speaker-turn tagging</li><li>Disfluency and background-noise notation</li><li>Timing alignment</li><li>Punctuation and formatting checks</li><li>Source-audio fidelity</li><li>Transcription guideline compliance</li></ul></article>
           <article class="skill-cell"><span class="skill-num mono">04</span><h3>Bengali Localization &amp; Linguistic Evaluation</h3><ul class="skill-list"><li>Bangladeshi and Indian Bengali language evaluation</li><li>Translation review and post-editing</li><li>Grammar and terminology validation</li><li>Meaning preservation</li><li>Cultural and contextual accuracy</li><li>Naturalness, readability, and regional usage assessment</li><li>English content review (US, UK, and Australian usage)</li></ul></article>
           <article class="skill-cell"><span class="skill-num mono">05</span><h3>Quality Control, Research &amp; Guideline Execution</h3><ul class="skill-list"><li>Detailed guideline interpretation</li><li>Instruction and acceptance-criteria compliance</li><li>Systematic error identification</li><li>Fact-checking and online research</li><li>Privacy and PII-redaction awareness</li><li>Confidentiality</li><li>Document review</li><li>Data entry</li><li>Consistent quality across repetitive tasks</li></ul></article>
@@ -925,11 +1016,11 @@
 
         <article id="hl-rlhf" class="panel hl-panel" role="tabpanel" hidden>
           <div class="hp-head">
-            <div><p class="meta-line" style="margin:0;">Outlier · Remote · <span class="mono">Jan 2026 – Jul 2026</span></p><h3>AI Data Annotation &amp; Rubric-Based LLM Evaluation</h3><p class="justify" style="margin:0;font-size:16px;color:var(--text-soft);max-width:68ch;">Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses at 84% accuracy using structured rubrics and side-by-side model comparisons.</p></div>
+            <div><p class="meta-line" style="margin:0;">Outlier · Remote · <span class="mono">Jan 2026 – Jul 2026</span></p><h3>AI Data Annotation &amp; Rubric-Based LLM Evaluation</h3><p class="justify" style="margin:0;font-size:16px;color:var(--text-soft);max-width:68ch;">Completed 2,000 audio annotations, 200 temporal video annotations (event segmentation, persistent track-IDs, and boundary QA), and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses at 84% accuracy using structured rubrics and side-by-side model comparisons.</p></div>
             <div class="hp-metric"><strong class="mono">3,900 items · 84%</strong><span style="font-size:13px;color:var(--muted);">Verified volume</span></div>
           </div>
           <div class="hp-cols">
-            <div class="hp-col"><h4>Key Responsibilities</h4><ul class="bullets"><li class="justify">Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.</li><li class="justify">Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.</li><li class="justify">Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements.</li></ul></div>
+            <div class="hp-col"><h4>Key Responsibilities</h4><ul class="bullets"><li class="justify">Completed 2,000 audio annotations, 200 video annotations (frame-accurate event segmentation, object tracking, and action-state transitions), and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.</li><li class="justify">Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.</li><li class="justify">Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements.</li></ul></div>
             <div class="hp-col"><h4>Quality Benchmarks</h4><ul class="checks"><li>✓ 84% reported evaluation accuracy</li><li>✓ Taxonomy-based labeling &amp; acceptance criteria</li><li>✓ Side-by-side RLHF model comparison</li></ul></div>
             <div class="hp-col"><h4>Documented Outcome</h4><p class="justify" style="margin:0;font-size:16px;font-weight:500;color:var(--heading);">Maintained 84% accuracy, consistent label quality, and guideline-aligned RLHF evaluation across multimodal and bilingual tasks.</p></div>
           </div>
@@ -1562,6 +1653,64 @@ Hope this helps!</p>
       </div>
     </section>
 
+    <section id="video-annotation" class="band bordered">
+      <div class="wrap">
+        <p class="kicker" data-i18n="vidK">Video Annotation &amp; Temporal QA Showcase</p>
+        <h2 class="sec-title" data-i18n="vidT">Frame-level tracking, action timelines &amp; boundary audits</h2>
+        <p class="sec-lead justify" data-i18n="vidL">Interactive multi-object tracking and temporal segmentation demonstration modeled on real Outlier video annotation work (200 video annotations + 200 multimodal QA tasks)—showing persistent Track IDs, dynamic state transitions, and boundary QA checks.</p>
+        <div class="vid-card">
+          <div class="vid-top">
+            <div>
+              <h3 id="vid-title">Urban Crosswalk — Multi-Object Tracking &amp; Signal-State Video QA</h3>
+              <p id="vid-ctx">Illustrative 12-second ADAS dashcam clip (3 keyframes shown) modeled on Outlier-style temporal video annotation: persistent Track IDs, action-state transitions, timeline segmentation, and boundary QA.</p>
+            </div>
+            <span class="vid-badge mono" id="vid-badge">12.0 s · 30 fps · 4 Tracks · 1 QA Flag</span>
+          </div>
+          <div class="vid-bar no-print">
+            <div class="vid-controls" id="vid-frame-tabs" role="tablist" aria-label="Video keyframes"></div>
+            <div class="vid-controls">
+              <button type="button" class="vid-btn" id="vid-prev" aria-label="Previous keyframe">◀ Prev</button>
+              <button type="button" class="vid-btn" id="vid-play" aria-pressed="false">▶ Play</button>
+              <button type="button" class="vid-btn" id="vid-next" aria-label="Next keyframe">Next ▶</button>
+              <button type="button" class="vid-btn" id="vid-toggle-boxes" aria-pressed="true">Boxes</button>
+              <button type="button" class="vid-btn" id="vid-toggle-labels" aria-pressed="true">Labels</button>
+              <button type="button" class="vid-btn" id="vid-toggle-flags" aria-pressed="true">QA Flags</button>
+            </div>
+          </div>
+          <div class="vid-grid">
+            <div class="vid-stage-wrap">
+              <div class="vid-stage">
+                <img id="vid-img" src="./samples/vid-crosswalk-f1.jpg" alt="ADAS crosswalk dashcam keyframe" width="1376" height="768">
+                <svg id="vid-svg" viewBox="0 0 1376 768" role="img" aria-label="Video tracking bounding box overlay"></svg>
+              </div>
+              <p class="vid-frame-cap" id="vid-frame-cap"></p>
+            </div>
+            <aside class="vid-inspector" aria-label="Track Inspector">
+              <div>
+                <p class="kicker" style="margin:0 0 8px;font-size:11px;" id="vid-insp-lbl">Track Inspector</p>
+                <div class="vid-chips" id="vid-track-chips"></div>
+              </div>
+              <div class="vid-detail" id="vid-detail"></div>
+            </aside>
+          </div>
+          <div class="vid-tl">
+            <div class="vid-tl-head">
+              <span id="vid-tl-title">Temporal Action &amp; Signal Timeline (00:00.0 – 00:12.0 · 360 frames)</span>
+              <span class="mono" id="vid-tl-tc">00:01.0 · F30</span>
+            </div>
+            <div id="vid-lanes"></div>
+          </div>
+          <div class="vid-foot">
+            <div>
+              <p class="kicker" style="margin:0;font-size:11px;" id="vid-chk-title">Temporal QA Checklist</p>
+              <ul class="vid-chk-list" id="vid-chk-list"></ul>
+            </div>
+            <p class="vid-foot-note" id="vid-foot-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="experience" class="band soft">
       <div class="wrap">
         <div class="head-flex">
@@ -1580,7 +1729,7 @@ Hope this helps!</p>
         <div class="exp-list">
           <article class="exp-row" data-type="Short-term project"><div><h3 class="exp-org">Appen Experts</h3><p class="exp-date mono">Oct 2026 – Dec 2026</p><p class="exp-type">Short-term project</p></div><div><h4 class="exp-role">Quality Assurance Specialist</h4><ul class="exp-bullets"><li class="justify">Audited 50 hours of audio transcription for an AI training project, checking completeness, linguistic accuracy, timing alignment, punctuation, and formatting against project-specific quality standards.</li><li class="justify">Verified speaker-turn labels and applied required notation for disfluencies and background noise so transcripts accurately reflected source audio and annotation instructions.</li><li class="justify">Flagged recurring timing, notation, and formatting inconsistencies prior to delivery, achieving a 90% QA pass rate across audited submissions.</li></ul></div></article>
           <article class="exp-row" data-type="Contract"><div><h3 class="exp-org">TELUS Digital AI Community</h3><p class="exp-date mono">Aug 2026 – Oct 2026</p><p class="exp-type">Contract</p></div><div><h4 class="exp-role">Data Specialist</h4><ul class="exp-bullets"><li class="justify">Audited approximately 2,500 Bengali SMS data-collection submissions against accuracy, completeness, formatting, and project-guideline requirements.</li><li class="justify">Conducted QA reviews and provided actionable feedback to maintain approximately 95% submission accuracy across reviewed batches.</li><li class="justify">Completed selfie and video data-collection submissions under strict privacy, framing, lighting, and guideline-compliance quality standards.</li></ul></div></article>
-          <article class="exp-row" data-type="Remote"><div><h3 class="exp-org">Outlier</h3><p class="exp-date mono">Jan 2026 – Jul 2026</p><p class="exp-type">Remote</p></div><div><h4 class="exp-role">Data Specialist</h4><ul class="exp-bullets"><li class="justify">Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks using task-specific taxonomies, labeling rules, and acceptance criteria.</li><li class="justify">Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.</li><li class="justify">Used structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.</li><li class="justify">Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements to support RLHF evaluation.</li><li class="justify">Reviewed multimodal content and annotation outputs for label accuracy, consistency, completeness, and alignment with project guidelines.</li></ul></div></article>
+          <article class="exp-row" data-type="Remote"><div><h3 class="exp-org">Outlier</h3><p class="exp-date mono">Jan 2026 – Jul 2026</p><p class="exp-type">Remote</p></div><div><h4 class="exp-role">Data Specialist</h4><ul class="exp-bullets"><li class="justify">Completed 2,000 audio annotations, 200 video annotations (temporal event segmentation, object tracking, and track-ID consistency), and 200 multimodal data QA tasks using task-specific taxonomies, labeling rules, and acceptance criteria.</li><li class="justify">Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.</li><li class="justify">Used structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.</li><li class="justify">Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements to support RLHF evaluation.</li><li class="justify">Reviewed multimodal content and annotation outputs for label accuracy, consistency, completeness, and alignment with project guidelines.</li></ul></div></article>
           <article class="exp-row" data-type="Contract"><div><h3 class="exp-org">RWS</h3><p class="exp-date mono">Jul 2025 – Dec 2025</p><p class="exp-type">Contract</p></div><div><h4 class="exp-role">Language Specialist</h4><ul class="exp-bullets"><li class="justify">Reviewed 3,078 Bengali sentences across source and translated content for grammar, linguistic accuracy, clarity, terminology, and cultural relevance (Bangladeshi and Indian Bengali usage), achieving 91% accuracy.</li><li class="justify">Performed terminology validation, localization checks, and post-editing to resolve language inconsistencies and improve naturalness, readability, and suitability.</li><li class="justify">Checked translated materials for meaning preservation, contextual accuracy, consistent language usage, and alignment with localization requirements.</li></ul></div></article>
           <article class="exp-row" data-type="Self-Employed"><div><h3 class="exp-org">Self-Employed</h3><p class="exp-date mono">Jan 2022 – Present</p><p class="exp-type">Self-Employed</p></div><div><h4 class="exp-role">Training Specialist</h4><ul class="exp-bullets"><li class="justify">Delivered 200+ short- and long-term freelance jobs across 100+ projects, onboarding quickly to client-specific guidelines, rubrics, and turnaround deadlines.</li><li class="justify">Performed image annotation and visual QA checks—verifying bounding-box tightness, attribute tags, and image-editing/retouching defects against project specifications.</li><li class="justify">Executed online research, fact-checking, document review, and structured data-entry deliverables with consistent accuracy, confidentiality, and PII awareness.</li><li class="justify">Supported client-specific Bengali chatbot dialogue, prompt, and text-review tasks across Bangladeshi and Indian variants when outside primary platform contracts.</li></ul></div></article>
         </div>
@@ -1735,23 +1884,27 @@ Hope this helps!</p>
               <a href="mailto:mozahar34@gmail.com" style="text-decoration:none;"><span class="c-lbl">Email</span><span class="c-val">mozahar34@gmail.com</span></a>
               <button type="button" class="copy-btn" id="copy-email">Copy</button>
             </div>
-            <a class="c-row" href="https://wa.me/8801714425644" target="_blank" rel="noopener"><div><span class="c-lbl">WhatsApp</span><span class="c-val mono">+880 1714-425644</span></div></a>
-            <a class="c-row" href="https://www.linkedin.com/in/mdmozaharulislam/" target="_blank" rel="noopener"><div><span class="c-lbl">LinkedIn</span><span class="c-val">linkedin.com/in/mdmozaharulislam</span></div></a>
+            <a class="c-row" href="https://wa.me/8801714425644" target="_blank" rel="noopener noreferrer"><div><span class="c-lbl">WhatsApp</span><span class="c-val mono">+880 1714-425644</span></div></a>
+            <a class="c-row" href="https://www.linkedin.com/in/mdmozaharulislam/" target="_blank" rel="noopener noreferrer"><div><span class="c-lbl">LinkedIn</span><span class="c-val">linkedin.com/in/mdmozaharulislam</span></div></a>
           </div>
         </div>
 
         <form class="c-form" id="contact-form" novalidate>
           <h3 data-i18n="fmT">Send a Direct Message</h3>
           <p class="sub" data-i18n="fmSub">Prepares a structured message for your email app or instant clipboard copy—no server storage.</p>
+          <div class="hp-field" aria-hidden="true">
+            <label for="cf-website">Website</label>
+            <input id="cf-website" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="f-row2">
             <div class="f-group" style="margin:0;">
               <label for="cf-name" data-i18n="fmName">Your Name</label>
-              <input id="cf-name" type="text" placeholder="e.g., Recruiter / Project Manager">
+              <input id="cf-name" type="text" maxlength="100" placeholder="e.g., Recruiter / Project Manager">
               <p class="f-err" id="err-name" hidden></p>
             </div>
             <div class="f-group" style="margin:0;">
               <label for="cf-email" data-i18n="fmEmail">Your Email</label>
-              <input id="cf-email" type="email" placeholder="name@company.com">
+              <input id="cf-email" type="email" maxlength="160" placeholder="name@company.com">
               <p class="f-err" id="err-email" hidden></p>
             </div>
           </div>
@@ -1767,7 +1920,7 @@ Hope this helps!</p>
           </div>
           <div class="f-group">
             <label for="cf-msg" data-i18n="fmMsg">Project Details</label>
-            <textarea id="cf-msg" rows="4" placeholder="Share role scope, timeline, or language pair..."></textarea>
+            <textarea id="cf-msg" rows="4" maxlength="2000" placeholder="Share role scope, timeline, or language pair..."></textarea>
             <p class="f-err" id="err-msg" hidden></p>
           </div>
           <div class="f-actions">
@@ -1787,7 +1940,7 @@ Hope this helps!</p>
         <span class="sep" aria-hidden="true">·</span>
         <span>Dhaka, Bangladesh</span>
         <span class="sep" aria-hidden="true">·</span>
-        <a href="https://mozahar34.github.io/portfolio/" target="_blank" rel="noopener" style="font-weight:500;">mozahar34.github.io/portfolio</a>
+        <a href="https://mozahar34.github.io/portfolio/" target="_blank" rel="noopener noreferrer" style="font-weight:500;">mozahar34.github.io/portfolio</a>
       </div>
       <a href="#top" data-i18n="top">Back to top ↑</a>
     </div>
@@ -1834,7 +1987,8 @@ Hope this helps!</p>
         anK: 'Image Annotation & Visual QA Showcase', anT: 'Precision bounding boxes, attributes, and QA audits', anL: 'Interactive computer-vision demonstrations showing tight 2D bounding-box labeling, structured attribute tagging, nested PPE schemas, and guideline-based QA audit flags—zero confidential client data.', anBoxes: 'Bounding Boxes', anLabels: 'Labels', anFlags: 'Highlight QA Flags', anPrompt: 'Click any box on the image or object chip below to inspect its taxonomy attributes and QA note.', anStTotal: 'Objects', anStOk: 'Verified', anStFlag: 'QA Flagged', anStCls: 'Classes', anAttrT: 'Labeled Attributes', anNoteT: 'Auditor Note', anQaT: 'Scene QA Verification', anNote: 'Note: These scenes are illustrative demonstration samples created to highlight bounding-box tightness, taxonomy discipline, and visual QA review standards rather than confidential client datasets.',
         errName: 'Please enter your name.', errEmail: 'Please enter a valid email address.', errMsg: 'Please include a short message (at least 10 characters).',
         sent: 'Email draft ready. You can also copy the message below.', copiedMsg: 'Message Copied',
-        wrK: 'Web Research Benchmark Sample', wrT: 'Backward-engineered multi-hop evaluation problem', wrL: 'Original investigative research sample built for frontier AI browsing evaluations: starting from a verifiable public fact, working backwards to remove easy search clues, and proving the answer through an auditable multi-hop trail.', wrTabProblem: 'Problem & Answer', wrTabTrail: 'Evidence Trail', wrTabTraps: 'AI Failure Modes', wrChkT: 'Key Verification Standards Checked'
+        wrK: 'Web Research Benchmark Sample', wrT: 'Backward-engineered multi-hop evaluation problem', wrL: 'Original investigative research sample built for frontier AI browsing evaluations: starting from a verifiable public fact, working backwards to remove easy search clues, and proving the answer through an auditable multi-hop trail.', wrTabProblem: 'Problem & Answer', wrTabTrail: 'Evidence Trail', wrTabTraps: 'AI Failure Modes', wrChkT: 'Key Verification Standards Checked',
+        vidK: 'Video Annotation & Temporal QA Showcase', vidT: 'Frame-level tracking, action timelines & boundary audits', vidL: 'Interactive multi-object tracking and temporal segmentation demonstration modeled on real Outlier video annotation work (200 video annotations + 200 multimodal QA tasks)—showing persistent Track IDs, dynamic state transitions, and boundary QA checks.'
       },
       bn: {
         navAbout: 'পরিচিতি', navSkills: 'দক্ষতা', navSample: 'মূল্যায়ন নমুনা', navGuides: 'গাইড', navExperience: 'অভিজ্ঞতা', navCertifications: 'সার্টিফিকেট', navContact: 'যোগাযোগ',
@@ -1875,7 +2029,8 @@ Hope this helps!</p>
         anK: 'ইমেজ অ্যানোটেশন ও ভিজ্যুয়াল QA নমুনা', anT: 'নিখুঁত বাউন্ডিং বক্স, অ্যাট্রিবিউট ও QA অডিট প্রদর্শনী', anL: 'কম্পিউটার ভিশন ও মাল্টিমোডাল ডেটাসেটের জন্য নিখুঁত ২ডি বাউন্ডিং বক্স, স্ট্রাকচার্ড অ্যাট্রিবিউট ট্যাগিং, নেস্টেড PPE স্কিমা এবং গাইডলাইন-ভিত্তিক QA অডিটের ইন্টারেক্টিভ নমুনা—কোনো গোপন ক্লায়েন্ট ডেটা ছাড়াই।', anBoxes: 'বাউন্ডিং বক্স', anLabels: 'লেবেল', anFlags: 'QA ফ্ল্যাগ হাইলাইট', anPrompt: 'অ্যাট্রিবিউট ও QA নোট দেখতে ছবির যেকোনো বক্স অথবা নিচের অবজেক্ট ট্যাগে ক্লিক করুন।', anStTotal: 'অবজেক্ট', anStOk: 'যাচাইকৃত', anStFlag: 'QA ফ্ল্যাগ', anStCls: 'ক্লাস', anAttrT: 'লেবেলকৃত অ্যাট্রিবিউট', anNoteT: 'অডিটর নোট', anQaT: 'ভিজ্যুয়াল QA যাচাইকরণ', anNote: 'দ্রষ্টব্য: এই নমুনাগুলো গোপন ক্লায়েন্ট ডেটাসেটের বদলে বাউন্ডিং-বক্স নির্ভুলতা, ট্যাক্সোনমি নিয়ম এবং ভিজ্যুয়াল QA মানদণ্ড প্রদর্শনের জন্য তৈরি কাল্পনিক উদাহরণ।',
         errName: 'অনুগ্রহ করে আপনার নাম লিখুন।', errEmail: 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা লিখুন।', errMsg: 'অনুগ্রহ করে সংক্ষিপ্ত একটি মেসেজ লিখুন (কমপক্ষে ১০ অক্ষর)।',
         sent: 'ইমেইল ড্রাফট প্রস্তুত হয়েছে। চাইলে নিচের বাটন থেকে মেসেজ কপি করেও পাঠাতে পারেন।', copiedMsg: 'কপি হয়েছে',
-        wrK: 'ওয়েব রিসার্চ বেঞ্চমার্ক নমুনা', wrT: 'বিপরীত-প্রকৌশলে নির্মিত মাল্টি-হপ মূল্যায়ন সমস্যা', wrL: 'ফ্রন্টিয়ার AI ব্রাউজিং মূল্যায়নের জন্য তৈরি মৌলিক অনুসন্ধানমূলক নমুনা: যাচাইযোগ্য একটি বাস্তব তথ্য থেকে শুরু করে সহজ কি-ওয়ার্ড বাদ দিয়ে প্রশ্ন তৈরি এবং প্রমাণযোগ্য মাল্টি-হপ ট্রেল দিয়ে উত্তর নিশ্চিতকরণ।', wrTabProblem: 'প্রশ্ন ও উত্তর', wrTabTrail: 'প্রমাণ ধারা', wrTabTraps: 'AI ব্যর্থতার ধরন', wrChkT: 'যাচাইকৃত মূল মানদণ্ড'
+        wrK: 'ওয়েব রিসার্চ বেঞ্চমার্ক নমুনা', wrT: 'বিপরীত-প্রকৌশলে নির্মিত মাল্টি-হপ মূল্যায়ন সমস্যা', wrL: 'ফ্রন্টিয়ার AI ব্রাউজিং মূল্যায়নের জন্য তৈরি মৌলিক অনুসন্ধানমূলক নমুনা: যাচাইযোগ্য একটি বাস্তব তথ্য থেকে শুরু করে সহজ কি-ওয়ার্ড বাদ দিয়ে প্রশ্ন তৈরি এবং প্রমাণযোগ্য মাল্টি-হপ ট্রেল দিয়ে উত্তর নিশ্চিতকরণ।', wrTabProblem: 'প্রশ্ন ও উত্তর', wrTabTrail: 'প্রমাণ ধারা', wrTabTraps: 'AI ব্যর্থতার ধরন', wrChkT: 'যাচাইকৃত মূল মানদণ্ড',
+        vidK: 'ভিডিও অ্যানোটেশন ও টেম্পোরাল QA নমুনা', vidT: 'ফ্রেম-লেভেল ট্র্যাকিং, অ্যাকশন টাইমলাইন ও বাউন্ডারি অডিট', vidL: 'Outlier-এর বাস্তব ভিডিও অ্যানোটেশন কাজের (২০০টি ভিডিও অ্যানোটেশন + ২০০টি মাল্টিমোডাল QA) আদলে তৈরি ইন্টারেক্টিভ মাল্টি-অবজেক্ট ট্র্যাকিং ও টাইমলাইন সেগমেন্টেশন প্রদর্শনী।'
       }
     };
 
@@ -1893,6 +2048,7 @@ Hope this helps!</p>
       syncThemeLabel();
       if (typeof window.__renderTxQa === 'function') window.__renderTxQa();
       if (typeof window.__renderWr === 'function') window.__renderWr();
+      if (typeof window.__renderVid === 'function') window.__renderVid();
     }
     function syncThemeLabel() {
       var isDark = document.documentElement.classList.contains('dark');
@@ -2056,12 +2212,18 @@ Hope this helps!</p>
       });
     });
 
-    // Working contact form
+    // Working contact form (hardened against CRLF injection, bots, and rapid spam)
+    var lastFormSubmitAt = 0;
+    function sanitizeField(raw, maxLen) {
+      return String(raw || '').replace(/[\r\n\0-\x1f\x7f]+/g, ' ').trim().slice(0, maxLen);
+    }
     function validateForm() {
-      var name = document.getElementById('cf-name').value.trim();
-      var email = document.getElementById('cf-email').value.trim();
-      var msg = document.getElementById('cf-msg').value.trim();
-      var type = document.getElementById('cf-type').value;
+      var hp = document.getElementById('cf-website');
+      if (hp && hp.value.trim().length > 0) return null;
+      var name = sanitizeField(document.getElementById('cf-name').value, 100);
+      var email = sanitizeField(document.getElementById('cf-email').value, 160);
+      var msg = String(document.getElementById('cf-msg').value || '').replace(/\0/g, '').trim().slice(0, 2000);
+      var type = sanitizeField(document.getElementById('cf-type').value, 80);
       var ok = true;
       var en = document.getElementById('err-name'), ee = document.getElementById('err-email'), em = document.getElementById('err-msg');
       en.hidden = ee.hidden = em.hidden = true;
@@ -2072,9 +2234,12 @@ Hope this helps!</p>
     }
     document.getElementById('contact-form').addEventListener('submit', function(e) {
       e.preventDefault();
+      var now = Date.now();
+      if (now - lastFormSubmitAt < 3000) return;
       var data = validateForm();
       var st = document.getElementById('cf-status');
       if (!data) { st.hidden = true; return; }
+      lastFormSubmitAt = now;
       var subject = '[Portfolio Inquiry] ' + data.type + ' — ' + data.name;
       var body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nEngagement Type: ' + data.type + '\n\n' + data.msg;
       st.textContent = I18N[currentLang].sent;
@@ -2487,6 +2652,198 @@ Hope this helps!</p>
       });
       window.__renderWr = renderWr;
       renderWr();
+    })();
+
+    // Interactive Video Annotation & Temporal QA Showcase
+    (function() {
+      var VID_COLORS = {
+        vehicle:    { s: '#2563eb', f: 'rgba(37,99,235,0.16)', c: '#1d4ed8' },
+        pedestrian: { s: '#059669', f: 'rgba(5,150,105,0.16)', c: '#047857' },
+        cyclist:    { s: '#0284c7', f: 'rgba(2,132,199,0.16)', c: '#0369a1' },
+        signal:     { s: '#7c3aed', f: 'rgba(124,58,237,0.18)', c: '#6d28d9' }
+      };
+      var VID_DATA = {
+        en: {
+          title: 'Urban Crosswalk — Multi-Object Tracking & Signal-State Video QA',
+          ctx: 'Illustrative 12-second ADAS dashcam clip (3 keyframes shown) modeled on Outlier-style temporal video annotation: persistent Track IDs, action-state transitions, timeline segmentation, and boundary QA.',
+          badge: '12.0 s · 30 fps · 4 Tracks · 1 QA Flag',
+          inspLbl: 'Track Inspector',
+          tlTitle: 'Temporal Action & Signal Timeline (00:00.0 – 00:12.0 · 360 frames)',
+          chkTitle: 'Temporal QA Checklist',
+          note: 'Illustrative de-identified video sequence modeled on real temporal video annotation and multimodal QA experience at Outlier (200 video annotations + 200 multimodal QA tasks)—zero confidential client footage.',
+          verified: 'Verified', flagged: 'QA Flag',
+          checks: [
+            'Persistent Track IDs (V-01, P-01, C-01, TL-01) preserved with zero ID switches across 360 frames',
+            'Temporal event boundaries aligned to exact frame onset (caught −24 frame pedestrian drift)',
+            'Dynamic attribute states verified: brake-light ON/OFF and Green → Yellow → Red signal transitions',
+            'Occlusion, scale change, and single unified rider+bicycle taxonomy rules enforced'
+          ]
+        },
+        bn: {
+          title: 'আরবান ক্রসওয়াক — মাল্টি-অবজেক্ট ট্র্যাকিং ও সিগন্যাল-স্টেট ভিডিও QA',
+          ctx: 'Outlier-ধাঁচের টেম্পোরাল ভিডিও অ্যানোটেশনের আদলে তৈরি ১২ সেকেন্ডের কাল্পনিক ড্যাশক্যাম নমুনা (৩টি কি-ফ্রেম): ধারাবাহিক Track ID, অ্যাকশন-স্টেট পরিবর্তন, টাইমলাইন সেগমেন্টেশন ও বাউন্ডারি QA।',
+          badge: '১২.০ সে. · ৩০ fps · ৪ ট্র্যাক · ১ QA ফ্ল্যাগ',
+          inspLbl: 'ট্র্যাক ইন্সপেক্টর',
+          tlTitle: 'টেম্পোরাল অ্যাকশন ও সিগন্যাল টাইমলাইন (০০:০০.০ – ০০:১২.০ · ৩৬০ ফ্রেম)',
+          chkTitle: 'টেম্পোরাল QA চেকলিস্ট',
+          note: 'Outlier-এ সম্পন্ন ২০০টি ভিডিও অ্যানোটেশন ও ২০০টি মাল্টিমোডাল QA কাজের অভিজ্ঞতার আদলে তৈরি কাল্পনিক ও তথ্যমুক্ত নমুনা—কোনো গোপন ক্লায়েন্ট ভিডিও নয়।',
+          verified: 'যাচাইকৃত', flagged: 'QA ফ্ল্যাগ',
+          checks: [
+            '৩৬০টি ফ্রেমে কোনো ID সুইচ ছাড়াই V-01, P-01, C-01 ও TL-01 ট্র্যাক আইডি অক্ষুণ্ণ রাখা হয়েছে',
+            'সঠিক ফ্রেম অনুযায়ী ইভেন্ট বাউন্ডারি যাচাই (পথচারীর −২৪ ফ্রেম দেরি ধরা ও সংশোধন)',
+            'ডাইনামিক অ্যাট্রিবিউট যাচাই: ব্রেক লাইট ON/OFF ও সবুজ → হলুদ → লাল সিগন্যাল পরিবর্তন',
+            'অক্লুশন, দূরত্বের আকার পরিবর্তন ও সাইকেল+আরোহীর একক বক্স নিয়ম মানা হয়েছে'
+          ]
+        }
+      };
+      var VID_FRAMES = [
+        {
+          id:'kf-01', f:30, tc:'00:01.0', sec:1.0, img:'./samples/vid-crosswalk-f1.jpg',
+          lbl:'F30 · 00:01.0', lblBn:'F30 · ০০:০১.০',
+          sum:'Green signal phase: lead sedan coasting forward, pedestrian stationary at left curb waiting for clearance, cyclist entering right frame edge.',
+          sumBn:'সবুজ সিগন্যাল ফেজ: সামনের সাদা সেডান এগিয়ে যাচ্ছে, পথচারী বাম ফুটপাতে অপেক্ষা করছে এবং ডান প্রান্ত দিয়ে সাইক্লিস্ট প্রবেশ করছে।',
+          tracks: [
+            { id:'V-01', name:'Sedan', nameBn:'সেডান গাড়ি', cat:'vehicle', x:642, y:356, w:174, h:140, st:'verified', note:'Tight rear bumper & mirror box; brake lights accurately labeled OFF during green phase.', noteBn:'বাম্পার ও মিররসহ নিখুঁত বক্স; সবুজ সিগন্যালে ব্রেক লাইট OFF সঠিকভাবে চিহ্নিত।', attrs:[['Motion State','Approaching / Coasting'],['Brake Lights','OFF'],['Lane Position','Center lane']] },
+            { id:'P-01', name:'Pedestrian', nameBn:'পথচারী', cat:'pedestrian', x:260, y:334, w:50, h:156, st:'verified', note:'Track P-01 initialized cleanly before curb step-off to avoid late-onset temporal error.', noteBn:'রাস্তায় নামার আগেই Track P-01 সঠিকভাবে শুরু করা হয়েছে।', attrs:[['Action State','Waiting at curb'],['Heading','Facing crosswalk (East)'],['Occlusion','0% (Clear)']] },
+            { id:'C-01', name:'Cyclist', nameBn:'সাইক্লিস্ট', cat:'cyclist', x:1164, y:304, w:152, h:308, st:'verified', note:'Single unified rider+bicycle box per taxonomy rule; rear wheel cleanly enclosed.', noteBn:'ট্যাক্সোনমি নিয়ম অনুযায়ী সাইকেল ও আরোহীকে একক বক্সে আবদ্ধ করা হয়েছে।', attrs:[['Action State','Riding forward'],['Helmet','Visible (High-vis)'],['Lane','Right shoulder']] },
+            { id:'TL-01', name:'Traffic Signal', nameBn:'ট্রাফিক সিগন্যাল', cat:'signal', x:729, y:211, w:23, h:42, st:'verified', note:'Primary overhead signal housing linked consistently across all 360 frames.', noteBn:'৩৬০টি ফ্রেমে একই ওভারহেড সিগন্যাল ট্র্যাক বজায় রাখা হয়েছে।', attrs:[['Signal State','GREEN'],['Phase Window','00:00.0 – 00:03.5']], anchor:'right' }
+          ]
+        },
+        {
+          id:'kf-02', f:150, tc:'00:05.0', sec:5.0, img:'./samples/vid-crosswalk-f2.jpg',
+          lbl:'F150 · 00:05.0', lblBn:'F150 · ০০:০৫.০',
+          sum:'Yellow signal transition: sedan brakes hard with brake lights ON, pedestrian actively crossing zebra zone, cyclist advancing past crosswalk.',
+          sumBn:'হলুদ সিগন্যাল পরিবর্তন: ব্রেক লাইট জ্বালিয়ে সেডান থামছে, পথচারী জেব্রা ক্রসিং পার হচ্ছে এবং সাইক্লিস্ট ডান কোণ দিয়ে এগিয়ে যাচ্ছে।',
+          tracks: [
+            { id:'V-01', name:'Sedan', nameBn:'সেডান গাড়ি', cat:'vehicle', x:642, y:356, w:174, h:140, st:'verified', note:'Brake-light state transition timestamp verified at frame 118 (00:03.9).', noteBn:'ব্রেক লাইট ON হওয়ার সময় ফ্রেম ১১৮ (০০:০৩.৯)-এ যাচাইকৃত।', attrs:[['Motion State','Braking / Yielding'],['Brake Lights','ON (Active)'],['Track Continuity','Persistent (ID V-01)']] },
+            { id:'P-01', name:'Pedestrian', nameBn:'পথচারী', cat:'pedestrian', x:484, y:336, w:84, h:158, st:'flagged', note:'QA Flag: Draft event label started "crossing_street" 0.8 s late (at F126 vs. curb step-off F102). Adjusted segment boundary backward by −24 frames.', noteBn:'QA ফ্ল্যাগ: খসড়া লেবেলে "crossing_street" ০.৮ সেকেন্ড দেরিতে (F126-এ) শুরু হয়েছিল; ফ্রেম F102-এ −২৪ ফ্রেম পিছিয়ে সংশোধন করা হয়েছে।', attrs:[['Action State','Crossing street'],['Crosswalk Zone','Inside zebra stripes'],['QA Audit Status','Boundary Drift Flagged']] },
+            { id:'C-01', name:'Cyclist', nameBn:'সাইক্লিস্ট', cat:'cyclist', x:1084, y:306, w:144, h:262, st:'verified', note:'Zero ID switch across rapid perspective scaling toward the intersection corner.', noteBn:'দূরত্ব ও আকার পরিবর্তনের মধ্যেও কোনো ID সুইচ হয়নি।', attrs:[['Action State','Passing intersection'],['Track Continuity','Persistent (ID C-01)'],['Occlusion','0% (Clear)']] },
+            { id:'TL-01', name:'Traffic Signal', nameBn:'ট্রাফিক সিগন্যাল', cat:'signal', x:729, y:211, w:23, h:42, st:'verified', note:'Signal transition matches exact frame onset of amber illumination.', noteBn:'হলুদ বাতি জ্বলার সঠিক ফ্রেমের সাথে ট্রানজিশন মিলেছে।', attrs:[['Signal State','YELLOW / AMBER'],['Phase Window','00:03.5 – 00:06.5']], anchor:'right' }
+          ]
+        },
+        {
+          id:'kf-03', f:285, tc:'00:09.5', sec:9.5, img:'./samples/vid-crosswalk-f3.jpg',
+          lbl:'F285 · 00:09.5', lblBn:'F285 · ০০:০৯.৫',
+          sum:'Red signal phase: sedan held stationary at stop line, pedestrian exits crosswalk onto right sidewalk, cyclist receding downstream.',
+          sumBn:'লাল সিগন্যাল ফেজ: স্টপ লাইনে সেডান সম্পূর্ণ থেমে আছে, পথচারী ডান ফুটপাতে উঠে গেছে এবং সাইক্লিস্ট সামনে দূরে এগিয়ে গেছে।',
+          tracks: [
+            { id:'V-01', name:'Sedan', nameBn:'সেডান গাড়ি', cat:'vehicle', x:642, y:356, w:174, h:140, st:'verified', note:'Consistent ID V-01 maintained across full 12.0 s clip without drift.', noteBn:'পুরো ১২.০ সেকেন্ড ক্লিপে কোনো ড্রিফট ছাড়াই ID V-01 অক্ষুণ্ণ রয়েছে।', attrs:[['Motion State','Stopped at signal'],['Brake Lights','ON (Held)'],['Compliance','Clear of crosswalk']] },
+            { id:'P-01', name:'Pedestrian', nameBn:'পথচারী', cat:'pedestrian', x:1136, y:336, w:72, h:154, st:'verified', note:'Pedestrian exited zebra zone cleanly at F264; ID P-01 preserved with zero re-ID split.', noteBn:'ফ্রেম ২৬৪-এ ক্রসওয়াক ত্যাগ করেছে; রি-আইডি স্প্লিট ছাড়াই ID P-01 বজায় আছে।', attrs:[['Action State','Reached right curb'],['Track Continuity','Persistent (ID P-01)'],['Crosswalk Exit','Frame 264 (00:08.8)']] },
+            { id:'C-01', name:'Cyclist', nameBn:'সাইক্লিস্ট', cat:'cyclist', x:906, y:335, w:40, h:90, st:'verified', note:'Small distant rider accurately retained (height 90 px > taxonomy cutoff) with no ID drop.', noteBn:'দূরে ছোট হয়ে যাওয়া সত্ত্বেও কোনো ID ড্রপ ছাড়াই সঠিকভাবে ট্র্যাক করা হয়েছে।', attrs:[['Action State','Proceeding straight'],['Scale','Far mid-ground'],['Minimum Size QA','Above 24 px threshold']] },
+            { id:'TL-01', name:'Traffic Signal', nameBn:'ট্রাফিক সিগন্যাল', cat:'signal', x:729, y:211, w:23, h:42, st:'verified', note:'Red signal onset locked at frame 195 (00:06.5); verified against adjacent pole lights.', noteBn:'ফ্রেম ১৯৫ (০০:০৬.৫)-এ লাল সিগন্যাল শুরু; পাশের লাইটগুলোর সাথে মিলিয়ে যাচাইকৃত।', attrs:[['Signal State','RED'],['Phase Window','00:06.5 – 00:12.0']], anchor:'right' }
+          ]
+        }
+      ];
+      var VID_LANES = [
+        { id:'V-01', lbl:'Sedan · V-01', cat:'vehicle', segs:[{s:0,e:3.9,t:'Approaching (OFF)',kf:0},{s:3.9,e:12,t:'Yielding / Stopped (ON)',kf:1}] },
+        { id:'P-01', lbl:'Pedestrian · P-01', cat:'pedestrian', segs:[{s:0,e:3.4,t:'Waiting',kf:0},{s:3.4,e:8.8,t:'Crossing (−0.8s QA)',kf:1,flag:true},{s:8.8,e:12,t:'Sidewalk',kf:2}] },
+        { id:'C-01', lbl:'Cyclist · C-01', cat:'cyclist', segs:[{s:0,e:12,t:'Continuous ride (No ID switch)',kf:0}] },
+        { id:'TL-01', lbl:'Signal · TL-01', cat:'signal', segs:[{s:0,e:3.5,t:'GREEN',kf:0},{s:3.5,e:6.5,t:'YELLOW',kf:1},{s:6.5,e:12,t:'RED',kf:2}] }
+      ];
+      var vidIdx = 0, vidSel = 'P-01', showBoxes = true, showLabels = true, showFlags = true, vidTimer = null;
+      function escV(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function renderVid() {
+        var el = document.getElementById('vid-svg');
+        if (!el) return;
+        var isBn = document.documentElement.lang === 'bn';
+        var d = VID_DATA[isBn ? 'bn' : 'en'];
+        var kf = VID_FRAMES[vidIdx];
+        document.getElementById('vid-title').textContent = d.title;
+        document.getElementById('vid-ctx').textContent = d.ctx;
+        document.getElementById('vid-badge').textContent = d.badge;
+        document.getElementById('vid-insp-lbl').textContent = d.inspLbl;
+        document.getElementById('vid-tl-title').textContent = d.tlTitle;
+        document.getElementById('vid-tl-tc').textContent = kf.tc + ' · F' + kf.f;
+        document.getElementById('vid-chk-title').textContent = d.chkTitle;
+        document.getElementById('vid-foot-note').textContent = d.note;
+        document.getElementById('vid-img').src = kf.img;
+        document.getElementById('vid-frame-cap').textContent = isBn ? kf.sumBn : kf.sum;
+        document.getElementById('vid-chk-list').innerHTML = d.checks.map(function(c){ return '<li><span class="check-dot" aria-hidden="true">✓</span><span>' + escV(c) + '</span></li>'; }).join('');
+
+        // Tabs
+        var tabsEl = document.getElementById('vid-frame-tabs');
+        tabsEl.innerHTML = VID_FRAMES.map(function(fr, i){
+          return '<button type="button" role="tab" class="vid-btn' + (i === vidIdx ? ' active' : '') + '" aria-selected="' + (i === vidIdx ? 'true' : 'false') + '" data-kf="' + i + '">' + escV(isBn ? fr.lblBn : fr.lbl) + '</button>';
+        }).join('');
+        tabsEl.querySelectorAll('button').forEach(function(b){
+          b.addEventListener('click', function(){ vidIdx = Number(b.getAttribute('data-kf')); renderVid(); });
+        });
+
+        // SVG overlay
+        var svgHtml = '';
+        if (showBoxes) {
+          svgHtml = kf.tracks.map(function(t){
+            var col = VID_COLORS[t.cat];
+            var isFlag = t.st === 'flagged' && showFlags;
+            var isSel = t.id === vidSel;
+            var stroke = isFlag ? '#f59e0b' : col.s;
+            var fill = isSel ? (isFlag ? 'rgba(245,158,11,0.22)' : col.f) : 'transparent';
+            var sw = isSel ? 4.5 : 2.8;
+            var dash = isFlag ? ' stroke-dasharray="10 6"' : '';
+            var lbl = t.id + ' · ' + (isBn ? t.nameBn : t.name);
+            var lw = Math.max(92, lbl.length * 8.2 + 16);
+            var lx = t.anchor === 'right' ? Math.min(1376 - lw - 4, t.x + t.w + 8) : Math.max(4, Math.min(1376 - lw - 4, t.x));
+            var ly = t.anchor === 'right' ? t.y + 4 : Math.max(4, t.y - 28);
+            return '<g class="vid-box-grp" data-tid="' + escV(t.id) + '" tabindex="0" role="button" aria-label="' + escV(lbl) + '">' +
+              '<rect class="box-outline" x="' + t.x + '" y="' + t.y + '" width="' + t.w + '" height="' + t.h + '" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash + '/>' +
+              (showLabels ? '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="24" rx="4" fill="' + (isFlag ? '#d97706' : col.c) + '"/><text x="' + (lx + 8) + '" y="' + (ly + 16) + '" fill="#fff" font-size="13" font-weight="700" font-family="IBM Plex Mono, monospace">' + escV(lbl) + '</text>' : '') +
+              '</g>';
+          }).join('');
+        }
+        el.innerHTML = svgHtml;
+        el.querySelectorAll('.vid-box-grp').forEach(function(g){
+          g.addEventListener('click', function(){ vidSel = g.getAttribute('data-tid'); renderVid(); });
+          g.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vidSel = g.getAttribute('data-tid'); renderVid(); } });
+        });
+
+        // Track chips
+        var chipsEl = document.getElementById('vid-track-chips');
+        chipsEl.innerHTML = kf.tracks.map(function(t){
+          var col = VID_COLORS[t.cat];
+          var cls = 'vid-chip' + (t.id === vidSel ? ' active' : '') + (t.st === 'flagged' ? ' flagged' : '');
+          return '<button type="button" class="' + cls + '" data-tid="' + escV(t.id) + '"><span class="vid-dot" style="background:' + col.s + ';"></span>' + escV(t.id + ' ' + (isBn ? t.nameBn : t.name)) + '</button>';
+        }).join('');
+        chipsEl.querySelectorAll('button').forEach(function(b){
+          b.addEventListener('click', function(){ vidSel = b.getAttribute('data-tid'); renderVid(); });
+        });
+
+        // Active detail
+        var active = kf.tracks.find(function(t){ return t.id === vidSel; }) || kf.tracks[0];
+        var isFlagged = active.st === 'flagged';
+        document.getElementById('vid-detail').innerHTML =
+          '<h4><span>' + escV(active.id + ' · ' + (isBn ? active.nameBn : active.name)) + '</span><span class="vid-st ' + (isFlagged ? 'flag' : 'ok') + '">' + escV(isFlagged ? d.flagged : d.verified) + '</span></h4>' +
+          '<dl class="vid-attrs">' + active.attrs.map(function(a){ return '<div class="vid-attr"><dt>' + escV(a[0]) + '</dt><dd>' + escV(a[1]) + '</dd></div>'; }).join('') + '</dl>' +
+          '<p class="vid-note-box' + (isFlagged ? ' flag' : '') + '">' + escV(isBn ? active.noteBn : active.note) + '</p>';
+
+        // Timeline lanes
+        var pct = (kf.sec / 12) * 100;
+        var lanesEl = document.getElementById('vid-lanes');
+        lanesEl.innerHTML = VID_LANES.map(function(ln){
+          var col = VID_COLORS[ln.cat];
+          var segs = ln.segs.map(function(sg){
+            var left = (sg.s / 12) * 100;
+            var width = ((sg.e - sg.s) / 12) * 100;
+            return '<button type="button" class="vid-seg' + (sg.flag ? ' flagged' : '') + '" data-kf="' + sg.kf + '" data-tid="' + escV(ln.id) + '" style="left:' + left + '%;width:' + width + '%;background:' + col.c + ';" title="' + escV(sg.t) + '">' + escV(sg.t) + '</button>';
+          }).join('');
+          return '<div class="vid-lane"><span class="vid-lane-lbl mono">' + escV(ln.lbl) + '</span><div class="vid-track">' + segs + '<span class="vid-playhead" style="left:' + pct + '%;" aria-hidden="true"></span></div></div>';
+        }).join('');
+        lanesEl.querySelectorAll('.vid-seg').forEach(function(b){
+          b.addEventListener('click', function(){ vidIdx = Number(b.getAttribute('data-kf')); vidSel = b.getAttribute('data-tid'); renderVid(); });
+        });
+      }
+      var prevB = document.getElementById('vid-prev'), nextB = document.getElementById('vid-next'), playB = document.getElementById('vid-play');
+      var bxB = document.getElementById('vid-toggle-boxes'), lbB = document.getElementById('vid-toggle-labels'), flB = document.getElementById('vid-toggle-flags');
+      if (prevB) prevB.addEventListener('click', function(){ vidIdx = (vidIdx + VID_FRAMES.length - 1) % VID_FRAMES.length; renderVid(); });
+      if (nextB) nextB.addEventListener('click', function(){ vidIdx = (vidIdx + 1) % VID_FRAMES.length; renderVid(); });
+      if (playB) playB.addEventListener('click', function(){
+        if (vidTimer) { clearInterval(vidTimer); vidTimer = null; playB.setAttribute('aria-pressed','false'); playB.textContent = '▶ Play'; }
+        else { playB.setAttribute('aria-pressed','true'); playB.textContent = '⏸ Pause'; vidTimer = setInterval(function(){ vidIdx = (vidIdx + 1) % VID_FRAMES.length; renderVid(); }, 2400); }
+      });
+      if (bxB) bxB.addEventListener('click', function(){ showBoxes = !showBoxes; bxB.setAttribute('aria-pressed', String(showBoxes)); renderVid(); });
+      if (lbB) lbB.addEventListener('click', function(){ showLabels = !showLabels; lbB.setAttribute('aria-pressed', String(showLabels)); renderVid(); });
+      if (flB) flB.addEventListener('click', function(){ showFlags = !showFlags; flB.setAttribute('aria-pressed', String(showFlags)); renderVid(); });
+      window.__renderVid = renderVid;
+      renderVid();
     })();
 
   </script>

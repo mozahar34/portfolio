@@ -30,9 +30,18 @@ export function ContactForm({ lang }: ContactFormProps) {
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [lastSubmitAt, setLastSubmitAt] = useState(0);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (honeypot.trim().length > 0) {
+      return;
+    }
+    const now = Date.now();
+    if (now - lastSubmitAt < 3000) {
+      return;
+    }
     const values = { name, email, engagement, message };
     const nextErrors = validateContactForm(values, lang);
     setErrors(nextErrors);
@@ -40,12 +49,16 @@ export function ContactForm({ lang }: ContactFormProps) {
       setSubmitted(false);
       return;
     }
+    setLastSubmitAt(now);
     const mailtoUrl = buildContactMailtoUrl(values);
     setSubmitted(true);
     window.location.href = mailtoUrl;
   };
 
   const handleCopyMessage = async () => {
+    if (honeypot.trim().length > 0) {
+      return;
+    }
     const values = { name, email, engagement, message };
     const nextErrors = validateContactForm(values, lang);
     setErrors(nextErrors);
@@ -83,6 +96,18 @@ export function ContactForm({ lang }: ContactFormProps) {
       className="rounded-lg border border-white/15 bg-white/5 p-6 sm:p-8"
       aria-label={copy.formTitle}
     >
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="cf-website">Website</label>
+        <input
+          id="cf-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <h3 className="font-display text-xl font-bold text-white">
         {copy.formTitle}
       </h3>
@@ -102,6 +127,7 @@ export function ContactForm({ lang }: ContactFormProps) {
             <input
               id="cf-name"
               type="text"
+              maxLength={100}
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
@@ -128,6 +154,7 @@ export function ContactForm({ lang }: ContactFormProps) {
             <input
               id="cf-email"
               type="email"
+              maxLength={160}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -176,6 +203,7 @@ export function ContactForm({ lang }: ContactFormProps) {
           <textarea
             id="cf-message"
             rows={4}
+            maxLength={2000}
             value={message}
             onChange={(e) => {
               setMessage(e.target.value);

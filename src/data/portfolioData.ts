@@ -168,6 +168,73 @@ export interface WebResearchBenchmarkSample {
   summaryNoteBn: string;
 }
 
+export type VideoTrackCategory = 'vehicle' | 'pedestrian' | 'cyclist' | 'signal';
+
+export interface VideoTrackBox {
+  trackId: string;
+  label: string;
+  labelBn: string;
+  category: VideoTrackCategory;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  attributes: { key: string; keyBn: string; value: string; valueBn: string }[];
+  qaStatus: 'verified' | 'flagged';
+  qaNote: string;
+  qaNoteBn: string;
+  badgeAnchor?: 'top' | 'right' | 'bottom';
+}
+
+export interface VideoKeyframe {
+  id: string;
+  frameNumber: number;
+  timecode: string;
+  seconds: number;
+  label: string;
+  labelBn: string;
+  imageSrc: string;
+  imageAlt: string;
+  summary: string;
+  summaryBn: string;
+  tracks: VideoTrackBox[];
+}
+
+export interface VideoTimelineSegment {
+  id: string;
+  trackId: string;
+  trackName: string;
+  trackNameBn: string;
+  category: VideoTrackCategory;
+  startSec: number;
+  endSec: number;
+  eventLabel: string;
+  eventLabelBn: string;
+  keyframeIndex: number;
+  qaFlagged?: boolean;
+}
+
+export interface VideoAnnotationSample {
+  id: string;
+  title: string;
+  titleBn: string;
+  context: string;
+  contextBn: string;
+  metaBadge: string;
+  metaBadgeBn: string;
+  width: number;
+  height: number;
+  durationSec: number;
+  fps: number;
+  totalFrames: number;
+  keyframes: VideoKeyframe[];
+  segments: VideoTimelineSegment[];
+  qaChecklist: string[];
+  qaChecklistBn: string[];
+  summaryNote: string;
+  summaryNoteBn: string;
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -439,6 +506,7 @@ export const PORTFOLIO_PROFILE = {
       title: 'Multimodal Annotation & Data QA',
       items: [
         'Text, audio, video, and image annotation',
+        'Temporal video event segmentation & object tracking (track-ID consistency)',
         'Multimodal content review',
         'Image segmentation',
         'Data labeling and classification',
@@ -560,7 +628,7 @@ export const PORTFOLIO_PROFILE = {
       summary:
         'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks alongside evaluating 1,500 AI-generated responses at 84% accuracy using structured rubrics and side-by-side model comparisons.',
       scopePoints: [
-        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.',
+        'Completed 2,000 audio annotations, 200 video annotations (temporal event segmentation, frame-level object tracking, track-ID persistence, and state transitions), and 200 multimodal data QA tasks following task-specific taxonomies and acceptance criteria.',
         'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.',
         'Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements.',
       ],
@@ -605,7 +673,7 @@ export const PORTFOLIO_PROFILE = {
       period: 'Jan 2026 – Jul 2026',
       role: 'Data Specialist',
       highlights: [
-        'Completed 2,000 audio annotations, 200 video annotations, and 200 multimodal data QA tasks using task-specific taxonomies, labeling rules, and acceptance criteria.',
+        'Completed 2,000 audio annotations, 200 video annotations (temporal action/event labeling, keyframe bounding-box tracking, occlusion and signal-state QA), and 200 multimodal data QA tasks using task-specific taxonomies, labeling rules, and acceptance criteria.',
         'Evaluated 1,500 AI-generated responses across general knowledge, conversational dialogue, instruction following, and Bengali–English localization and translation tasks, maintaining 84% accuracy.',
         'Used structured rubrics and side-by-side model comparisons to assess factual accuracy, relevance, clarity, completeness, contextual consistency, and instruction adherence.',
         'Wrote concise, evidence-based scoring rationales identifying strengths, errors, omissions, and deviations from task requirements to support RLHF evaluation.',
@@ -965,6 +1033,419 @@ export const AUDIO_TRANSCRIPTION_QA_SAMPLE: AudioTranscriptionQaSample = {
     'Illustrative de-identified transcript modeled on real guideline checks (speaker diarization, timestamps, disfluencies, non-speech tags, and PII redaction)—zero confidential client audio.',
   summaryNoteBn:
     'বাস্তব অডিট গাইডলাইন (স্পিকার ডায়ারাইজেশন, টাইমস্ট্যাম্প, ডিসফ্লুয়েন্সি, নন-স্পিচ ট্যাগ ও PII রিডাকশন) অনুসারে তৈরি কাল্পনিক ও তথ্যমুক্ত নমুনা—কোনো গোপন ক্লায়েন্ট অডিও নয়।',
+};
+
+export const VIDEO_ANNOTATION_SAMPLE: VideoAnnotationSample = {
+  id: 'vid-crosswalk-01',
+  title: 'Urban Crosswalk — Multi-Object Tracking & Signal-State Video QA',
+  titleBn: 'আরবান ক্রসওয়াক — মাল্টি-অবজেক্ট ট্র্যাকিং ও সিগন্যাল-স্টেট ভিডিও QA',
+  context:
+    'Illustrative 12-second ADAS dashcam clip (3 keyframes shown) modeled on Outlier-style temporal video annotation: persistent Track IDs, action-state transitions, timeline segmentation, and boundary QA.',
+  contextBn:
+    'Outlier-ধাঁচের টেম্পোরাল ভিডিও অ্যানোটেশনের আদলে তৈরি ১২ সেকেন্ডের কাল্পনিক ড্যাশক্যাম নমুনা (৩টি কি-ফ্রেম): ধারাবাহিক Track ID, অ্যাকশন-স্টেট পরিবর্তন, টাইমলাইন সেগমেন্টেশন ও বাউন্ডারি QA।',
+  metaBadge: '12.0 s · 30 fps · 4 Tracks · 1 QA Flag',
+  metaBadgeBn: '১২.০ সে. · ৩০ fps · ৪ ট্র্যাক · ১ QA ফ্ল্যাগ',
+  width: 1376,
+  height: 768,
+  durationSec: 12,
+  fps: 30,
+  totalFrames: 360,
+  keyframes: [
+    {
+      id: 'kf-01',
+      frameNumber: 30,
+      timecode: '00:01.0',
+      seconds: 1.0,
+      label: 'Keyframe 01 · Approach',
+      labelBn: 'কি-ফ্রেম ০১ · অ্যাপ্রোচ',
+      imageSrc: './samples/vid-crosswalk-f1.jpg',
+      imageAlt:
+        'Dashcam frame at 00:01.0 showing a green overhead signal, a white sedan approaching the crosswalk, a pedestrian waiting on the left curb, and a cyclist entering on the right',
+      summary:
+        'Green signal phase: lead sedan coasting forward, pedestrian stationary at left curb waiting for clearance, cyclist entering right frame edge.',
+      summaryBn:
+        'সবুজ সিগন্যাল ফেজ: সামনের সাদা সেডান এগিয়ে যাচ্ছে, পথচারী বাম ফুটপাতে অপেক্ষা করছে এবং ডান প্রান্ত দিয়ে সাইক্লিস্ট প্রবেশ করছে।',
+      tracks: [
+        {
+          trackId: 'V-01',
+          label: 'Sedan',
+          labelBn: 'সেডান গাড়ি',
+          category: 'vehicle',
+          x: 642,
+          y: 356,
+          w: 174,
+          h: 140,
+          attributes: [
+            { key: 'Motion State', keyBn: 'গতির অবস্থা', value: 'Approaching / Coasting', valueBn: 'এগিয়ে যাচ্ছে' },
+            { key: 'Brake Lights', keyBn: 'ব্রেক লাইট', value: 'OFF', valueBn: 'বন্ধ (OFF)' },
+            { key: 'Lane Position', keyBn: 'লেন অবস্থান', value: 'Center lane', valueBn: 'মাঝের লেন' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Tight rear bumper & mirror box; brake lights accurately labeled OFF during green phase.',
+          qaNoteBn: 'বাম্পার ও মিররসহ নিখুঁত বক্স; সবুজ সিগন্যালে ব্রেক লাইট OFF সঠিকভাবে চিহ্নিত।',
+        },
+        {
+          trackId: 'P-01',
+          label: 'Pedestrian',
+          labelBn: 'পথচারী',
+          category: 'pedestrian',
+          x: 260,
+          y: 334,
+          w: 50,
+          h: 156,
+          attributes: [
+            { key: 'Action State', keyBn: 'অ্যাকশন স্টেট', value: 'Waiting at curb', valueBn: 'ফুটপাতে অপেক্ষমাণ' },
+            { key: 'Heading', keyBn: 'মুখের দিক', value: 'Facing crosswalk (East)', valueBn: 'ক্রসওয়াকের দিকে (পূর্ব)' },
+            { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0% (Clear)', valueBn: '০% (স্পষ্ট)' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Track P-01 initialized cleanly before curb step-off to avoid late-onset temporal error.',
+          qaNoteBn: 'রাস্তায় নামার আগেই Track P-01 সঠিকভাবে শুরু করা হয়েছে।',
+        },
+        {
+          trackId: 'C-01',
+          label: 'Cyclist',
+          labelBn: 'সাইক্লিস্ট',
+          category: 'cyclist',
+          x: 1164,
+          y: 304,
+          w: 152,
+          h: 308,
+          attributes: [
+            { key: 'Action State', keyBn: 'অ্যাকশন স্টেট', value: 'Riding forward', valueBn: 'সামনে এগিয়ে যাচ্ছে' },
+            { key: 'Helmet', keyBn: 'হেলমেট', value: 'Visible (High-vis)', valueBn: 'দৃশ্যমান (হাই-ভিস)' },
+            { key: 'Lane', keyBn: 'লেন', value: 'Right shoulder', valueBn: 'ডান পাশের লেন' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Single unified rider+bicycle box per taxonomy rule; rear wheel cleanly enclosed.',
+          qaNoteBn: 'ট্যাক্সোনমি নিয়ম অনুযায়ী সাইকেল ও আরোহীকে একক বক্সে আবদ্ধ করা হয়েছে।',
+        },
+        {
+          trackId: 'TL-01',
+          label: 'Traffic Signal',
+          labelBn: 'ট্রাফিক সিগন্যাল',
+          category: 'signal',
+          x: 729,
+          y: 211,
+          w: 23,
+          h: 42,
+          attributes: [
+            { key: 'Signal State', keyBn: 'সিগন্যালের অবস্থা', value: 'GREEN', valueBn: 'সবুজ (GREEN)' },
+            { key: 'Phase Window', keyBn: 'ফেজ সময়সীমা', value: '00:00.0 – 00:03.5', valueBn: '০০:০০.০ – ০০:০৩.৫' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Primary overhead signal housing linked consistently across all 360 frames.',
+          qaNoteBn: '৩৬০টি ফ্রেমে একই ওভারহেড সিগন্যাল ট্র্যাক বজায় রাখা হয়েছে।',
+          badgeAnchor: 'right',
+        },
+      ],
+    },
+    {
+      id: 'kf-02',
+      frameNumber: 150,
+      timecode: '00:05.0',
+      seconds: 5.0,
+      label: 'Keyframe 02 · Yield & Cross',
+      labelBn: 'কি-ফ্রেম ০২ · ইয়েল্ড ও পারাপার',
+      imageSrc: './samples/vid-crosswalk-f2.jpg',
+      imageAlt:
+        'Dashcam frame at 00:05.0 showing yellow overhead signals, white sedan stopped with brake lights on, pedestrian halfway across crosswalk, and cyclist riding past the right corner',
+      summary:
+        'Yellow signal transition: sedan brakes hard with brake lights ON, pedestrian actively crossing zebra zone, cyclist advancing past crosswalk.',
+      summaryBn:
+        'হলুদ সিগন্যাল পরিবর্তন: ব্রেক লাইট জ্বালিয়ে সেডান থামছে, পথচারী জেব্রা ক্রসিং পার হচ্ছে এবং সাইক্লিস্ট ডান কোণ দিয়ে এগিয়ে যাচ্ছে।',
+      tracks: [
+        {
+          trackId: 'V-01',
+          label: 'Sedan',
+          labelBn: 'সেডান গাড়ি',
+          category: 'vehicle',
+          x: 642,
+          y: 356,
+          w: 174,
+          h: 140,
+          attributes: [
+            { key: 'Motion State', keyBn: 'গতির অবস্থা', value: 'Braking / Yielding', valueBn: 'ব্রেক করছে / অপেক্ষমাণ' },
+            { key: 'Brake Lights', keyBn: 'ব্রেক লাইট', value: 'ON (Active)', valueBn: 'চালু (ON)' },
+            { key: 'Track Continuity', keyBn: 'ট্র্যাক ধারাবাহিকতা', value: 'Persistent (ID V-01)', valueBn: 'অক্ষুণ্ণ (ID V-01)' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Brake-light state transition timestamp verified at frame 118 (00:03.9).',
+          qaNoteBn: 'ব্রেক লাইট ON হওয়ার সময় ফ্রেম ১১৮ (০০:০৩.৯)-এ যাচাইকৃত।',
+        },
+        {
+          trackId: 'P-01',
+          label: 'Pedestrian',
+          labelBn: 'পথচারী',
+          category: 'pedestrian',
+          x: 484,
+          y: 336,
+          w: 84,
+          h: 158,
+          attributes: [
+            { key: 'Action State', keyBn: 'অ্যাকশন স্টেট', value: 'Crossing street', valueBn: 'রাস্তা পার হচ্ছে' },
+            { key: 'Crosswalk Zone', keyBn: 'ক্রসওয়াক জোন', value: 'Inside zebra stripes', valueBn: 'জেব্রা স্ট্রাইপের ভেতরে' },
+            { key: 'QA Audit Status', keyBn: 'QA অডিট অবস্থা', value: 'Boundary Drift Flagged', valueBn: 'বাউন্ডারি ড্রিফট ফ্ল্যাগ' },
+          ],
+          qaStatus: 'flagged',
+          qaNote: 'QA Flag: Draft event label started "crossing_street" 0.8 s late (at F126 vs. curb step-off F102). Adjusted segment boundary backward by −24 frames.',
+          qaNoteBn: 'QA ফ্ল্যাগ: খসড়া লেবেলে "crossing_street" ০.৮ সেকেন্ড দেরিতে (F126-এ) শুরু হয়েছিল; ফ্রেম F102-এ −২৪ ফ্রেম পিছিয়ে সংশোধন করা হয়েছে।',
+        },
+        {
+          trackId: 'C-01',
+          label: 'Cyclist',
+          labelBn: 'সাইক্লিস্ট',
+          category: 'cyclist',
+          x: 1084,
+          y: 306,
+          w: 144,
+          h: 262,
+          attributes: [
+            { key: 'Action State', keyBn: 'অ্যাকশন স্টেট', value: 'Passing intersection', valueBn: 'মোড় অতিক্রম করছে' },
+            { key: 'Track Continuity', keyBn: 'ট্র্যাক ধারাবাহিকতা', value: 'Persistent (ID C-01)', valueBn: 'অক্ষুণ্ণ (ID C-01)' },
+            { key: 'Occlusion', keyBn: 'অক্লুশন', value: '0% (Clear)', valueBn: '০% (স্পষ্ট)' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Zero ID switch across rapid perspective scaling toward the intersection corner.',
+          qaNoteBn: 'দূরত্ব ও আকার পরিবর্তনের মধ্যেও কোনো ID সুইচ হয়নি।',
+        },
+        {
+          trackId: 'TL-01',
+          label: 'Traffic Signal',
+          labelBn: 'ট্রাফিক সিগন্যাল',
+          category: 'signal',
+          x: 729,
+          y: 211,
+          w: 23,
+          h: 42,
+          attributes: [
+            { key: 'Signal State', keyBn: 'সিগন্যালের অবস্থা', value: 'YELLOW / AMBER', valueBn: 'হলুদ (YELLOW)' },
+            { key: 'Phase Window', keyBn: 'ফেজ সময়সীমা', value: '00:03.5 – 00:06.5', valueBn: '০০:০৩.৫ – ০০:০৬.৫' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Signal transition matches exact frame onset of amber illumination.',
+          qaNoteBn: 'হলুদ বাতি জ্বলার সঠিক ফ্রেমের সাথে ট্রানজিশন মিলেছে।',
+          badgeAnchor: 'right',
+        },
+      ],
+    },
+    {
+      id: 'kf-03',
+      frameNumber: 285,
+      timecode: '00:09.5',
+      seconds: 9.5,
+      label: 'Keyframe 03 · Stop & Clear',
+      labelBn: 'কি-ফ্রেম ০৩ · স্টপ ও ক্লিয়ার',
+      imageSrc: './samples/vid-crosswalk-f3.jpg',
+      imageAlt:
+        'Dashcam frame at 00:09.5 showing red overhead signals, white sedan stopped with brake lights on, pedestrian walking onto right sidewalk, and cyclist further down the intersection',
+      summary:
+        'Red signal phase: sedan held stationary at stop line, pedestrian exits crosswalk onto right sidewalk, cyclist receding downstream.',
+      summaryBn:
+        'লাল সিগন্যাল ফেজ: স্টপ লাইনে সেডান সম্পূর্ণ থেমে আছে, পথচারী ডান ফুটপাতে উঠে গেছে এবং সাইক্লিস্ট সামনে দূরে এগিয়ে গেছে।',
+      tracks: [
+        {
+          trackId: 'V-01',
+          label: 'Sedan',
+          labelBn: 'সেডান গাড়ি',
+          category: 'vehicle',
+          x: 642,
+          y: 356,
+          w: 174,
+          h: 140,
+          attributes: [
+            { key: 'Motion State', keyBn: 'গতির অবস্থা', value: 'Stopped at signal', valueBn: 'সিগন্যালে থেমে আছে' },
+            { key: 'Brake Lights', keyBn: 'ব্রেক লাইট', value: 'ON (Held)', valueBn: 'চালু (স্থির)' },
+            { key: 'Compliance', keyBn: 'নিয়ম পালন', value: 'Clear of crosswalk', valueBn: 'ক্রসওয়াকের পেছনে' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Consistent ID V-01 maintained across full 12.0 s clip without drift.',
+          qaNoteBn: 'পুরো ১২.০ সেকেন্ড ক্লিপে কোনো ড্রিফট ছাড়াই ID V-01 অক্ষুণ্ণ রয়েছে।',
+        },
+        {
+          trackId: 'P-01',
+          label: 'Pedestrian',
+          labelBn: 'পথচারী',
+          category: 'pedestrian',
+          x: 1136,
+          y: 336,
+          w: 72,
+          h: 154,
+          attributes: [
+            { key: 'Action State', keyBn: 'অ্যাকশন স্টেট', value: 'Reached right curb', valueBn: 'ডান ফুটপাতে পৌঁছেছে' },
+            { key: 'Track Continuity', keyBn: 'ট্র্যাক ধারাবাহিকতা', value: 'Persistent (ID P-01)', valueBn: 'অক্ষুণ্ণ (ID P-01)' },
+            { key: 'Crosswalk Exit', keyBn: 'ক্রসওয়াক প্রস্থান', value: 'Frame 264 (00:08.8)', valueBn: 'ফ্রেম ২৬৪ (০০:০৮.৮)' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Pedestrian exited zebra zone cleanly at F264; ID P-01 preserved with zero re-ID split.',
+          qaNoteBn: 'ফ্রেম ২৬৪-এ ক্রসওয়াক ত্যাগ করেছে; রি-আইডি স্প্লিট ছাড়াই ID P-01 বজায় আছে।',
+        },
+        {
+          trackId: 'C-01',
+          label: 'Cyclist',
+          labelBn: 'সাইক্লিস্ট',
+          category: 'cyclist',
+          x: 906,
+          y: 335,
+          w: 40,
+          h: 90,
+          attributes: [
+            { key: 'Action State', keyBn: 'অ্যাকশন স্টেট', value: 'Proceeding straight', valueBn: 'সোজা এগিয়ে যাচ্ছে' },
+            { key: 'Scale', keyBn: 'আকার পরিবর্তন', value: 'Far mid-ground', valueBn: 'দূরবর্তী মধ্য-অংশ' },
+            { key: 'Minimum Size QA', keyBn: 'ন্যূনতম সাইজ QA', value: 'Above 24 px threshold', valueBn: '২৪ px সীমার উপরে' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Small distant rider accurately retained (height 86 px > taxonomy cutoff) with no ID drop.',
+          qaNoteBn: 'দূরে ছোট হয়ে যাওয়া সত্ত্বেও কোনো ID ড্রপ ছাড়াই সঠিকভাবে ট্র্যাক করা হয়েছে।',
+        },
+        {
+          trackId: 'TL-01',
+          label: 'Traffic Signal',
+          labelBn: 'ট্রাফিক সিগন্যাল',
+          category: 'signal',
+          x: 729,
+          y: 211,
+          w: 23,
+          h: 42,
+          attributes: [
+            { key: 'Signal State', keyBn: 'সিগন্যালের অবস্থা', value: 'RED', valueBn: 'লাল (RED)' },
+            { key: 'Phase Window', keyBn: 'ফেজ সময়সীমা', value: '00:06.5 – 00:12.0', valueBn: '০০:০৬.৫ – ০০:১২.০' },
+          ],
+          qaStatus: 'verified',
+          qaNote: 'Red signal onset locked at frame 195 (00:06.5); verified against adjacent pole lights.',
+          qaNoteBn: 'ফ্রেম ১৯৫ (০০:০৬.৫)-এ লাল সিগন্যাল শুরু; পাশের লাইটগুলোর সাথে মিলিয়ে যাচাইকৃত।',
+          badgeAnchor: 'right',
+        },
+      ],
+    },
+  ],
+  segments: [
+    {
+      id: 'seg-v1-a',
+      trackId: 'V-01',
+      trackName: 'Sedan · V-01',
+      trackNameBn: 'সেডান · V-01',
+      category: 'vehicle',
+      startSec: 0,
+      endSec: 3.9,
+      eventLabel: 'Approaching (Brakes OFF)',
+      eventLabelBn: 'এগিয়ে যাচ্ছে (ব্রেক OFF)',
+      keyframeIndex: 0,
+    },
+    {
+      id: 'seg-v1-b',
+      trackId: 'V-01',
+      trackName: 'Sedan · V-01',
+      trackNameBn: 'সেডান · V-01',
+      category: 'vehicle',
+      startSec: 3.9,
+      endSec: 12,
+      eventLabel: 'Yielding / Stopped (Brakes ON)',
+      eventLabelBn: 'থেমে আছে (ব্রেক ON)',
+      keyframeIndex: 1,
+    },
+    {
+      id: 'seg-p1-a',
+      trackId: 'P-01',
+      trackName: 'Pedestrian · P-01',
+      trackNameBn: 'পথচারী · P-01',
+      category: 'pedestrian',
+      startSec: 0,
+      endSec: 3.4,
+      eventLabel: 'Waiting at curb',
+      eventLabelBn: 'ফুটপাতে অপেক্ষা',
+      keyframeIndex: 0,
+    },
+    {
+      id: 'seg-p1-b',
+      trackId: 'P-01',
+      trackName: 'Pedestrian · P-01',
+      trackNameBn: 'পথচারী · P-01',
+      category: 'pedestrian',
+      startSec: 3.4,
+      endSec: 8.8,
+      eventLabel: 'Crossing (QA −0.8s fix)',
+      eventLabelBn: 'পারাপার (QA −০.৮s সংশোধন)',
+      keyframeIndex: 1,
+      qaFlagged: true,
+    },
+    {
+      id: 'seg-p1-c',
+      trackId: 'P-01',
+      trackName: 'Pedestrian · P-01',
+      trackNameBn: 'পথচারী · P-01',
+      category: 'pedestrian',
+      startSec: 8.8,
+      endSec: 12,
+      eventLabel: 'Right sidewalk',
+      eventLabelBn: 'ডান ফুটপাত',
+      keyframeIndex: 2,
+    },
+    {
+      id: 'seg-c1-a',
+      trackId: 'C-01',
+      trackName: 'Cyclist · C-01',
+      trackNameBn: 'সাইক্লিস্ট · C-01',
+      category: 'cyclist',
+      startSec: 0,
+      endSec: 12,
+      eventLabel: 'Continuous forward ride (No ID switch)',
+      eventLabelBn: 'ধারাবাহিকভাবে এগিয়ে যাচ্ছে (ID অক্ষুণ্ণ)',
+      keyframeIndex: 0,
+    },
+    {
+      id: 'seg-tl-a',
+      trackId: 'TL-01',
+      trackName: 'Signal · TL-01',
+      trackNameBn: 'সিগন্যাল · TL-01',
+      category: 'signal',
+      startSec: 0,
+      endSec: 3.5,
+      eventLabel: 'GREEN',
+      eventLabelBn: 'সবুজ',
+      keyframeIndex: 0,
+    },
+    {
+      id: 'seg-tl-b',
+      trackId: 'TL-01',
+      trackName: 'Signal · TL-01',
+      trackNameBn: 'সিগন্যাল · TL-01',
+      category: 'signal',
+      startSec: 3.5,
+      endSec: 6.5,
+      eventLabel: 'YELLOW',
+      eventLabelBn: 'হলুদ',
+      keyframeIndex: 1,
+    },
+    {
+      id: 'seg-tl-c',
+      trackId: 'TL-01',
+      trackName: 'Signal · TL-01',
+      trackNameBn: 'সিগন্যাল · TL-01',
+      category: 'signal',
+      startSec: 6.5,
+      endSec: 12,
+      eventLabel: 'RED',
+      eventLabelBn: 'লাল',
+      keyframeIndex: 2,
+    },
+  ],
+  qaChecklist: [
+    'Persistent Track IDs (V-01, P-01, C-01, TL-01) preserved with zero ID switches across 360 frames',
+    'Temporal event boundaries aligned to exact frame onset (caught −24 frame pedestrian drift)',
+    'Dynamic attribute states verified: brake-light ON/OFF and Green → Yellow → Red signal transitions',
+    'Occlusion, scale change, and single unified rider+bicycle taxonomy rules enforced',
+  ],
+  qaChecklistBn: [
+    '৩৬০টি ফ্রেমে কোনো ID সুইচ ছাড়াই V-01, P-01, C-01 ও TL-01 ট্র্যাক আইডি অক্ষুণ্ণ রাখা হয়েছে',
+    'সঠিক ফ্রেম অনুযায়ী ইভেন্ট বাউন্ডারি যাচাই (পথচারীর −২৪ ফ্রেম দেরি ধরা ও সংশোধন)',
+    'ডাইনামিক অ্যাট্রিবিউট যাচাই: ব্রেক লাইট ON/OFF ও সবুজ → হলুদ → লাল সিগন্যাল পরিবর্তন',
+    'অক্লুশন, দূরত্বের আকার পরিবর্তন ও সাইকেল+আরোহীর একক বক্স নিয়ম মানা হয়েছে',
+  ],
+  summaryNote:
+    'Illustrative de-identified video sequence modeled on real temporal video annotation and multimodal QA experience at Outlier (200 video annotations + 200 multimodal QA tasks)—zero confidential client footage.',
+  summaryNoteBn:
+    'Outlier-এ সম্পন্ন ২০০টি ভিডিও অ্যানোটেশন ও ২০০টি মাল্টিমোডাল QA কাজের অভিজ্ঞতার আদলে তৈরি কাল্পনিক ও তথ্যমুক্ত নমুনা—কোনো গোপন ক্লায়েন্ট ভিডিও নয়।',
 };
 
 export const WEB_RESEARCH_BENCHMARK_SAMPLE: WebResearchBenchmarkSample = {
@@ -2165,6 +2646,23 @@ export const UI_COPY = {
     wrTrapNaiveLabel: 'Naive Agent Failure',
     wrTrapRealityLabel: 'Verified Reality',
     wrChecklistTitle: 'Key Verification Standards Checked',
+    vidKicker: 'Video Annotation & Temporal QA Showcase',
+    vidTitle: 'Frame-level tracking, action timelines & boundary audits',
+    vidLead:
+      'Interactive multi-frame demonstration modeled on my Outlier video annotation and multimodal QA work (200 video annotations): persistent Track IDs, temporal event segments, dynamic state transitions, and frame-accurate QA flags—zero confidential client video.',
+    vidPlay: 'Play Sequence',
+    vidPause: 'Pause',
+    vidPrev: 'Prev',
+    vidNext: 'Next',
+    vidBoxes: 'Tracking Boxes',
+    vidLabels: 'Track IDs',
+    vidFlags: 'Highlight QA Flags',
+    vidTimelineTitle: 'Temporal Event Timeline (00:00 – 00:12.0s)',
+    vidTimelineHint: 'Click any event bar to jump to its corresponding keyframe.',
+    vidInspectorTitle: 'Track Inspector',
+    vidChecklistTitle: 'Key Video QA Standards Checked',
+    vidFullscreen: 'Inspect Larger',
+    vidClose: 'Close Preview',
     additionalPrefix: 'Additional:',
     eduKicker: 'Education',
     eduTitle: 'Academic background',
@@ -2352,6 +2850,23 @@ export const UI_COPY = {
     wrTrapNaiveLabel: 'সাধারণ AI এজেন্টের ভুল',
     wrTrapRealityLabel: 'যাচাইকৃত বাস্তব তথ্য',
     wrChecklistTitle: 'যাচাইকৃত মূল মানদণ্ড',
+    vidKicker: 'ভিডিও অ্যানোটেশন ও টেম্পোরাল QA নমুনা',
+    vidTitle: 'ফ্রেম-লেভেল ট্র্যাকিং, অ্যাকশন টাইমলাইন ও বাউন্ডারি অডিট',
+    vidLead:
+      'Outlier-এ সম্পন্ন ২০০টি ভিডিও অ্যানোটেশন ও মাল্টিমোডাল QA অভিজ্ঞতার আদলে তৈরি ইন্টারেক্টিভ নমুনা: ধারাবাহিক Track ID, টাইমলাইন ইভেন্ট সেগমেন্ট, স্টেট পরিবর্তন ও ফ্রেম-নির্ভুল QA ফ্ল্যাগ—কোনো গোপন ক্লায়েন্ট ভিডিও ছাড়াই।',
+    vidPlay: 'চালান',
+    vidPause: 'বিরতি',
+    vidPrev: 'আগে',
+    vidNext: 'পরে',
+    vidBoxes: 'ট্র্যাকিং বক্স',
+    vidLabels: 'ট্র্যাক ID',
+    vidFlags: 'QA ফ্ল্যাগ হাইলাইট',
+    vidTimelineTitle: 'টেম্পোরাল ইভেন্ট টাইমলাইন (০০:০০ – ০০:১২.০ সে.)',
+    vidTimelineHint: 'যেকোনো ইভেন্ট বারে ক্লিক করে সংশ্লিষ্ট কি-ফ্রেমে যান।',
+    vidInspectorTitle: 'ট্র্যাক ইন্সপেক্টর',
+    vidChecklistTitle: 'যাচাইকৃত মূল ভিডিও QA মানদণ্ড',
+    vidFullscreen: 'বড় করে দেখুন',
+    vidClose: 'বন্ধ করুন',
     additionalPrefix: 'অতিরিক্ত:',
     eduKicker: 'শিক্ষাগত যোগ্যতা',
     eduTitle: 'একাডেমিক পটভূমি',
@@ -2678,13 +3193,21 @@ export function validateContactForm(
   return errors;
 }
 
+export function sanitizeHeaderField(raw: string, maxLen = 120): string {
+  return raw.replace(/[\r\n\0-\x1f\x7f]+/g, ' ').trim().slice(0, maxLen);
+}
+
 export function formatContactMessage(values: ContactFormValues): string {
+  const safeName = sanitizeHeaderField(values.name, 100);
+  const safeEmail = sanitizeHeaderField(values.email, 160);
+  const safeEngagement = sanitizeHeaderField(values.engagement, 80);
+  const safeBody = values.message.replace(/\0/g, '').trim().slice(0, 2000);
   return [
-    `Name: ${values.name.trim()}`,
-    `Email: ${values.email.trim()}`,
-    `Engagement Type: ${values.engagement}`,
+    `Name: ${safeName}`,
+    `Email: ${safeEmail}`,
+    `Engagement Type: ${safeEngagement}`,
     '',
-    values.message.trim(),
+    safeBody,
   ].join('\n');
 }
 
@@ -2692,9 +3215,14 @@ export function buildContactMailtoUrl(
   values: ContactFormValues,
   recipientEmail: string = PORTFOLIO_PROFILE.contact.email
 ): string {
-  const subject = `[Portfolio Inquiry] ${values.engagement} — ${values.name.trim()}`;
+  const safeRecipient = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)
+    ? recipientEmail
+    : PORTFOLIO_PROFILE.contact.email;
+  const safeEngagement = sanitizeHeaderField(values.engagement, 80);
+  const safeName = sanitizeHeaderField(values.name, 100);
+  const subject = `[Portfolio Inquiry] ${safeEngagement} — ${safeName}`;
   const body = formatContactMessage(values);
-  return `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${safeRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function buildStandaloneResumeHtml(

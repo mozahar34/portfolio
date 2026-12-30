@@ -76,16 +76,69 @@
 @media print {
   @page {
     size: letter;
-    margin: 0.33in 0.44in;
+    margin: 0.32in 0.34in;
   }
   html,
   body {
-    background: #ffffff !important;
-    color: #1e293b !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  .no-print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Default Ctrl+P: Print the FULL portfolio with graphics, colors, charts & images */
+  body:not(.resume-print-active) header,
+  body:not(.resume-print-active) .no-print,
+  body:not(.resume-print-active) .no-print-portfolio {
+    display: none !important;
+  }
+  body:not(.resume-print-active) .portfolio-print-main {
+    display: block !important;
+  }
+  body:not(.resume-print-active) section {
+    break-inside: auto;
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+  body:not(.resume-print-active) article,
+  body:not(.resume-print-active) figure,
+  body:not(.resume-print-active) aside,
+  body:not(.resume-print-active) .print-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  body:not(.resume-print-active) img,
+  body:not(.resume-print-active) svg {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    max-width: 100% !important;
+  }
+  body:not(.resume-print-active) h1,
+  body:not(.resume-print-active) h2,
+  body:not(.resume-print-active) h3,
+  body:not(.resume-print-active) h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  body:not(.resume-print-active) a {
+    text-decoration: none !important;
+  }
+
+  /* Resume Modal open: keep exact 2-page ATS CV PDF output */
+  body.resume-print-active,
+  body.resume-print-active html {
+    background: #ffffff !important;
+    color: #1e293b !important;
+  }
+  body.resume-print-active .portfolio-print-main,
+  body.resume-print-active header,
+  body.resume-print-active .no-print {
     display: none !important;
   }
   .print-only-modal {

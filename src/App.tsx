@@ -9,6 +9,7 @@ import { TranscriptionQaSection } from './components/TranscriptionQaSection';
 import { WebResearchShowcaseSection } from './components/WebResearchShowcaseSection';
 import { RetouchingShowcaseSection } from './components/RetouchingShowcaseSection';
 import { ImageAnnotationShowcaseSection } from './components/ImageAnnotationShowcaseSection';
+import { VideoAnnotationShowcaseSection } from './components/VideoAnnotationShowcaseSection';
 import { ExperienceAndCredentials } from './components/ExperienceAndCredentials';
 import { ResumeModal } from './components/ResumeModal';
 import type { Locale } from './data/portfolioData';
@@ -57,7 +58,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-slate-700 transition-colors duration-200 dark:bg-[#07111f] dark:text-slate-300">
       <Navbar lang={lang} />
-      <main className="no-print">
+      <main className="portfolio-print-main">
         <HeroSection
           lang={lang}
           theme={theme}
@@ -75,6 +76,7 @@ export default function App() {
         <WebResearchShowcaseSection lang={lang} />
         <RetouchingShowcaseSection lang={lang} />
         <ImageAnnotationShowcaseSection lang={lang} />
+        <VideoAnnotationShowcaseSection lang={lang} />
         <ExperienceAndCredentials lang={lang} />
       </main>
       <ResumeModal

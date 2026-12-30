@@ -25,13 +25,17 @@ export function ResumeModal({ isOpen, onClose, lang = 'en' }: ResumeModalProps) 
   };
   useEffect(() => {
     if (!isOpen) return;
+    document.body.classList.add('resume-print-active');
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.classList.remove('resume-print-active');
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) {
