@@ -14,22 +14,22 @@ export function FaqSection({ lang }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="border-t border-slate-200 bg-[#f6f8fb] py-20 transition-colors dark:border-slate-800 dark:bg-[#0c1a2e] lg:py-24"
+      className="border-t border-[#d5e6e8] bg-white py-20 transition-colors dark:border-[#1c4148] dark:bg-[#07171a] lg:py-24"
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-12 xl:px-14">
         <div className="max-w-[52ch]">
-          <p className="mb-2.5 text-[12px] font-semibold tracking-[0.11em] text-[#1d4ed8] dark:text-blue-400">
+          <p className="kicker-dash mb-3 text-[12px] font-bold tracking-[0.12em] text-[#0e747a] uppercase dark:text-[#4cc7ce]">
             {copy.faqKicker}
           </p>
-          <h2 className="mb-3 font-display text-[24px] font-semibold leading-[1.24] tracking-[-0.015em] text-[#0b1f3a] text-balance dark:text-slate-100 sm:text-[30px]">
+          <h2 className="ref-h2 mb-3 text-[32px] font-bold leading-[1.18] tracking-[-0.02em] text-balance sm:text-[36px]">
             {copy.faqTitle}
           </h2>
-          <p className="prose-justify text-[15px] leading-[1.7] text-slate-600 dark:text-slate-300 sm:text-[15.5px]">
+          <p className="prose-justify text-[15.5px] leading-[1.76] text-[#465b5f] dark:text-[#bdd2d4]">
             {copy.faqLead}
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-[#fafbfd] dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0c1a2e]">
+        <div className="divide-y divide-[#d5e6e8] overflow-hidden rounded-[8px] border border-[#d5e6e8] bg-[#f4fafa] shadow-[0_14px_34px_-22px_rgba(12,34,38,0.14)] dark:divide-[#1c4148] dark:border-[#1c4148] dark:bg-[#0f2a2f] dark:shadow-none">
           {RECRUITER_FAQS.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -39,13 +39,13 @@ export function FaqSection({ lang }: FaqSectionProps) {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-slate-100/70 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1d4ed8] dark:hover:bg-[#0f223d] sm:px-7"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#eaf4f5]/70 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0e747a] dark:hover:bg-[#13343a] sm:px-7"
                 >
-                  <span className="font-sans text-[15.5px] font-semibold leading-snug text-[#0b1f3a] dark:text-slate-100">
+                  <span className="font-sans text-[15.5px] font-semibold leading-snug text-[#0c2226] dark:text-[#f0f9f9]">
                     {isBn ? item.questionBn : item.question}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#1d4ed8] transition-transform duration-200 dark:text-blue-400 ${
+                    className={`h-4 w-4 shrink-0 text-[#0e747a] transition-transform duration-200 dark:text-[#3fb8bf] ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
@@ -54,9 +54,9 @@ export function FaqSection({ lang }: FaqSectionProps) {
                 {isOpen && (
                   <div
                     id={`faq-panel-${item.id}`}
-                    className="border-t border-slate-200/80 bg-white px-6 py-5 dark:border-slate-800 dark:bg-[#07111f] sm:px-7"
+                    className="border-t border-[#e2eeef] bg-white px-6 py-5 dark:border-[#1c4148] dark:bg-[#0b2125] sm:px-7"
                   >
-                    <p className="prose-justify text-[15px] leading-[1.72] text-slate-600 dark:text-slate-300">
+                    <p className="prose-justify text-[15px] leading-[1.74] text-[#465b5f] dark:text-[#bdd2d4]">
                       {isBn ? item.answerBn : item.answer}
                     </p>
                   </div>

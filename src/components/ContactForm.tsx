@@ -93,7 +93,7 @@ export function ContactForm({ lang }: ContactFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-white/15 bg-white/5 p-6 sm:p-8"
+      className="ref-card-shadow rounded-[8px] border border-[#e6f1f2] bg-white p-6 dark:border-[#1c4148] dark:bg-[#0f2a2f] sm:p-8"
       aria-label={copy.formTitle}
     >
       <div className="sr-only" aria-hidden="true">
@@ -108,10 +108,10 @@ export function ContactForm({ lang }: ContactFormProps) {
           onChange={(e) => setHoneypot(e.target.value)}
         />
       </div>
-      <h3 className="font-display text-xl font-bold text-white">
+      <h3 className="font-display text-[22px] font-bold text-[#0c2226] dark:text-[#f0f9f9]">
         {copy.formTitle}
       </h3>
-      <p className="prose-justify mt-1.5 mb-6 text-[13.5px] leading-relaxed text-slate-300">
+      <p className="prose-justify mt-1.5 mb-6 text-[13.5px] leading-relaxed text-[#61767a] dark:text-[#98b6b9]">
         {copy.formSubtitle}
       </p>
 
@@ -120,7 +120,7 @@ export function ContactForm({ lang }: ContactFormProps) {
           <div>
             <label
               htmlFor="cf-name"
-              className="mb-1.5 block text-[13px] font-medium text-slate-200"
+              className="mb-1.5 block text-[12.5px] font-semibold text-[#0c2226] dark:text-[#e3f2f3]"
             >
               {copy.formName}
             </label>
@@ -135,10 +135,10 @@ export function ContactForm({ lang }: ContactFormProps) {
               }}
               placeholder={copy.formNamePh}
               aria-invalid={Boolean(errors.name)}
-              className="min-h-[42px] w-full rounded-md border border-white/20 bg-[#071529] px-3.5 py-2 text-[14.5px] text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+              className="min-h-[42px] w-full rounded-[4px] border border-[#c9dfe1] bg-[#f7fbfb] px-3.5 py-2 text-[14.5px] text-[#0c2226] placeholder-[#7f969a] focus:border-[#0e747a] focus:bg-white focus:outline-none dark:border-[#244e56] dark:bg-[#0b2125] dark:text-[#f0f9f9] dark:placeholder-[#6f8f93] dark:focus:border-[#3fb8bf]"
             />
             {errors.name && (
-              <p role="alert" className="mt-1 text-xs font-medium text-amber-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
                 {errors.name}
               </p>
             )}
@@ -147,7 +147,7 @@ export function ContactForm({ lang }: ContactFormProps) {
           <div>
             <label
               htmlFor="cf-email"
-              className="mb-1.5 block text-[13px] font-medium text-slate-200"
+              className="mb-1.5 block text-[12.5px] font-semibold text-[#0c2226] dark:text-[#e3f2f3]"
             >
               {copy.formEmail}
             </label>
@@ -162,10 +162,10 @@ export function ContactForm({ lang }: ContactFormProps) {
               }}
               placeholder={copy.formEmailPh}
               aria-invalid={Boolean(errors.email)}
-              className="min-h-[42px] w-full rounded-md border border-white/20 bg-[#071529] px-3.5 py-2 text-[14.5px] text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+              className="min-h-[42px] w-full rounded-[4px] border border-[#c9dfe1] bg-[#f7fbfb] px-3.5 py-2 text-[14.5px] text-[#0c2226] placeholder-[#7f969a] focus:border-[#0e747a] focus:bg-white focus:outline-none dark:border-[#244e56] dark:bg-[#0b2125] dark:text-[#f0f9f9] dark:placeholder-[#6f8f93] dark:focus:border-[#3fb8bf]"
             />
             {errors.email && (
-              <p role="alert" className="mt-1 text-xs font-medium text-amber-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
                 {errors.email}
               </p>
             )}
@@ -175,7 +175,7 @@ export function ContactForm({ lang }: ContactFormProps) {
         <div>
           <label
             htmlFor="cf-engagement"
-            className="mb-1.5 block text-[13px] font-medium text-slate-200"
+            className="mb-1.5 block text-[12.5px] font-semibold text-[#0c2226] dark:text-[#e3f2f3]"
           >
             {copy.formType}
           </label>
@@ -183,7 +183,7 @@ export function ContactForm({ lang }: ContactFormProps) {
             id="cf-engagement"
             value={engagement}
             onChange={(e) => setEngagement(e.target.value)}
-            className="min-h-[42px] w-full rounded-md border border-white/20 bg-[#071529] px-3.5 py-2 text-[14.5px] text-white focus:border-blue-400 focus:outline-none"
+            className="min-h-[42px] w-full rounded-[4px] border border-[#c9dfe1] bg-[#f7fbfb] px-3.5 py-2 text-[14.5px] text-[#0c2226] focus:border-[#0e747a] focus:bg-white focus:outline-none dark:border-[#244e56] dark:bg-[#0b2125] dark:text-[#f0f9f9] dark:focus:border-[#3fb8bf]"
           >
             {ENGAGEMENT_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -196,7 +196,7 @@ export function ContactForm({ lang }: ContactFormProps) {
         <div>
           <label
             htmlFor="cf-message"
-            className="mb-1.5 block text-[13px] font-medium text-slate-200"
+            className="mb-1.5 block text-[12.5px] font-semibold text-[#0c2226] dark:text-[#e3f2f3]"
           >
             {copy.formMessage}
           </label>
@@ -213,10 +213,10 @@ export function ContactForm({ lang }: ContactFormProps) {
             }}
             placeholder={copy.formMessagePh}
             aria-invalid={Boolean(errors.message)}
-            className="w-full resize-y rounded-md border border-white/20 bg-[#071529] px-3.5 py-2.5 text-[14.5px] leading-relaxed text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+            className="w-full resize-y rounded-[4px] border border-[#c9dfe1] bg-[#f7fbfb] px-3.5 py-2.5 text-[14.5px] leading-relaxed text-[#0c2226] placeholder-[#7f969a] focus:border-[#0e747a] focus:bg-white focus:outline-none dark:border-[#244e56] dark:bg-[#0b2125] dark:text-[#f0f9f9] dark:placeholder-[#6f8f93] dark:focus:border-[#3fb8bf]"
           />
           {errors.message && (
-            <p role="alert" className="mt-1 text-xs font-medium text-amber-300">
+            <p role="alert" className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
               {errors.message}
             </p>
           )}
@@ -225,25 +225,25 @@ export function ContactForm({ lang }: ContactFormProps) {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
             type="submit"
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#0b1f3a] transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-[#0e747a] px-6 py-2.5 text-[12px] font-bold tracking-[0.07em] text-white uppercase transition-colors hover:bg-[#0b5b60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e747a] dark:bg-[#198f96] dark:hover:bg-[#23a3aa]"
           >
-            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <Send className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{copy.formSubmit}</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyMessage}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/30 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-[#0e747a]/35 bg-white px-4 py-2.5 text-[12px] font-bold tracking-[0.05em] text-[#0e747a] uppercase transition-colors hover:border-[#0e747a] hover:bg-[#f0f7f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e747a] dark:border-[#3fb8bf]/40 dark:bg-transparent dark:text-[#56cbd2] dark:hover:bg-[#13343a]"
           >
             {copiedMsg ? (
               <>
-                <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{copy.formCopied}</span>
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{copy.formCopy}</span>
               </>
             )}
@@ -253,7 +253,7 @@ export function ContactForm({ lang }: ContactFormProps) {
         {submitted && (
           <p
             role="status"
-            className="prose-justify pt-1 text-[13.5px] font-medium text-emerald-300"
+            className="prose-justify pt-1 text-[13.5px] font-semibold text-[#0e747a] dark:text-[#4dd0d7]"
           >
             {copy.formSuccess}
           </p>

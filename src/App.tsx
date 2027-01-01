@@ -56,20 +56,22 @@ export default function App() {
   }, [lang]);
 
   return (
-    <div className="min-h-screen bg-white text-slate-700 transition-colors duration-200 dark:bg-[#07111f] dark:text-slate-300">
-      <Navbar lang={lang} />
+    <div className="min-h-screen bg-white text-[#465b5f] transition-colors duration-200 dark:bg-[#07171a] dark:text-[#bdd2d4]">
+      <Navbar
+        lang={lang}
+        theme={theme}
+        onChangeLang={setLang}
+        onToggleTheme={() =>
+          setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+        }
+      />
       <main className="portfolio-print-main">
         <HeroSection
           lang={lang}
-          theme={theme}
           onChangeLang={setLang}
-          onToggleTheme={() =>
-            setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-          }
           onOpenResume={() => setResumeOpen(true)}
         />
         <ExpertiseAndProcess lang={lang} />
-        <CaseBriefsSection lang={lang} />
         <VolumeAndWorkflowSection lang={lang} />
         <RlhfShowcaseSection lang={lang} />
         <TranscriptionQaSection lang={lang} />
@@ -77,6 +79,7 @@ export default function App() {
         <RetouchingShowcaseSection lang={lang} />
         <ImageAnnotationShowcaseSection lang={lang} />
         <VideoAnnotationShowcaseSection lang={lang} />
+        <CaseBriefsSection lang={lang} />
         <ExperienceAndCredentials lang={lang} />
       </main>
       <ResumeModal
